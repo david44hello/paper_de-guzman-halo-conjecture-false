@@ -1,0 +1,1608 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,cite,needspace}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={De Guzman's (1975) Halo Conjecture Is False},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheoremstyle{breakstyle}
+  {6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+  {\itshape}{}
+  {\bfseries}{.}
+  {\newline}{}
+\theoremstyle{breakstyle}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\title[De Guzm\'an's (1975) Halo Conjecture Is False]{De Guzm\'an's (1975) Halo Conjecture Is False}
+\author{Dave Goel}
+\subjclass[2020]{Primary 42B25; Secondary 42B35, 28A15}
+\keywords{Halo conjecture, differentiation of integrals, geometric maximal operators, homothecy-invariant density basis, Busemann--Feller basis, Lorentz spaces}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 12, 2026. This version: December 12, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+We disprove Miguel de Guzm\'an's (1975) Halo Conjecture, which asks whether testing a homothecy-invariant (translation- and dilation-invariant) Busemann--Feller density basis on indicator functions determines which integrable functions it differentiates. For every finite exponent $p > 1$, we construct such a basis of bounded open sets---real-analytic Jordan domains in the plane, and finite unions of open intervals on the line---whose indicator halo grows like $u^p$ for $u \ge 1$. Yet this basis fails to differentiate a nonnegative compactly supported $L^p$ function whose shrinking averages have infinite upper limit almost everywhere on the unit cube $(0,1)^d$ ($d \in \{1, 2\}$). Among rearrangement-invariant classes on $(0,1)^d$, the largest class differentiated is exactly the Lorentz space $L^{p,1}$, while the shrinking averages of a single witness in every $L^{p,r}$ ($1 < r \le \infty$) diverge almost everywhere. In particular, restricted weak type $(p,p)$ does not imply weak type $(p,p)$ for homothecy-invariant Busemann--Feller bases.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+We disprove Miguel de Guzm\'an's Halo Conjecture in full. Open for more than fifty years since de Guzm\'an's 1975 monograph \emph{Differentiation of Integrals in $\mathbb{R}^n$}~\cite[Chapter~VIII, pp.~177--189]{deGuzman1975} (and revisited in~\cite{deGuzman1981}; see also~\cite{BeznosovaHagelstein2014,Hagelstein2025,HagelsteinParissis2015}), the conjecture asks whether testing a homothecy-invariant Busemann--Feller density basis on indicator functions suffices to determine the full Orlicz class of functions whose integrals it differentiates. Classical theorems such as the Lebesgue differentiation theorem and the Jessen--Marcinkiewicz--Zygmund theorem~\cite{JMZ35} match the indicator halo to the differentiated space, and by Rubio's equivalence~\cite{Rubio76} for homothecy-invariant Busemann--Feller bases, differentiating $L^p$ is equivalent to weak type $(p,p)$ for the geometric maximal operator; thus for $\varphi(u) \asymp u^p$, the Halo Conjecture asks precisely whether restricted weak type $(p,p)$ upgrades to weak type $(p,p)$. Earlier counterexamples to relaxed variants sacrificed either full translation-dilation invariance or unrestricted observation points.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    priorGreenFill/.style={fill=green!16!white, draw=green!48!black, line width=0.75pt},
+    newGreenFill/.style={fill=green!42!teal!58, draw=green!32!black, line width=1.15pt},
+    openGreyFill/.style={fill=black!11, draw=black!48, line width=0.65pt},
+    outsidePriorFill/.style={fill=black!5, draw=black!35, line width=0.55pt},
+    newRedDarkFill/.style={fill=red!68!black, draw=red!45!black, line width=0.95pt},
+    newRedLightFill/.style={fill=red!12!white, draw=red!50!black, line width=0.6pt},
+]
+
+\node[font=\footnotesize\itshape, text=black!75, align=center] at (7.60, 6.40)
+  {Same question across $(p,r)$ ($d\in\{1,2\}$): for every homothecy-invariant Busemann--Feller basis with halo function $\varphi(u)\asymp u^p$, must it differentiate $L^{p,r}((0,1)^d)$?};
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\normalsize\bfseries] at (3.40, 5.80) {BEFORE (1975--2026)};
+  \node[font=\footnotesize\itshape, text=black!72] at (3.40, 5.42)
+    {Open for 51 years across all $1<p<\infty$};
+
+  \fill[outsidePriorFill] (0,0) -- (0,5.0) -- (6.8,5.0) -- cycle;
+  \pattern[pattern=dots, pattern color=black!22] (0,0) -- (0,5.0) -- (6.8,5.0) -- cycle;
+  \node[font=\footnotesize\itshape, text=black!65, align=center,
+        fill=white, fill opacity=0.86, text opacity=1, rounded corners=2pt, inner sep=2.5pt]
+        at (2.05, 3.68)
+    {Outside Halo class $L_\varphi$\\[-1pt]{\scriptsize($r>p$; outside conjecture)}};
+
+  \fill[openGreyFill] (0,0) -- (6.8,5.0) -- (6.8,0) -- cycle;
+  \node[font=\Huge\bfseries, text=black!42] at (4.65, 2.38) {?};
+  \node[font=\footnotesize\bfseries, text=black!78, align=center] at (4.65, 1.18)
+    {Open (1975--2026)\\[1pt]
+     {\scriptsize\normalfont Halo Conjecture ($L^p = L_\varphi$)}\\[-0.5pt]
+     {\scriptsize\normalfont and every $1<r\le p$}};
+
+  \fill[priorGreenFill] (0,-0.44) rectangle (6.8,0);
+  \node[font=\scriptsize\bfseries, text=green!32!black] at (3.40, -0.22)
+    {Known ($r=1$): $L^{p,1}$ {\normalfont(restricted weak $(p,p)$)}};
+
+  \draw[black!72, dashed, line width=1.3pt] (0,0) -- (6.8,5.0);
+  \node[font=\footnotesize\bfseries, text=black!82, fill=white, fill opacity=0.92,
+        text opacity=1, inner sep=2.2pt, rounded corners=1.8pt, rotate=36.33] at (3.55, 2.61)
+        {Halo Conjecture ($L^p = L_\varphi$): open?};
+
+  \draw[black!85, line width=0.85pt] (0,0) rectangle (6.8,5.0);
+  \draw[green!38!black, line width=0.95pt] (0,0) -- (6.8,0);
+
+  \foreach \x/\lab in {0.0/{$1^+$}, 1.7/{$4/3$}, 3.4/{$2$}, 5.1/{$4$}, 6.8/{$\infty$}} {
+    \draw[black!85, line width=0.65pt] (\x, -0.44) -- (\x, -0.54);
+    \node[font=\footnotesize, below=2pt] at (\x, -0.54) {\lab};
+  }
+  \node[font=\footnotesize\bfseries] at (3.40, -1.26)
+    {Halo exponent $p$ \ {\normalfont\scriptsize($1-1/p$ scale)}};
+
+  \foreach \y/\lab in {0.00/{$1$}, 1.25/{$4/3$}, 2.50/{$2$}, 3.75/{$4$}, 5.00/{$\infty$}} {
+    \draw[black!85, line width=0.65pt] (0, \y) -- (-0.10, \y);
+    \node[font=\footnotesize, left=2pt] at (-0.10, \y) {\lab};
+  }
+  \node[font=\footnotesize\bfseries, rotate=90, align=center] at (-1.04, 2.50)
+    {Lorentz index $r$ \ {\normalfont\scriptsize($1-1/r$ scale)}};
+\end{scope}
+
+\begin{scope}[shift={(8.40,0)}]
+  \node[font=\normalsize\bfseries] at (3.40, 5.80) {AFTER (Theorem~1.1)};
+  \node[font=\footnotesize\itshape, text=red!58!black] at (3.40, 5.42)
+    {Disproved for all $1<p<\infty$; sharp threshold $L^{p,1}$};
+
+  \fill[newRedLightFill] (0,0) -- (0,5.0) -- (6.8,5.0) -- cycle;
+  \pattern[pattern=north west lines, pattern color=red!28!black!16]
+    (0,0) -- (0,5.0) -- (6.8,5.0) -- cycle;
+  \node[font=\footnotesize, text=red!56!black, align=center,
+        fill=white, fill opacity=0.88, text opacity=1, rounded corners=2pt, inner sep=2.5pt]
+        at (2.05, 3.68)
+    {{\itshape Outside Halo class $L_\varphi$}\\[-1pt]\textbf{Also fails} {\scriptsize($L^p\subset L^{p,r}$)}};
+
+  \fill[newRedDarkFill] (0,0) -- (6.8,5.0) -- (6.8,0) -- cycle;
+  \pattern[pattern=north east lines, pattern color=white!42!red!58]
+    (0,0) -- (6.8,5.0) -- (6.8,0) -- cycle;
+
+  \node[fill=white, draw=red!42!black, line width=0.85pt, rounded corners=2.4pt,
+        inner sep=2.8pt, font=\tiny, align=center, text=red!62!black,
+        anchor=south east] at (6.62, 0.18)
+    {{\scriptsize\textbf{DISPROVED (Thm.\ 1.1)}}\\[1pt]
+     all $1<p<\infty$\\[-0.5pt]
+     $d=2$: analytic Jordan domains\\[-0.5pt]
+     $d=1$: interval unions\\[-0.5pt]
+     witness in all $L^{p,r}$ ($r>1$)};
+
+  \fill[newGreenFill] (0,-0.44) rectangle (6.8,0);
+  \pattern[pattern=north east lines, pattern color=green!25!black!30] (0,-0.44) rectangle (6.8,0);
+  \draw[green!30!black, line width=1.15pt] (0,-0.44) rectangle (6.8,0);
+  \node[font=\scriptsize\bfseries, text=green!20!black, fill=white, fill opacity=0.88,
+        text opacity=1, inner sep=1.8pt, rounded corners=1.5pt] at (3.40, -0.22)
+    {Sharp maximal class ($r=1$): $L^{p,1}$};
+
+  \draw[red!38!black, line width=2.4pt] (0,0) -- (6.8,5.0);
+  \node[font=\scriptsize\bfseries, text=white, fill=red!62!black, draw=red!32!black,
+        line width=0.7pt, rounded corners=2pt, inner sep=2.2pt, rotate=36.33]
+        at (3.72, 2.84)
+        {Halo Conjecture ($L^p$): DISPROVED};
+
+  \draw[black!85, line width=0.85pt] (0,0) rectangle (6.8,5.0);
+  \draw[green!28!black, line width=1.15pt] (0,0) -- (6.8,0);
+
+  \foreach \x/\lab in {0.0/{$1^+$}, 1.7/{$4/3$}, 3.4/{$2$}, 5.1/{$4$}, 6.8/{$\infty$}} {
+    \draw[black!85, line width=0.65pt] (\x, -0.44) -- (\x, -0.54);
+    \node[font=\footnotesize, below=2pt] at (\x, -0.54) {\lab};
+  }
+  \node[font=\footnotesize\bfseries] at (3.40, -1.26)
+    {Halo exponent $p$ \ {\normalfont\scriptsize($1-1/p$ scale)}};
+
+  \foreach \y/\lab in {0.00/{$1$}, 1.25/{$4/3$}, 2.50/{$2$}, 3.75/{$4$}, 5.00/{$\infty$}} {
+    \draw[black!85, line width=0.65pt] (0, \y) -- (-0.10, \y);
+    \node[font=\footnotesize, left=2pt] at (-0.10, \y) {\lab};
+  }
+\end{scope}
+
+\begin{scope}[shift={(0.05, -2.02)}]
+  \fill[priorGreenFill] (0.0, 0.20) rectangle (0.50, 0.46);
+  \node[font=\scriptsize, anchor=west] at (0.58, 0.33) {Known ($L^{p,1}$, $r=1$)};
+
+  \fill[openGreyFill] (5.15, 0.20) rectangle (5.65, 0.46);
+  \node[font=\scriptsize, anchor=west] at (5.73, 0.33) {Open in Halo class ($1<r\le p$)};
+
+  \fill[outsidePriorFill] (10.55, 0.20) rectangle (11.05, 0.46);
+  \pattern[pattern=dots, pattern color=black!22] (10.55, 0.20) rectangle (11.05, 0.46);
+  \draw[black!35, line width=0.55pt] (10.55, 0.20) rectangle (11.05, 0.46);
+  \node[font=\scriptsize, anchor=west] at (11.13, 0.33) {Outside $L_\varphi$ ($r>p$)};
+
+  \fill[newGreenFill] (0.0, -0.22) rectangle (0.50, 0.04);
+  \pattern[pattern=north east lines, pattern color=green!25!black!30] (0.0, -0.22) rectangle (0.50, 0.04);
+  \draw[green!30!black, line width=0.95pt] (0.0, -0.22) rectangle (0.50, 0.04);
+  \node[font=\scriptsize, anchor=west] at (0.58, -0.09) {\textbf{Sharp maximal class} ($L^{p,1}$)};
+
+  \fill[newRedDarkFill] (5.15, -0.22) rectangle (5.65, 0.04);
+  \pattern[pattern=north east lines, pattern color=white!42!red!58] (5.15, -0.22) rectangle (5.65, 0.04);
+  \draw[red!45!black, line width=0.85pt] (5.15, -0.22) rectangle (5.65, 0.04);
+  \node[font=\scriptsize, anchor=west] at (5.73, -0.09) {\textbf{DISPROVED} ($1<r\le p$)};
+
+  \fill[newRedLightFill] (10.55, -0.22) rectangle (11.05, 0.04);
+  \pattern[pattern=north west lines, pattern color=red!28!black!16] (10.55, -0.22) rectangle (11.05, 0.04);
+  \draw[red!50!black, line width=0.6pt] (10.55, -0.22) rectangle (11.05, 0.04);
+  \node[font=\scriptsize, anchor=west] at (11.13, -0.09) {\textbf{Also fails} ($r>p$, $L^p\subset L^{p,r}$)};
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Before-and-after differentiation landscape for homothecy-invariant Busemann--Feller density bases with indicator halo $\varphi(u) \asymp u^p$ ($1 < p < \infty$). Theorem~\ref{thm:main} disproves de Guzm\'an's Halo Conjecture ($L^p = L^{p,p}$) and closes the entire $1 < r \le p$ gap, identifying $L^{p,1}$ as the exact sharp rearrangement-invariant threshold.}
+\label{fig:before-after}
+\end{figure}
+
+To state the conjecture precisely, fix a dimension $d \ge 1$, let $Q := (0,1)^d$, and write $|\cdot|$ for $d$-dimensional Lebesgue measure. A \emph{homothecy copy} of a set $G \subset \mathbb{R}^d$ is an image $TG$ under an affine map $T(x) = b + Lx$ with arbitrary translation $b \in \mathbb{R}^d$ and positive scalar dilation $L > 0$. Let $\mathcal{B}$ be a family of bounded nonempty open subsets of $\mathbb{R}^d$ closed under all translations and positive scalar dilations. Under the \emph{Busemann--Feller condition}~\cite{BusemannFeller1934}, every member $R \in \mathcal{B}$ is available at every point $z \in R$ that it contains. The associated uncentered geometric maximal operator is
+\[
+M_{\mathcal{B}} f(z) \;:=\; \sup_{z \in R \in \mathcal{B}} \operatorname{avg}_R |f|, \qquad \operatorname{avg}_R f \;:=\; \frac{1}{|R|} \int_R f(x)\,dx.
+\]
+Its strict superlevel sets $\{M_{\mathcal{B}} f > \alpha\}$ are open. We say that $\mathcal{B}$ \emph{differentiates} a locally integrable function $f$ if $\lim_{z \in R \in \mathcal{B},\,\operatorname{diam}(R) \to 0} \operatorname{avg}_R f = f(z)$ for almost every $z \in \mathbb{R}^d$. A \emph{density basis} has arbitrarily small members containing every point of $\mathbb{R}^d$ and differentiates every indicator $\mathbf{1}_E$ of a measurable set $E$ (equivalently, every bounded measurable function).
+
+\needspace{5\baselineskip}
+The \emph{indicator halo function} of $\mathcal{B}$ is defined by
+\[
+\varphi(u) \;:=\; \begin{cases}
+\sup\left\{ \dfrac{\bigl|\{M_{\mathcal{B}}\mathbf{1}_E > 1/u\}\bigr|}{|E|} : E \subset \mathbb{R}^d \text{ measurable},\; 0 < |E| < \infty \right\} & (u > 1), \\[10pt]
+u & (0 \le u \le 1).
+\end{cases}
+\]
+
+\medskip\noindent
+\textbf{Halo Conjecture} (de Guzm\'an~\cite[Ch.~VIII, pp.~177--189]{deGuzman1975}; Busemann--Feller formulation in~\cite[pp.~235--237]{BeznosovaHagelstein2014}, \cite[p.~436]{HagelsteinParissis2015}, \cite[\S5]{Hagelstein2025}).
+\emph{For every homothecy-invariant Busemann--Feller density basis $\mathcal{B}$ of bounded open sets in $\mathbb{R}^d$ and every measurable function $f$ on $\mathbb{R}^d$,}
+\begin{equation*}\label{eq:HC}\tag{HC}
+\int_{\mathbb{R}^d} \varphi(|f|) < \infty \quad \Longrightarrow \quad \lim_{\substack{z \in R \in \mathcal{B} \\ \operatorname{diam}(R) \to 0}} \operatorname{avg}_R f = f(z) \quad \text{for almost every } z \in \mathbb{R}^d.
+\end{equation*}
+
+Here $\varphi$ is the actual indicator halo of the basis $\mathcal{B}$ itself (in~\cite[Conjecture~1]{Hagelstein2025} the conjecture is first reviewed for general homothecy-invariant density bases and then posed explicitly with the Busemann--Feller condition in~\cite[\S5]{Hagelstein2025}). In~\cite[p.~436]{HagelsteinParissis2015} the same implication is posed with local integrability $\varphi(|f|) \in L^1_{\mathrm{loc}}(\mathbb{R}^d)$ (convexity is assumed there only for regularity theorems, not in the conjecture). Neither formulation requires convex or connected members; a counterexample to~\eqref{eq:HC} disproves both the local formulation and the broader translation-invariant Busemann--Feller Halo Conjecture posed in~\cite[\S5]{Hagelstein2025}.
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For each dimension $d \in \{1, 2\}$ and each finite exponent $1 < p < \infty$, there exists a countable sequence of bounded open prototypes $G_m \subseteq Q = (0,1)^d$ ($m \ge 1$) whose homothecy copies form a homothecy-invariant Busemann--Feller density basis $\mathcal{B}$ in $\mathbb{R}^d$ with the following properties:
+\begin{enumerate}
+\item \emph{(Regularity of prototypes.)} For $d = 2$, each $G_m$ is a simply connected Jordan domain whose boundary admits a regular $2\pi$-periodic trigonometric polynomial parametrization with rational coefficients. For $d = 1$, each $G_m$ is a disconnected finite union of bounded open intervals.
+\item \emph{(Exact power-law halo.)} There exist constants $0 < c_p \le C_p < \infty$ such that
+\[
+c_p u^p \;\le\; \varphi(u) \;\le\; C_p u^p \qquad \text{for all } u \ge 1.
+\]
+\item \emph{(Sharp $L^{p,1}$ rearrangement threshold.)} Set $q := p/(p-1)$. Given any nonnegative nonincreasing integrable function $h$ on $(0,1)$, consider measurable functions $f$ on $Q$ (extended by zero outside $Q$) whose modulus $|f|$ has the distribution of $h$, and set
+\[
+\mathcal{L}(h) \;:=\; \int_0^1 h(t)\,t^{-1/q}\,dt.
+\]
+If $\mathcal{L}(h) < \infty$, then $\mathcal{B}$ differentiates every such $f$ almost everywhere. If $\mathcal{L}(h) = \infty$, then there exists a nonnegative function $f$ on $Q$ with the exact distribution of $h$ such that
+\[
+\limsup_{\substack{z \in R \in \mathcal{B} \\ \operatorname{diam}(R) \to 0}} \operatorname{avg}_R f \;=\; \infty \qquad \text{for almost every } z \in Q.
+\]
+\item \emph{(Disproof of the Halo Conjecture and separation of weak type.)} In particular, there exists a nonnegative compactly supported function $f \in \bigcap_{1 < r \le \infty} L^{p,r}(Q) \subset L^p(Q)$ satisfying $\int_{\mathbb{R}^d} \varphi(|f|) < \infty$ whose shrinking $\mathcal{B}$-averages have infinite upper limit almost everywhere on $Q$. Thus~\eqref{eq:HC} fails, and $M_{\mathcal{B}}$ has restricted weak type $(p,p)$ while failing weak type $(p,p)$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main} shows that requiring connected, simply connected, or even real-analytic planar prototypes does not rescue the Halo Conjecture (Figure~\ref{fig:before-after}; see Section~\ref{sec:discussion} and Conjecture~\ref{conj:high-dim} for higher dimensions $d \ge 3$). Among rearrangement-invariant classes of integrable functions on $Q$ (extended by zero), the largest class differentiated by $\mathcal{B}$ is precisely the Lorentz space $L^{p,1}(Q)$ (cf.~\cite[Chapter~V, \S3]{SteinWeiss1971}), matching the smallest rearrangement-invariant space forced by restricted weak type $(p,p)$ and leaving a maximal gap below the halo class $L_\varphi(Q) = L^p(Q)$.
+
+\subsection{Comparison with earlier constructions and why unrestricted observation matters}
+
+Two closely related earlier constructions each drop one of the two defining requirements of~\eqref{eq:HC}---full homothecy invariance or the Busemann--Feller condition---highlighting why their simultaneous combination resisted resolution for five decades (Table~\ref{tab:comparison}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Comparison of prior constructions and characterizations with Theorem~\ref{thm:main} for the Halo Conjecture.}
+\label{tab:comparison}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\centering\arraybackslash}p{2.05cm}>{\centering\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{4.35cm}@{}}
+\toprule
+Work & Homothecy inv. & Busemann--Feller & Prototypes & Halo vs.\ differentiation \\
+\midrule
+Berezhnoi--Novikov~\cite{BerezhnoiNovikov2002} & No (fixed square) & Yes & Nested subsquare unions & $\varphi(u)\asymp u^p$; $L^{p,1}$ vs.\ $L^p$ separation \\
+Hagelstein--Stokolos~\cite{HagelsteinStokolos2009} & Yes & Yes & Convex in $\mathbb{R}^d$ & Differentiates $L^p$ for large $p$ \\
+Hagelstein~\cite{Hagelstein2025} & Yes & No (tagged pt.) & 2-interval unions & Fails $L^p$ (Prop.~\ref{prop:bf-blowup}: BF closure $\varphi(2)=\infty$) \\
+Fraccaroli--Kosz--Roncal~\cite{FraccaroliKoszRoncal2026} & No (general / $\mathbb{T}^\omega$) & Yes & Rectangles / general & Full $L^p$ range classification \\
+Hagelstein--Nazarov--Radillo-Murguia~\cite{HagelsteinNazarovRM2026} & No (general metric) & Yes & Open sets in $(X,\mu)$ & Covering equiv.\ to weak type \\
+\addlinespace
+Theorem~\ref{thm:main} (this paper) & Yes (all $b, L$) & Yes (all pts.) & Analytic Jordan ($d=2$); interval unions ($d=1$) & Disproves~\eqref{eq:HC} for all $p>1$; sharp $L^{p,1}$ threshold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+First, Berezhnoi and Novikov~\cite[Theorem~3 and (38)--(40)]{BerezhnoiNovikov2002} constructed Busemann--Feller bases on a fixed unit square separating Lorentz and Orlicz differentiation classes with equal fundamental function, in particular exhibiting $\varphi(u) \asymp u^p$ with failure on $L^p$ for every $p > 1$. Their family is organized in discrete nested generations (where intersecting sets across generations satisfy containment) and is not closed under arbitrary translations and positive scalar dilations.
+
+In the opposite direction, Hagelstein~\cite[Theorem~15, Proposition~1, and Corollary~2]{Hagelstein2025} gave homothecy-invariant counterexamples in which each observation point $x$ is assigned only a prescribed subcollection $\mathcal{B}(x)$ of copies, rather than every copy containing $x$. As the next proposition demonstrates explicitly, simply lifting that restriction breaks the indicator halo completely.
+
+\begin{proposition}[Blowup of the Busemann--Feller closure of the two-interval family]\label{prop:bf-blowup}
+Let $A_j \to \infty$ be any sequence of positive real numbers, and consider the family $\mathcal{B}_{\mathrm{H}}$ of all translates and positive dilates of the two-interval prototypes
+\[
+P_j \;:=\; \bigl(-A_j - 2^{-j},\; -A_j\bigr) \cup \left(-\tfrac{1}{2}, \tfrac{1}{2}\right) \qquad (j \ge 1),
+\]
+used in~\cite[Proposition~1]{Hagelstein2025}. Under the Busemann--Feller condition (allowing every point of a copy to use that copy), the indicator halo of $\mathcal{B}_{\mathrm{H}}$ satisfies $\varphi_{\mathcal{B}_{\mathrm{H}}}(2) = \infty$.
+\end{proposition}
+
+\begin{proof}
+Take the test set $E := (-1, 1)$ of measure $2$. For any point $y < 0$, choose $j$ sufficiently large that $s := |y| / (A_j + 2^{-j-1}) < 2$, and consider the dilate $R := s P_j$ centered at the origin. The smaller component of $R$ has midpoint $-s(A_j + 2^{-j-1}) = y$, so $y \in R$, while the larger component $(-s/2, s/2)$ lies completely inside $E = (-1, 1)$. Consequently,
+\[
+\operatorname{avg}_R \mathbf{1}_E \;\ge\; \frac{s}{s(1 + 2^{-j})} \;=\; \frac{1}{1 + 2^{-j}} \;>\; \frac{1}{2}.
+\]
+Hence the strict superlevel set $\{M_{\mathcal{B}_{\mathrm{H}}} \mathbf{1}_E > 1/2\}$ contains the entire negative half-line $(-\infty, 0)$, giving $\varphi_{\mathcal{B}_{\mathrm{H}}}(2) = \infty$.
+\end{proof}
+
+In~\cite{Hagelstein2025}, the origin is assigned only the dilates $s P_j$ (so each point $x$ uses $x + s P_j$, placing $x$ at the midpoint of the larger component and barring points in the tiny remote component from observing $x + s P_j$), leaving its indicator estimate intact. Under the full Busemann--Feller condition, every point of every copy observes that copy, so our proof must control the measure of the entire union of all qualifying homothetic copies simultaneously.
+
+Complementary work sharpens this boundary from the positive side. At the linear endpoint $\varphi(u) \asymp u$, Moriy\'on established a positive answer~\cite[Appendix~III]{deGuzman1975}; near $L^1$, Soria~\cite{Soria1985} proved logarithmic halo-to-differentiation upgrades and Oniani~\cite{Oniani2021} studied convolution bases on locally compact groups. Under convexity, Hagelstein and Stokolos~\cite{HagelsteinStokolos2009} established $L^p$ differentiation for sufficiently large $p$ in all dimensions (with planar $L^p$ bounds also studied in~\cite{HagelsteinStokolos2024}; see~\cite[footnote~2]{Hagelstein2025} and~\cite{HagelsteinRadilloStokolos2026}), while Hagelstein and Parissis~\cite{HagelsteinParissis2015} proved local H\"older continuity of convex halo functions. Most recently, Fraccaroli, Kosz, and Roncal~\cite{FraccaroliKoszRoncal2026} classified $L^p$ differentiation ranges for non-invariant bases and coordinate rectangles on the infinite-dimensional torus $\mathbb{T}^\omega$, noting the invariance obstacle in Euclidean space, and Hagelstein, Nazarov, and Radillo-Murguia~\cite{HagelsteinNazarovRM2026} characterized full weak-type estimates by an Orlicz covering lemma without deriving it from indicator testing. Theorem~\ref{thm:main} shows that no derivation from indicator tests exists for general homothecy-invariant Busemann--Feller bases, even with real-analytic simply connected planar domains.
+
+\subsection{Overview of the proof}
+To separate $\varphi(u) \asymp u^p$ from $L^p$ differentiation under full homothecy invariance and unrestricted observation, we concentrate mass near the left edge of $Q = (0,1)^d$ according to the profile $W(x) \approx x_1^{-1/q}$, whose pairing with bounded indicators yields the power bound $u^p$ while its pairing with nonincreasing functions outside $L^{p,1}$ diverges. At each stage $m$, we realize $W$ as the conditional expectation of a sparse random set $R_m \subset Q$ of volume $\asymp \tau = 2^{-m}$ built by independent random permutations of odd-parity four-bit words across rapidly refining nested grids (Section~\ref{sec:construction}). Parity coupling guarantees at least one retained cell in every four-cell group (providing the local lower density needed in Section~\ref{sec:local}) while preserving exact parent-level balance. For $d = 2$, we fatten a nested retained grid skeleton $\Gamma$ by a tiny collar $\zeta$ to form a connected envelope $\Omega_m \supset R_m$, later approximated from within by a real-analytic Jordan domain $G_m \Subset \Omega_m$ (Section~\ref{sec:indicator}, Figure~\ref{fig:anatomy}).
+
+The main obstacle is that an adversary may choose the test set $E$ \emph{after} all random sets $\{R_m\}$ are fixed. We overcome this via two uniform geometric estimates established simultaneously with positive probability (Section~\ref{sec:estimates}):
+\begin{itemize}
+\item A \emph{Union Estimate~\eqref{eq:U}} (Section~\ref{sec:union}) bounding the measure of any union of copies of $\Omega_m$ in a dyadic parameter block of scale $D$ by $C_p D^d \kappa$, where $\kappa$ is the tree capacity of the occupied parameter cells. Its proof combines a supermartingale survival bound accommodating repeated and complement-invariant bits (Lemma~\ref{lem:tree-survival}), a capacity-preserving tree pruning (Lemma~\ref{lem:lifting}), and permutation concentration over all possible pruned trees.
+\item A \emph{Product Estimate~\eqref{eq:P}} (Section~\ref{sec:product}) showing that integrals of products of at most $n > \max(q, 2)$ densities from pairwise separated active copies concentrate uniformly around their conditional expectations across all boxes $J$, discretized via planar line arrangements in parameter space (Lemma~\ref{lem:discretize}).
+\end{itemize}
+A reader interested first in the analytic moment argument may take Theorems~\ref{thm:U} and~\ref{thm:P} as given and proceed directly to Sections~\ref{sec:local}--\ref{sec:moments}, where coarse-grid localization~\eqref{eq:L} and a directed-forest product reduction yield an $L^n$ moment bound~\eqref{eq:M} implying restricted weak type $(p,p)$ (Section~\ref{sec:indicator}). Sections~\ref{sec:lower} and~\ref{sec:threshold} then build prefix-preserving anchor copies proving $\varphi(u) \ge c_p u^p$ and the exact $L^{p,1}$ differentiation dichotomy.
+
+\section{Dyadic bands, parity-coupled random sets, and planar envelopes}\label{sec:construction}
+
+Fix $d \in \{1, 2\}$ and $1 < p < \infty$, and let $q := p/(p-1)$ be the H\"older conjugate exponent. Fix once and for all an integer
+\[
+n \;:=\; \lfloor \max(q, 2) \rfloor + 1 \;>\; \max(q, 2).
+\]
+Throughout the paper, constants denoted $C_p$, $c_p$, $C_{p,n}$, $C_d$, or $C$ may depend on $p$, $d$, and $n$ (as indicated by their subscripts), and may change from line to line unless explicitly fixed. We construct the prototypes $G_m \subseteq Q := (0,1)^d$ inductively for $m = 1, 2, \dots$, keeping all previously constructed prototypes fixed when passing from $m-1$ to $m$.
+
+\subsection{Dyadic bands and tiles}
+Fix $m \ge 1$ and temporarily suppress the subscript $m$ where no ambiguity arises. Set
+\[
+\tau \;:=\; 2^{-m}, \qquad t_a \;:=\; 2^{-\lceil aq \rceil} \quad (a \ge 0), \qquad \rho_0 \;:=\; t_m.
+\]
+Partition $(0,1)$ (up to finitely many endpoints) into the horizontal intervals
+\[
+I_a \;:=\; (t_{a+1}, t_a) \quad (0 \le a < m), \qquad I_m \;:=\; (0, t_m).
+\]
+The \emph{band of index $a$} in $Q$ is the strip $\{x \in Q : x_1 \in I_a\}$. Define the piecewise-constant profile function $W \colon Q \to [0, \infty)$ by setting $W(x) := 2^a$ on the band of index $a$ (and $0$ on the null vertical grid lines). Since $a q \le \lceil aq \rceil < aq + 1$ and $\lceil (a+1)q \rceil \ge \lceil aq \rceil + 1$ (as $q > 1$), we have
+\begin{equation}\label{eq:band-ratios}
+2^{-\lceil q \rceil} \;\le\; \frac{t_{a+1}}{t_a} \;\le\; \frac{1}{2} \qquad (0 \le a < m),
+\end{equation}
+together with the pointwise bound $W(x) \le x_1^{-1/q}$ on $Q$ (up to null boundaries) and the mass estimate
+\begin{equation}\label{eq:W-mass}
+1 \;\le\; \int_Q W(x)\,dx \;\le\; \int_0^1 x_1^{-1/q}\,dx_1 \;=\; p.
+\end{equation}
+Indeed, for the lower bound, $W \ge 1$ everywhere on $Q$ up to null boundaries.
+
+We next partition each band into axis-parallel cubes called \emph{tiles}. In dimension $d = 1$, a tile is simply a band $I_a$. In dimension $d = 2$, we partition each band of index $a < m$ into squares of side length $t_{a+1}$, and the last band $I_m \times (0,1)$ into squares of side length $t_m$. Because $t_{a+1}$ and $t_a$ are inverse powers of $2$ with $t_{a+1} \le t_a/2$, the side length $t_{a+1}$ divides both the band width $t_a - t_{a+1}$ and the unit height $1$; similarly $t_m$ divides $1$. Grid boundaries have measure zero and may be ignored in integrations. In either dimension, every tile is a cube of side length at least $\rho_0 = t_m$, tiled up to null boundaries by the initial dyadic mesh of cubes of side $\rho_0$. Moreover, in dimension $d = 2$, the distinct horizontal projections of tiles have pairwise disjoint interiors; tiles sharing the same horizontal projection form a single \emph{vertical stack}.
+
+\subsection{Parity-coupled random refinement}
+Let $\rho_0 > \rho_1 > \dots > \rho_m > 0$ be inverse powers of $2$ chosen deterministically in Section~\ref{sec:estimates} (with $\rho_{k-1}/\rho_k \ge 1024$ for each $k = 1, \dots, m$). At each depth $k = 1, \dots, m$, subdivide every depth-$(k-1)$ cube (referred to as a \emph{parent}) of side $\rho_{k-1}$ into $(\rho_{k-1}/\rho_k)^d$ congruent subcubes (\emph{children}) of side $\rho_k$. Group the children inside each parent into disjoint four-cell \emph{words}: consecutive blocks of four intervals when $d = 1$, and aligned $2 \times 2$ blocks of squares when $d = 2$. The number of four-cell words inside a single depth-$(k-1)$ parent is
+\[
+H_k \;:=\; \frac{1}{4}\left(\frac{\rho_{k-1}}{\rho_k}\right)^d.
+\]
+Since $\rho_{k-1}/\rho_k$ is a power of $2$ at least $1024$, $H_k$ is a multiple of $8$. Let $\mathcal{W}_{\mathrm{odd}} \subset \{0,1\}^4$ denote the set of eight four-bit words of odd Hamming weight (the four words with one $1$ and the four words with three $1$'s). Fix a canonical ordering of the four child positions within each word. Independently across all depths $k \in \{1, \dots, m\}$ and all depth-$(k-1)$ parents, assign a word from $\mathcal{W}_{\mathrm{odd}}$ to each of the $H_k$ word positions in the parent by drawing a uniformly random permutation of the balanced multiset containing $H_k/8$ copies of each word in $\mathcal{W}_{\mathrm{odd}}$.
+
+Write $B_k(x) \in \{0,1\}$ for the resulting bit on the depth-$k$ child containing $x$. A single uniformly random word from $\mathcal{W}_{\mathrm{odd}}$ enjoys four elementary properties:
+\begin{enumerate}
+\item every marginal bit is fair ($\Pr(B = 1) = 1/2$);
+\item any three distinct bit positions within the same word are mutually independent;
+\item the four bits are jointly invariant under bit complementation ($w \mapsto \mathbf{1} - w$);
+\item every word contains at least one $1$.
+\end{enumerate}
+Furthermore, because the multiset contains equally many copies of each word in $\mathcal{W}_{\mathrm{odd}}$ and its complement, \emph{exact balance} holds deterministically inside every parent: exactly half of all depth-$k$ children in each parent receive the bit $1$.
+
+For sampling without replacement inside a single parent, we record the standard total-variation coupling bound.
+
+\begin{lemma}[Word coupling inside a parent]\label{lem:word-coupling}
+Suppose $N_{\mathrm{req}}$ distinct four-cell word positions are queried inside a single depth-$(k-1)$ parent. Then the joint distribution of the actual assigned words can be coupled to $N_{\mathrm{req}}$ independent uniform draws from $\mathcal{W}_{\mathrm{odd}}$ with total-variation discrepancy at most $N_{\mathrm{req}}(N_{\mathrm{req}}-1)/(2 H_k)$.
+\end{lemma}
+
+\begin{proof}
+Draw $N_{\mathrm{req}}$ labeled indices from $\{1, \dots, H_k\}$ independently and uniformly with replacement, and assign to each index the word at that slot of the fixed balanced multiset. Because each element of $\mathcal{W}_{\mathrm{odd}}$ appears $H_k/8$ times, the resulting words are independent and uniform on $\mathcal{W}_{\mathrm{odd}}$. Conditional on the event that all $N_{\mathrm{req}}$ drawn indices are distinct, they form a uniform sample without replacement from the multiset, matching the actual joint law. The probability of a repetition is at most $\binom{N_{\mathrm{req}}}{2}/H_k = N_{\mathrm{req}}(N_{\mathrm{req}}-1)/(2 H_k)$.
+\end{proof}
+
+We now define the martingale sequence of densities $F_0, F_1, \dots, F_m$ on $Q$. Start with $F_0 := W$. For each $k = 1, \dots, m$, set on the band of index $a \in \{0, 1, \dots, m\}$:
+\begin{equation}\label{eq:Fk-def}
+F_k \;:=\; \begin{cases}
+F_{k-1} & \text{if } k \le a, \\
+2 B_k F_{k-1} & \text{if } k > a.
+\end{cases}
+\end{equation}
+Thus a band of index $a$ skips depths $1, \dots, a$ and undergoes active random testing at depths $a+1, \dots, m$; the last band ($a = m$) skips every test. Each $F_k$ is constant on each depth-$k$ cube up to null boundaries. At any active depth $k > a$, a surviving parent carries value $2^{k-1}$ and each selected child carries value $2^k$.
+
+Let $R_m \subseteq Q$ be the open set defined as the union of the interiors of all retained depth-$m$ cubes (those where $F_m > 0$) together with the entire open last band $\{x \in Q : x_1 \in I_m\}$. By construction,
+\[
+F_m \;=\; \tau^{-1} \mathbf{1}_{R_m} \qquad \text{almost everywhere on } Q.
+\]
+By exact balance in every parent, each step preserves the mean on every depth-$(k-1)$ cube. Inductively, the average of $F_m$ over any depth-$k$ cube equals the constant value of $F_k$ on that cube, and the average of $F_m$ over any tile in band $a$ equals $2^a$. Integrating over $Q$ and invoking~\eqref{eq:W-mass} gives the deterministic volume bounds
+\begin{equation}\label{eq:Rm-vol}
+\tau \;\le\; |R_m| \;\le\; p\tau.
+\end{equation}
+
+\subsection{Connected planar envelopes}
+On the line ($d = 1$) we put $\Omega_m := R_m$. In the plane ($d = 2$), $R_m$ is disconnected, so we embed it inside a slightly larger connected open set $\Omega_m \subseteq Q$ built along a nested grid skeleton. Let $\Gamma \subset \overline{Q}$ be the closed union of segments formed as follows: begin with the complete initial grid of side $\rho_0$, including $\partial Q$; then, at each depth $k = 1, \dots, m$, adjoin the boundary segments of all depth-$k$ children inside every depth-$(k-1)$ parent that has been retained so far (where a skipped test counts as passed). Each added subdivision meets the boundary of its parent, which is already in $\Gamma$; hence $\Gamma$ is path-connected.
+
+With the small parameter $\delta > 0$ specified in Section~\ref{sec:estimates}, choose
+\[
+0 \;<\; \zeta \;\le\; \min\bigl(\delta \rho_m,\; \tau^q \rho_m / 8\bigr)
+\]
+and define the planar envelope
+\begin{equation}\label{eq:Omega-def}
+\Omega_m \;:=\; R_m \cup \bigl\{z \in Q : \operatorname{dist}_\infty(z, \Gamma) < \zeta\bigr\}.
+\end{equation}
+The complete final grid of mesh $\rho_m$ has $1 + \rho_m^{-1}$ horizontal and $1 + \rho_m^{-1}$ vertical segments of unit length in $\overline{Q}$, so the clipped $\zeta$-neighborhood of $\Gamma$ inside $Q$ has area at most $4\zeta(1 + \rho_m^{-1}) \le 8\zeta/\rho_m \le \tau^q$. Thus
+\[
+|\Omega_m \setminus R_m| \;\le\; \tau^q
+\]
+holds deterministically for every random outcome. Furthermore, $\Omega_m$ is connected: neighborhoods of intersecting segments of $\Gamma$ overlap inside $Q$ (including at corners of $Q$, since $\operatorname{dist}_\infty(\cdot, \Gamma) < \zeta$ contains an open corner square of side $\zeta$ inside $Q$), every retained final cube meets $\Gamma$ along its boundary and hence intersects the $\zeta$-neighborhood, and the uncut last band likewise meets $\Gamma$.
+
+Crucially, in Section~\ref{sec:union} we will estimate the measure of unions of copies of the \emph{larger} set $\Omega_m$ while performing the averaging test against $R_m$ (see Figure~\ref{fig:anatomy} for the full geometric anatomy of $R_m$, $\Omega_m$, and the real-analytic Jordan domain $G_m$ constructed in Section~\ref{sec:indicator}). Controlling $|\Omega_m \setminus R_m|$ alone does not automatically bound unions of arbitrarily many homothetic copies of $\Omega_m$; the tree containment argument in Section~\ref{sec:containment} handles the added boundary points directly.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    retained/.style={fill=teal!55!blue!65, draw=teal!35!black, line width=0.35pt},
+    collar/.style={draw=orange!80!red!85, line width=2.2pt, line cap=round},
+    gridline/.style={draw=black!28, line width=0.3pt},
+]
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\small\bfseries, align=center] at (3.20, 8.20)
+    {(a) Dyadic bands ($m=3$), profile $W$, $R_3$, and collar $\Omega_3$};
+
+  \begin{scope}[shift={(0, 5.55)}]
+    \draw[->, black!80, line width=0.65pt] (0,0) -- (6.55,0) node[right, font=\scriptsize] {$x_1$};
+    \draw[->, black!80, line width=0.65pt] (0,0) -- (0,1.72) node[above, font=\scriptsize] {$W(x_1)$};
+
+    \draw[blue!60!black, dashed, line width=0.95pt, domain=0.22:6.35, samples=80]
+      plot (\x, {0.36 * (6.4/\x)^(0.46)});
+    \node[font=\scriptsize, text=blue!55!black] at (2.25, 1.50) {$x_1^{-1/q}$};
+
+    \fill[teal!20!white] (0,0) rectangle (0.65, 1.38);
+    \fill[teal!14!white] (0.65,0) rectangle (1.45, 0.92);
+    \fill[teal!10!white] (1.45,0) rectangle (2.85, 0.56);
+    \fill[teal!6!white]  (2.85,0) rectangle (6.40, 0.30);
+
+    \draw[teal!40!black, line width=1.15pt]
+      (0,1.38) -- (0.65,1.38) -- (0.65,0.92) -- (1.45,0.92)
+      -- (1.45,0.56) -- (2.85,0.56) -- (2.85,0.30) -- (6.40,0.30);
+
+    \node[font=\tiny\bfseries, text=teal!35!black] at (0.325, 1.15) {$2^3$};
+    \node[font=\tiny\bfseries, text=teal!35!black] at (1.05, 0.72) {$2^2$};
+    \node[font=\tiny\bfseries, text=teal!35!black] at (2.15, 0.40) {$2^1$};
+    \node[font=\tiny\bfseries, text=teal!35!black] at (4.62, 0.14) {$2^0=1$};
+
+    \foreach \bx in {0.65, 1.45, 2.85} {
+      \draw[black!35, densely dotted, line width=0.5pt] (\bx, 0) -- (\bx, -0.55);
+    }
+  \end{scope}
+
+  \fill[black!3] (0,0) rectangle (6.4,5.0);
+
+  \fill[teal!62!blue!72] (0,0) rectangle (0.65,5.0);
+  \node[font=\scriptsize\bfseries, text=white, rotate=90] at (0.325, 2.50)
+    {Uncut band $I_3$ ($F_3=\tau^{-1}$)};
+
+  \def\dxA{0.40}
+  \def\dyA{0.4167}
+  \foreach \cx/\cy in {0/0, 1/0, 0/1, 1/3, 0/4, 1/4, 1/5, 0/6, 1/9, 0/10, 0/11, 1/11} {
+    \fill[retained] ({0.65+\cx*\dxA}, {\cy*\dyA}) rectangle ({0.65+(\cx+1)*\dxA}, {(\cy+1)*\dyA});
+  }
+
+  \def\dxB{0.35}
+  \def\dyB{0.625}
+  \foreach \cx/\cy in {0/1, 2/0, 3/0, 3/1, 0/2, 1/2, 0/3, 2/3, 1/4, 2/4, 2/5, 3/5, 0/6, 1/6, 1/7, 3/6} {
+    \fill[retained] ({1.45+\cx*\dxB}, {\cy*\dyB}) rectangle ({1.45+(\cx+1)*\dxB}, {(\cy+1)*\dyB});
+  }
+
+  \def\dxC{0.8875}
+  \def\dyC{1.25}
+  \foreach \cx/\cy in {0/0, 1/0, 0/1, 3/1, 1/2, 2/2, 3/2} {
+    \fill[retained] ({2.85+\cx*\dxC}, {\cy*\dyC}) rectangle ({2.85+(\cx+1)*\dxC}, {(\cy+1)*\dyC});
+  }
+  \fill[teal!12!white] ({2.85+2*\dxC}, {3*\dyC}) rectangle ({2.85+3*\dxC}, {4*\dyC});
+  \fill[retained] ({2.85+2*\dxC}, {3*\dyC}) rectangle ({2.85+2.5*\dxC}, {3.5*\dyC});
+  \fill[retained] ({2.85+2.5*\dxC}, {3*\dyC}) rectangle ({2.85+3*\dxC}, {3.5*\dyC});
+  \fill[retained] ({2.85+2.5*\dxC}, {3.5*\dyC}) rectangle ({2.85+3*\dxC}, {4*\dyC});
+
+  \foreach \y in {0.8333, 1.6667, 2.5, 3.3333, 4.1667} {
+    \draw[gridline] (0.65, \y) -- (1.45, \y);
+  }
+  \foreach \y in {1.25, 2.5, 3.75} {
+    \draw[gridline] (1.45, \y) -- (6.40, \y);
+  }
+  \draw[gridline] (2.15, 0) -- (2.15, 5.0);
+  \draw[gridline] (4.625, 0) -- (4.625, 5.0);
+
+  \begin{scope}[opacity=0.82]
+    \draw[collar] (0,0) rectangle (6.4,5.0);
+    \draw[collar] (0.65,0) -- (0.65,5.0);
+    \draw[collar] (1.45,0) -- (1.45,5.0);
+    \draw[collar] (2.85,0) -- (2.85,5.0);
+    \draw[collar] (0.65, 2.50) -- (6.40, 2.50);
+    \draw[collar] (1.45, 1.25) -- (6.40, 1.25);
+    \draw[collar] (1.45, 3.75) -- (6.40, 3.75);
+    \draw[collar] (4.625, 0) -- (4.625, 5.0);
+    \draw[collar, line width=1.4pt] ({2.85+2.5*\dxC}, {3*\dyC}) -- ({2.85+2.5*\dxC}, {4*\dyC});
+    \draw[collar, line width=1.4pt] ({2.85+2*\dxC}, {3.5*\dyC}) -- ({2.85+3*\dxC}, {3.5*\dyC});
+  \end{scope}
+
+  \draw[black!85, line width=0.75pt] (0,0) rectangle (6.4,5.0);
+
+  \node[fill=white, draw=teal!40!black, rounded corners=1.5pt, inner sep=1.3pt,
+        font=\tiny, align=center, anchor=west] (oddbox) at (2.94, 4.38)
+    {odd-parity\\[-1.5pt]$2{\times}2$ (1 or 3)\\[-1.5pt]50\% balance};
+  \draw[->, teal!40!black, line width=0.8pt] (oddbox.east) -- (4.92, 4.52);
+
+  \node[font=\scriptsize, below=2pt] at (0.0, 0) {$0$};
+  \node[font=\scriptsize, below=2pt] at (0.65, 0) {$t_3$};
+  \node[font=\scriptsize, below=2pt] at (1.45, 0) {$t_2$};
+  \node[font=\scriptsize, below=2pt] at (2.85, 0) {$t_1$};
+  \node[font=\scriptsize, below=2pt] at (6.40, 0) {$1$};
+  \node[font=\scriptsize, left=2pt] at (0, 0) {$0$};
+  \node[font=\scriptsize, left=2pt] at (0, 5.0) {$1$};
+  \node[font=\scriptsize, rotate=90] at (-0.42, 2.5) {$x_2$};
+
+  \begin{scope}[shift={(0.05, -0.85)}]
+    \fill[retained] (0,0) rectangle (0.34,0.22);
+    \node[font=\scriptsize, anchor=west] at (0.40, 0.11) {Retained $R_m$};
+    \draw[collar, line width=2.2pt] (2.45, 0.11) -- (2.85, 0.11);
+    \node[font=\scriptsize, anchor=west] at (2.93, 0.11) {$\zeta$-collar on $\Gamma$ ($\Omega_m\setminus R_m$)};
+  \end{scope}
+\end{scope}
+
+\begin{scope}[shift={(8.85, 0.0)}]
+  \node[font=\small\bfseries, align=center] at (3.35, 8.20)
+    {(b) Analytic Jordan domain $G_m\Subset\Omega_m$ (\S8)};
+
+  \begin{scope}[shift={(0.45, 0.65)}]
+    \fill[teal!10!white, draw=teal!45!black, densely dashed, line width=0.8pt, rounded corners=12pt]
+      (-0.32,-0.32) -- (4.02,-0.32) -- (4.02,1.53) -- (5.87,1.53) -- (5.87,5.87)
+      -- (3.38,5.87) -- (3.38,4.02) -- (-0.32,4.02) -- cycle;
+    \node[font=\scriptsize\bfseries, text=teal!40!black] at (0.65, 4.35) {$\Omega_m$ (connected open)};
+
+    \def\u{1.85}
+    \foreach \gx/\gy in {0/0, 1/0, 0/1, 1/1, 2/1, 2/2} {
+      \draw[black!35, densely dotted, line width=0.55pt]
+        ({\gx*\u}, {\gy*\u}) rectangle ({(\gx+1)*\u}, {(\gy+1)*\u});
+    }
+
+    \path[fill=teal!26!blue!22, draw=blue!65!black, dashed, line width=0.95pt, rounded corners=5pt]
+      (0.20, 0.20) -- (1.65, 0.20) -- (1.65, 0.685)
+      -- (2.05, 0.685) -- (2.05, 0.20) -- (3.50, 0.20) -- (3.50, 1.65)
+      -- (2.05, 1.65) -- (2.05, 1.165) -- (1.65, 1.165) -- (1.65, 1.65)
+      -- (1.165, 1.65) -- (1.165, 2.05) -- (1.65, 2.05) -- (1.65, 2.535)
+      -- (2.05, 2.535) -- (2.05, 2.05) -- (3.50, 2.05) -- (3.50, 2.535)
+      -- (3.90, 2.535) -- (3.90, 2.05) -- (5.35, 2.05) -- (5.35, 3.50)
+      -- (4.865, 3.50) -- (4.865, 3.90) -- (5.35, 3.90) -- (5.35, 5.35)
+      -- (3.90, 5.35) -- (3.90, 3.90) -- (4.385, 3.90) -- (4.385, 3.50)
+      -- (3.90, 3.50) -- (3.90, 3.015) -- (3.50, 3.015) -- (3.50, 3.50)
+      -- (2.05, 3.50) -- (2.05, 3.015) -- (1.65, 3.015) -- (1.65, 3.50)
+      -- (0.20, 3.50) -- (0.20, 2.05) -- (0.685, 2.05) -- (0.685, 1.65)
+      -- (0.20, 1.65) -- cycle;
+
+    \draw[red!68!black, line width=1.25pt, rounded corners=7pt]
+      (0.27, 0.27) -- (1.58, 0.27) -- (1.58, 0.745)
+      -- (2.12, 0.745) -- (2.12, 0.27) -- (3.43, 0.27) -- (3.43, 1.58)
+      -- (2.12, 1.58) -- (2.12, 1.105) -- (1.58, 1.105) -- (1.58, 1.58)
+      -- (1.105, 1.58) -- (1.105, 2.12) -- (1.58, 2.12) -- (1.58, 2.595)
+      -- (2.12, 2.595) -- (2.12, 2.12) -- (3.43, 2.12) -- (3.43, 2.595)
+      -- (3.97, 2.595) -- (3.97, 2.12) -- (5.28, 2.12) -- (5.28, 3.43)
+      -- (4.805, 3.43) -- (4.805, 3.97) -- (5.28, 3.97) -- (5.28, 5.28)
+      -- (3.97, 5.28) -- (3.97, 3.97) -- (4.445, 3.97) -- (4.445, 3.43)
+      -- (3.97, 3.43) -- (3.97, 2.955) -- (3.43, 2.955) -- (3.43, 3.43)
+      -- (2.12, 3.43) -- (2.12, 2.955) -- (1.58, 2.955) -- (1.58, 3.43)
+      -- (0.27, 3.43) -- (0.27, 2.12) -- (0.745, 2.12) -- (0.745, 1.58)
+      -- (0.27, 1.58) -- cycle;
+
+    \draw[orange!85!black, line width=1.15pt]
+      (2.775, 0.925) -- (0.925, 0.925) -- (0.925, 2.775)
+      -- (2.775, 2.775) -- (4.625, 2.775) -- (4.625, 4.625);
+    \foreach \cx/\cy in {0.925/0.925, 2.775/0.925, 0.925/2.775, 2.775/2.775, 4.625/2.775, 4.625/4.625} {
+      \fill[orange!85!black] (\cx, \cy) circle (2.2pt);
+    }
+
+    \fill[black] (0.925, 2.775) circle (2.9pt);
+    \node[font=\scriptsize\bfseries, anchor=north west, inner sep=1.0pt,
+          fill=teal!26!blue!22, fill opacity=0.85, text opacity=1]
+      at (1.00, 2.66) {$x_0\in G_m$};
+
+    \draw[<->, red!65!black, line width=0.75pt] (3.05, 1.65) -- (3.05, 2.05);
+    \node[fill=white, draw=black!50, rounded corners=1.5pt, inner sep=2pt,
+          font=\tiny, align=center] at (4.92, 0.85)
+      {Non-tree adjacency:\\[-1pt]\textbf{positive gap} (keeps disk)};
+    \draw[->, black!70, line width=0.6pt] (4.05, 1.15) -- (3.15, 1.85);
+
+    \node[fill=white, draw=black!50, rounded corners=1.5pt, inner sep=2pt,
+          font=\tiny, align=center] at (1.50, 5.25)
+      {Thin midpoint bridge\\[-1pt]\& mollified corners};
+    \draw[->, black!70, line width=0.6pt] (2.35, 4.95) -- (3.65, 3.15);
+
+    \node[fill=white, draw=red!55!black, rounded corners=1.5pt, inner sep=2.2pt,
+          font=\tiny, align=center, text=red!60!black] at (1.60, 6.28)
+      {\textbf{Analytic $\partial G_m$} (trig.\ poly., $\mathbb{Q}$ coeffs.)\\[-1pt]
+       {\color{blue!65!black}$C^1$-close to smooth $\partial V$}};
+    \draw[->, red!60!black, line width=0.65pt] (3.20, 6.00) -- (4.05, 5.25);
+  \end{scope}
+
+  \begin{scope}[shift={(-0.20, -0.85)}]
+    \draw[orange!85!black, line width=1.15pt] (0.00, 0.11) -- (0.36, 0.11);
+    \fill[orange!85!black] (0.18, 0.11) circle (1.8pt);
+    \node[font=\scriptsize, anchor=west, inner xsep=1pt] at (0.42, 0.11) {Spanning tree};
+
+    \draw[blue!65!black, dashed, line width=0.95pt] (2.58, 0.11) -- (2.94, 0.11);
+    \node[font=\scriptsize, anchor=west, inner xsep=1pt] at (3.00, 0.11) {Smooth $\partial V$};
+
+    \draw[red!68!black, line width=1.25pt] (4.95, 0.11) -- (5.31, 0.11);
+    \node[font=\scriptsize, anchor=west, inner xsep=1pt] at (5.37, 0.11) {Analytic $\partial G_m$};
+  \end{scope}
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Construction anatomy of the planar prototypes $G_m \Subset \Omega_m \subset Q = (0,1)^2$ (schematic, illustrated for $m = 3$). (a)~Dyadic bands $I_a$ with weight profile $W = 2^a \le x_1^{-1/q}$, odd-parity $2 \times 2$ retained cubes $R_m$, and $\zeta$-collar around the retained grid skeleton $\Gamma$ (\S\ref{sec:construction}). (b)~Spanning-tree square-and-bridge smoothing $V$ and $C^1$-close rational trigonometric-polynomial Jordan curve $\partial G_m \Subset \Omega_m$ (Proposition~\ref{prop:jordan}).}
+\label{fig:anatomy}
+\end{figure}
+
+\section{Parameter blocks, tree capacity, and the two core uniform estimates}\label{sec:estimates}
+
+We write $T$ for an indexed homothety $T(x) = b + Lx$ ($b \in \mathbb{R}^d$, $L > 0$) paired with its template index $m = m(T)$. Denote its enclosing cube by $U_T := TQ$, and for any function $f$ on $Q$ write $f^T := f \circ T^{-1}$ extended by zero outside $U_T$.
+
+\subsection{Blocks, parameter trees, and capacity}
+A \emph{block} $B = (m, D, j)$ fixes a template index $m \ge 1$, a dyadic scale $D \in 2^{\mathbb{Z}}$, and a lattice vector $j \in \mathbb{Z}^d$; a copy $T$ belongs to $B$ if its template is $m$ and its parameters satisfy
+\[
+D \;\le\; L \;<\; 2D, \qquad b \;\in\; D\bigl(j + [0,1)^d\bigr).
+\]
+Every copy $T$ in $B$ has enclosing cube $U_T \subseteq D(j + [0,3]^d)$. Subtracting $Dj$ and dividing by $D$ maps the parameter range of $B$ onto the normalized parameter box $[0,1)^d \times [1,2)$, which serves as the root of a finite rooted tree. Given an inverse power of two $\delta > 0$ (chosen below), subdivide $[0,1)^d \times [1,2)$ into nested half-open parameter cells of side $\delta \rho_k$ at depths $k = 1, \dots, m$.
+
+For any nonempty finite family $\mathcal{F}$ of copies in a single block $B$, let $\mathcal{T} = \mathcal{T}(\mathcal{F})$ be the subtree consisting of all occupied parameter cells (with leaves at depth $m$). If $\mu$ is a probability measure supported on $\mathcal{F}$, write $\mu(v)$ for the total $\mu$-mass at or below vertex $v \in \mathcal{T}$, and define the tree energy and capacity
+\begin{equation}\label{eq:energy-cap}
+I(\mu) \;:=\; 1 + \sum_{k=1}^m 2^{k-1} \sum_{\operatorname{depth}(v) = k} \mu(v)^2,
+\qquad
+\kappa \;=\; \kappa(\mathcal{F}) \;:=\; \frac{1}{\min_{\mu} I(\mu)}.
+\end{equation}
+The minimum is attained by compactness on the finite simplex. Writing $r(v,w) \in \{0, 1, \dots, m\}$ for the depth of the deepest common ancestor of leaves $v$ and $w$, the identity $1 + \sum_{k=1}^{r(v,w)} 2^{k-1} = 2^{r(v,w)}$ shows that
+\[
+I(\mu) \;=\; \sum_{v, w} 2^{r(v,w)} \mu(v)\mu(w),
+\]
+the expectation of $2^{r(X,Y)}$ for two independent draws $X, Y \sim \mu$ (where copies falling in the same depth-$m$ cell share depth $m$). Since $1 \le 2^{r(v,w)} \le 2^m = \tau^{-1}$, we always have $\tau \le \kappa \le 1$.
+
+\begin{theorem}[Union estimate~\textup{(U)}]\label{thm:U}
+There exists a realization of the random sets at each stage $m \ge 1$ such that, for every block $B = (m, D, j)$ and every nonempty finite family $\mathcal{F}$ of copies in $B$,
+\begin{equation*}\label{eq:U}\tag{U}
+\Bigl|\bigcup_{T \in \mathcal{F}} T\Omega_m\Bigr| \;\le\; C_p D^d \kappa(\mathcal{F}).
+\end{equation*}
+\end{theorem}
+
+\subsection{Block colors and separated products}
+Assign each block $B = (m, D, j)$ one of $2 \cdot 4^d$ \emph{colors}, determined by $\log_2 D \bmod 2$ and the $d$ residues $j_1, \dots, j_d \bmod 4$. For a fixed template $m$ and a fixed color, any two copies with intersecting enclosing cubes either lie in the same block or have scale ratio at least $2$: distinct translation boxes of the same color at a fixed dyadic $D$ have disjoint enlarged cubes $D(j + [0,3]^d)$, while distinct dyadic scales $D$ of the same color differ by at least a factor of $4$ (so $L_1 / L_2 > 4/2 = 2$).
+
+We say that two copies of template $m$ are \emph{close at depth $k$} ($1 \le k \le m$) if they belong to the same block and either $k = 1$ or all $d+1$ normalized parameter differences satisfy
+\[
+\max\bigl(\| (b - b')/D \|_\infty,\; |L - L'|/D\bigr) \;\le\; 4\delta \rho_{k-1}.
+\]
+Order levels $r = (m, k)$ ($m \ge 1$, $1 \le k \le m$) lexicographically, and set
+\[
+\varepsilon_r \;:=\; 2^{-m^2 - k}, \qquad \beta_r \;:=\; \frac{\rho_{k-1}}{64}.
+\]
+
+\begin{theorem}[Product estimate~\textup{(P)}]\label{thm:P}
+There exists a simultaneous sequence of realizations for $m = 1, 2, \dots$ satisfying both Theorem~\ref{thm:U} and the following property. Consider at most $n$ factors $F_{s_i}^{T_i}$ whose maps $T_i$ all belong to blocks of a single color, where $F_s$ always denotes the depth-$s$ density of the template of $T_i$. Let $r = (m, k)$ with $k \ge 1$ be the lexicographically largest level present among the factors, and assume no template larger than $m$ appears. Call the factors at level $r$ \emph{active}. Choose one transformed tile $P_i$ of $T_i$ per factor, and let $J$ be any axis-parallel box contained in $\bigcap_i P_i$ with all side lengths at most $l > 0$. Assume that every map has scale $L_i \ge l$, that every active map also satisfies $\beta_r L_i \le l$, and that no two active maps are close at depth $k$. Replacing every active factor $F_k^{T_i}$ by $F_{k-1}^{T_i}$ while leaving all other factors unchanged, we have
+\begin{equation*}\label{eq:P}\tag{P}
+\int_J \prod_i F_{s_i}^{T_i} \;\le\; \int_J \prod_i F_{\tilde{s}_i}^{T_i} \;+\; \varepsilon_r l^d,
+\end{equation*}
+where $\tilde{s}_i = k-1$ for active indices and $\tilde{s}_i = s_i$ otherwise.
+\end{theorem}
+
+Note that the error $\varepsilon_r l^d$ in~\eqref{eq:P} is measured in absolute units of $l^d$ regardless of how small $|J|/l^d$ may be. This allows us to keep the original box $J$ fixed throughout the reduction of an $n$-fold product in Section~\ref{sec:moments} even as factors exit.
+
+\subsection{Deterministic parameter hierarchy and permutation concentration}
+At stage $m \ge 1$, set
+\[
+\Lambda \;:=\; (2^{m+1} + 1)^{m+1},
+\]
+and choose $\delta$ to be an inverse power of $2$ satisfying $512 \Lambda \delta \le \tau$. Define the nested mesh scales
+\begin{equation}\label{eq:rho-def}
+\rho_k \;:=\; \rho_0 \, 2^{-P_0 \cdot 8^k} \qquad (1 \le k \le m),
+\end{equation}
+where $P_0 \in \mathbb{Z}_{\ge 1}$ is chosen sufficiently large to satisfy the four explicit inequalities collected in Proposition~\ref{prop:mesh-admissible} (Section~\ref{sec:mesh-choice}). In particular, $\rho_1$ refines every earlier template's final mesh. Sections~\ref{sec:union} and~\ref{sec:product} prove that, for sufficiently large $P_0$, the events~\eqref{eq:U} and~\eqref{eq:P} hold simultaneously with positive probability, allowing us to fix one deterministic realization at stage $m$ before advancing to $m+1$.
+
+Both tail estimates rely on the following bounded-differences inequality for independent uniform permutations.
+
+\begin{lemma}[Permutation concentration]\label{lem:perm-conc}
+Suppose a real-valued observable $Z$ is a function of finitely many independent uniformly random permutations $\pi_1, \dots, \pi_M$, where $\pi_j$ permutes $N_j$ labeled entries. If swapping any two entries of $\pi_j$ changes $Z$ by at most $b_j$, then for every $u > 0$,
+\[
+\Pr\bigl(|Z - \mathbb{E}Z| \ge u\bigr) \;\le\; 2 \exp\!\left(-\frac{2u^2}{\Sigma}\right), \qquad \Sigma \;:=\; \sum_{j=1}^M N_j b_j^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Expose the labeled entries of $\pi_1, \dots, \pi_M$ one at a time in a fixed order, forming a Doob martingale for $Z$. When exposing an entry of $\pi_j$, any two possible values for that entry can be paired bijectively by applying a single transposition to the remaining unexposed entries of $\pi_j$. Each martingale difference $\Delta$ therefore has conditional mean zero and conditional range length at most $b_j$. For any real random variable $\Delta$ with $\mathbb{E}\Delta = 0$ and range of length at most $b_j$, the cumulant generating function $\psi(s) := \log \mathbb{E}[e^{s\Delta}]$ satisfies $\psi(0) = \psi'(0) = 0$ and $\psi''(s) \le b_j^2/4$ (as the variance of an exponentially tilted variable supported on an interval of length $b_j$ is at most $b_j^2/4$). Hence $\mathbb{E}[e^{s\Delta} \mid \text{past}] \le \exp(s^2 b_j^2/8)$ for all $s \in \mathbb{R}$. Iterating across all entries yields $\mathbb{E}[e^{s(Z - \mathbb{E}Z)}] \le \exp(s^2 \Sigma / 8)$; applying Markov's inequality and optimizing at $s = 4u/\Sigma$ (for both $Z - \mathbb{E}Z$ and $\mathbb{E}Z - Z$, with the degenerate case $\Sigma = 0$ immediate) completes the proof. The same argument holds conditionally on any earlier levels held fixed.
+\end{proof}
+
+\section{Tree survival and proof of the union estimate}\label{sec:union}
+
+A spatial point $z$ may survive a family of tests even when two distinct vertices of the parameter tree query the same cell or different bit positions within the same four-bit word. We first prove a general survival bound accommodating such intra-depth dependencies.
+
+\subsection{The tree survival lemma}
+\begin{lemma}[Tree survival lemma]\label{lem:tree-survival}
+Let $(S, \nu_S)$ be a finite measure space and let $\mathcal{T}$ be a finite rooted tree. At each point $z \in S$, prescribe deterministically and measurably which nonroot vertices of $\mathcal{T}$ are skipped (with the same rule for every path passing through a vertex). At each depth, assign to the nonroot vertices random fair bits $\{B_v(z)\}$ whose joint distribution at each fixed $z$ is invariant under global bit complementation and pairwise independent except that some bits may be identical; assume different depths are independent and that the survival probabilities are measurable in $z$. A root-to-leaf path \emph{succeeds} at $z$ if every unskipped vertex on it has bit $1$. Writing $s_v(z)$ for the number of skipped vertices along the path to leaf $v$, we have
+\begin{equation*}\label{eq:S}\tag{S}
+\int_S \Pr\bigl(\text{some path succeeds at } z\bigr)\,d\nu_S(z) \;\le\; 128\,\kappa(\mathcal{T})\,\max_{v} \int_S 2^{s_v(z)}\,d\nu_S(z),
+\end{equation*}
+where $\kappa(\mathcal{T}) = 1/\min_\mu \sum_{v,w} 2^{r(v,w)}\mu(v)\mu(w)$ is the full capacity of $\mathcal{T}$ with kernel $2^{r(v,w)}$.
+\end{lemma}
+
+\begin{proof}
+We divide the proof into a pointwise supermartingale bound and a potential-theoretic integration step.
+
+\emph{Step 1: Pointwise bound.} Fix $z \in S$. For leaves $v, w$ of $\mathcal{T}$, let $b(v,w)$ count the unskipped (tested) common nonroot ancestors of $v$ and $w$, and let $\kappa_z$ be the capacity of $\mathcal{T}$ with kernel $K_z(v,w) := 2^{b(v,w)}$. For any probability $\mu$ on the leaves, writing $b_u$ for the number of tested vertices on the path from the root through $u$, we have
+\[
+\sum_{v,w} 2^{b(v,w)} \mu(v)\mu(w) \;=\; 1 + \sum_{u \text{ tested}} 2^{b_u - 1} \mu(u)^2.
+\]
+Remove the initial constant $1$ and add the terminal penalty $\sum_{v \text{ leaf}} 2^{b_v} \mu(v)^2$; the resulting modified energy is strictly positive on the probability simplex. For every vertex $u \in \mathcal{T}$, define $g(u) > 0$ to be the reciprocal of the minimum of this modified energy over probability measures on the subtree rooted at $u$, counting tests strictly below $u$. Then $g(v) = 1$ at every leaf $v$. Minimizing separately conditional on the total masses placed on the children of an internal vertex $u$ gives the recursion
+\[
+g(u) \;=\; \sum_{i \text{ skipped child of } u} g(i) \;+\; \sum_{i \text{ tested child of } u} \frac{g(i)}{2 + g(i)}.
+\]
+Indeed, sending mass $q_i$ into a child $i$ contributes $q_i^2 / g(i)$ if $i$ is skipped, and $q_i^2(1 + 2/g(i))$ if $i$ is tested (the factor $2$ reflecting the extra test at $i$ on all deeper terms, and the $1$ reflecting the $2^{1-1} = 1$ term at $i$ itself); minimizing $\sum_i c_i q_i^2$ subject to $\sum_i q_i = 1$ yields $(\sum_i c_i^{-1})^{-1}$.
+
+Expose the random bits depth by depth, starting with the root marked \emph{live}. From depth $k-1$ to depth $k$, carry forward all skipped children of live vertices, those tested children of live vertices whose bit is $1$, and any live leaf unchanged to the final depth. Let $X_k$ be the sum of $g$ over the vertices live at depth $k$. Set $a_0 := 1/32$ and $\psi(x) := 1 - (1 - x/a_0)_+^2$. We claim that $\psi(X_k)$ is a supermartingale.
+
+Condition on depth $k-1$ and write $X := X_{k-1}$, $Y := X_k$. If $X \ge a_0$, then $\psi(X) = 1 \ge \mathbb{E}[\psi(Y) \mid \mathcal{F}_{k-1}]$ trivially (since $\psi \le 1$ everywhere). Assume $X < a_0$. Every tested child $i$ of a live vertex then satisfies $g(i)/(2 + g(i)) \le X < a_0$, whence $g(i) \le 2a_0/(1 - a_0)$. Conditional on $\mathcal{F}_{k-1}$, the mean increment $\Delta := \mathbb{E}[Y \mid \mathcal{F}_{k-1}] - X$ satisfies
+\[
+\Delta \;=\; \sum_{i \text{ tested}} \left(\frac{g(i)}{2} - \frac{g(i)}{2 + g(i)}\right) \;=\; \sum_{i \text{ tested}} \frac{g(i)^2}{2(2 + g(i))}.
+\]
+Because distinct bits at depth $k$ are either independent or identical, all pairwise covariances are nonnegative and each individual bit has variance $1/4$, so
+\[
+\operatorname{Var}(Y \mid \mathcal{F}_{k-1}) \;\ge\; \frac{1}{4}\sum_{i \text{ tested}} g(i)^2 \;\ge\; \Delta.
+\]
+Moreover, since $g(i)/2 \le a_0/(1 - a_0) < 1$, each tested child's contribution to $\Delta$ is at most $g(i)/2$ times its contribution $g(i)/(2 + g(i))$ to $X$, giving $0 \le \Delta \le X$.
+
+By complementation invariance at depth $k$, the law of $Y - \Delta$ conditional on $\mathcal{F}_{k-1}$ is symmetric about $X$. For the convex function $\eta(x) := (a_0 - x)_+^2$, on the lower half $x \le X < a_0$ we have the exact identity $\eta(x) = \eta(X) + \eta'(X)(x - X) + (x - X)^2$, whereas everywhere else $\eta(x) \ge \eta(X) + \eta'(X)(x - X)$. Taking conditional expectation and using symmetry of $Y - \Delta - X$ gives
+\[
+\mathbb{E}\bigl[(a_0 - Y + \Delta)_+^2 \mid \mathcal{F}_{k-1}\bigr] \;\ge\; (a_0 - X)^2 + \frac{1}{2}\operatorname{Var}(Y \mid \mathcal{F}_{k-1}).
+\]
+To remove the shift $\Delta$, note that for any $y \ge 0$ and $\Delta \ge 0$, $(a_0 - y + \Delta)_+^2 - (a_0 - y)_+^2 \le 2(a_0 + \Delta)\Delta$, since the derivative of $(a_0 - y + t)_+^2$ with respect to $t \in [0, \Delta]$ is at most $2(a_0 + \Delta)$. Because $\Delta \le X < a_0 = 1/32$, we have
+\[
+2(a_0 + \Delta)\Delta \;\le\; 4a_0\Delta \;=\; \frac{1}{8}\Delta \;\le\; \frac{1}{2}\operatorname{Var}(Y \mid \mathcal{F}_{k-1}).
+\]
+Therefore $\mathbb{E}[(a_0 - Y)_+^2 \mid \mathcal{F}_{k-1}] \ge (a_0 - X)^2$, which is equivalent to $\mathbb{E}[\psi(Y) \mid \mathcal{F}_{k-1}] \le \psi(X)$.
+
+At the final depth, $g = 1 > a_0$ at every surviving leaf, so $\psi(X_{\mathrm{final}})$ equals the indicator that at least one path succeeds. Thus $\Pr(\text{some path succeeds at } z) \le \psi(g(\mathrm{root})) \le (2/a_0)\,g(\mathrm{root}) = 64\,g(\mathrm{root})$. If $\kappa_z \le 1/2$, then every probability $\mu$ has original energy $E(\mu) \ge 1/\kappa_z \ge 2$, while removing $1$ and adding a positive terminal term leaves the modified energy at least $E(\mu) - 1 \ge E(\mu)/2$; hence $g(\mathrm{root}) \le 2\kappa_z$ and the survival probability is at most $128\kappa_z$. If $\kappa_z > 1/2$, the survival probability is trivially at most $1 < 128\kappa_z$. Thus in every case
+\begin{equation}\label{eq:pointwise-surv}
+\Pr\bigl(\text{some path succeeds at } z\bigr) \;\le\; 128\,\kappa_z.
+\end{equation}
+
+\emph{Step 2: Integrating the capacity bound.} Because there are only finitely many skip configurations on the finite tree $\mathcal{T}$, we may select for each $z \in S$ a minimizing probability $\mu_z$ for $K_z$ in a measurable way (choosing one minimizer per skip configuration). Write $P_z(v) := \sum_w K_z(v,w)\mu_z(w)$ for its potential. For any two distinct leaves $v, w$ with $\mu_z(v), \mu_z(w) > 0$, transferring small mass $\pm t$ between $w$ and $v$ is admissible, so the first variation $2(P_z(v) - P_z(w))$ vanishes. Hence $P_z$ is constant on $\operatorname{supp}(\mu_z)$, and averaging against $\mu_z$ shows that this constant equals the minimum energy $1/\kappa_z$.
+
+If instead $\mu_z(v) = 0$, let $u$ be the deepest ancestor of $v$ with $\mu_z(u) > 0$, and pick a leaf $w \in \operatorname{supp}(\mu_z)$ below $u$. For any $y \in \operatorname{supp}(\mu_z)$ outside the subtree of $u$, $v$ and $w$ share the exact same prefix with $y$; for $y \in \operatorname{supp}(\mu_z)$ inside the subtree of $u$, the child of $u$ leading to $v$ has zero $\mu_z$-mass, so $v$ shares only the prefix up to $u$ with $y$, whereas $w$ shares at least that prefix. Hence $K_z(v,y) \le K_z(w,y)$ for every $y \in \operatorname{supp}(\mu_z)$, giving $P_z(v) \le P_z(w) = 1/\kappa_z$ for \emph{all} leaves $v$.
+
+Define the nonnegative measure $\nu$ on the leaves of $\mathcal{T}$ by $\nu(w) := \int_S \kappa_z \mu_z(w)\,d\nu_S(z)$, whose total mass is $M_\nu := \int_S \kappa_z\,d\nu_S(z)$. Since every common nonroot ancestor of $v$ and $w$ is either tested or skipped on the path to $v$, we have $r(v,w) \le b(v,w) + s_v(z)$, so for every leaf $v$,
+\[
+\sum_w 2^{r(v,w)} \nu(w) \;\le\; \int_S 2^{s_v(z)} \kappa_z P_z(v)\,d\nu_S(z) \;\le\; \int_S 2^{s_v(z)}\,d\nu_S(z).
+\]
+Integrating against $\nu$ in $v$ yields $\sum_{v,w} 2^{r(v,w)} \nu(v)\nu(w) \le M_\nu \max_v \int_S 2^{s_v(z)}\,d\nu_S(z)$. When $M_\nu > 0$, normalizing $\nu/M_\nu$ to a probability measure bounds the left-hand side below by $M_\nu^2/\kappa(\mathcal{T})$, whence $M_\nu \le \kappa(\mathcal{T}) \max_v \int_S 2^{s_v(z)}\,d\nu_S(z)$ (trivially true when $M_\nu = 0$). Combining this with~\eqref{eq:pointwise-surv} establishes~\eqref{eq:S}.
+\end{proof}
+
+\subsection{Shortening the parameter tree}
+Normalize a block $B = (m, D, j)$ so that its parameter box is $[0,1)^d \times [1,2)$ and every enclosing cube $U_T$ lies in $[0,3]^d$. Let $\mathcal{T}$ be the occupied parameter tree of a nonempty finite family in $B$. Traverse every root-to-leaf path of $\mathcal{T}$ and \emph{stop} at the first vertex having strictly more than $2^{m+1}$ occupied children; retain that vertex as a new leaf and discard all of its strict descendants. All other paths continue to their original depth-$m$ leaves. Call the resulting pruned tree $\mathcal{T}'$, and write $\kappa := \kappa(\mathcal{T})$, $\kappa' := \kappa(\mathcal{T}')$. Because every retained internal vertex has at most $2^{m+1}$ children, $\mathcal{T}'$ contains at most
+\[
+\sum_{j=0}^m (2^{m+1})^j \;\le\; (2^{m+1} + 1)^{m+1} \;=\; \Lambda
+\]
+vertices in total.
+
+\begin{lemma}[Lifting lemma]\label{lem:lifting}
+With respect to the last-common-depth kernel $2^{r(v,w)}$, we have $\kappa' \le 2\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu'$ minimize the energy on $\mathcal{T}'$. For each stopped leaf $u$ of $\mathcal{T}'$ at depth $j < m$, let $N_u > 2^{m+1}$ be its number of occupied children in $\mathcal{T}$. Pick one terminal leaf of $\mathcal{T}$ beneath each of these $N_u$ children, and split $\mu'(u)$ equally among those $N_u$ leaves; keep $\mu'$ unchanged on all unstopped leaves (placing mass on any one copy inside a terminal cell if several share it). This defines a probability $\mu$ on $\mathcal{T}$.
+
+Sample $(U, V)$ independently from $\mu'$, and lift each coordinate independently as above to $(X, Y)$ of law $\mu$. Whenever $U \neq V$, or $U = V$ is an unstopped leaf, we have $r_{\mathcal{T}}(X,Y) = r_{\mathcal{T}'}(U,V)$. Conditional on $U = V = u$ for a stopped leaf $u$ at depth $j$, the lifted leaves $X$ and $Y$ choose the same child of $u$ with probability $1/N_u$ (where $r_{\mathcal{T}}(X,Y) \le m$) and distinct children with probability $1 - 1/N_u$ (where $r_{\mathcal{T}}(X,Y) = j$). Therefore
+\[
+\frac{\mathbb{E}\bigl[2^{r_{\mathcal{T}}(X,Y)} \mid U = V = u\bigr]}{2^j} \;\le\; 1 - \frac{1}{N_u} + \frac{2^{m-j}}{N_u} \;\le\; 1 + 2^{-m-1} \cdot 2^m \;=\; \frac{3}{2}.
+\]
+Averaging over $(U, V)$ yields $1/\kappa \le I_{\mathcal{T}}(\mu) \le \frac{3}{2} I_{\mathcal{T}'}(\mu') = 3/(2\kappa')$, so $\kappa' \le \frac{3}{2}\kappa \le 2\kappa$.
+\end{proof}
+
+Notice that if the root itself stops, then $\kappa' = 1$, hence $\kappa \ge 1/2$, and the entire box $[0,3]^d$ has volume $3^d \le 9 \le 18\kappa$, immediately yielding~\eqref{eq:U}. We therefore assume henceforth that the shortened tree $\mathcal{T}'$ has at least one edge.
+
+\subsection{Containment for the full output \texorpdfstring{$\Omega_m$}{Omega\_m}}\label{sec:containment}
+For every nonroot vertex $v \in \mathcal{T}'$ at depth $k \in \{1, \dots, m\}$, let $T_v$ be the \emph{representative} map corresponding to the lower corner of its parameter cell. For any descendant map $T$ in the subtree of $v$ and any $z \in [0,3]^d$, both scales are at least $1$ and both translations and scales differ by at most $\delta \rho_k$; writing $T^{-1}z - T_v^{-1}z = L^{-1}(b_v - b) + L^{-1} L_v^{-1}(L_v - L)(z - b_v)$ and noting $\|z - b_v\|_\infty \le 3$, we obtain
+\begin{equation}\label{eq:rep-disp}
+\|T^{-1}z - T_v^{-1}z\|_\infty \;\le\; 4\delta \rho_k.
+\end{equation}
+
+Remove from $[0,3]^d$ all points $z$ for which there exists a nonroot vertex $v \in \mathcal{T}'$ at depth $k$ such that some coordinate of $T_v^{-1}z$ lies within $6\delta \rho_k$ of a depth-$k$ grid boundary (including $0$ and $1$). At depth $k$, there are at most $1 + \rho_k^{-1} \le 2/\rho_k$ grid hyperplanes per coordinate; since $L_v < 2$, each hyperplane pulls back to a strip of width at most $24\delta \rho_k$ and transverse measure at most $3^{d-1} \le 3$ inside $[0,3]^d$. Summing over $d \le 2$ coordinates and at most $\Lambda$ vertices gives total removed volume at most
+\[
+\Lambda \cdot 2 \cdot \frac{2}{\rho_k} \cdot (24\delta \rho_k) \cdot 3 \;=\; 288\Lambda\delta \;\le\; \tau,
+\]
+using $512\Lambda\delta \le \tau$.
+
+For each depth-$1$ child $i$ of the root in $\mathcal{T}'$ and each $z \in [0,3]^d$, define $a_i(z)$ to be the maximum of $0$ and all band indices $a \in \{0, \dots, m\}$ whose closed horizontal interval $\overline{I_a}$ meets the interval of radius $6\delta \rho_1$ centered at $(T_i^{-1}z)_1$. Each band $a$ of width $w_a$ contributes at most $3^{d-1} \cdot 2 \cdot 2^a(w_a + 12\delta \rho_1) \le 6 \cdot 2^a (w_a + 12\delta \rho_1)$ to the integral of $2^{a_i(z)}$ over $[0,3]^d$ (since $L_i < 2$). Including the baseline contribution $1$ over $[0,3]^d$ (volume $3^d \le 9$) and applying~\eqref{eq:W-mass} together with the mesh condition $72\delta\rho_1 \sum_{a=0}^m 2^a \le 1$ from Section~\ref{sec:mesh-choice}, we obtain
+\begin{equation}\label{eq:enlarged-skip}
+\int_{[0,3]^d} 2^{a_i(z)}\,dz \;\le\; 9 + 6p + 72\delta \rho_1 \sum_{a=0}^m 2^a \;\le\; 10 + 6p.
+\end{equation}
+
+Define the \emph{relaxed test} on $\mathcal{T}'$ at $z \in [0,3]^d$ as follows: a root-to-leaf path passing through depth-$1$ child $i$ passes the relaxed test if, at every vertex $v$ on the path of depth $k > a_i(z)$, the representative preimage $T_v^{-1}z$ lies in $Q$ and its depth-$k$ cell has bit $B_k(T_v^{-1}z) = 1$ (testing depth $1$ whenever $a_i(z) = 0$; out-of-range positions fail when tested).
+
+\begin{lemma}[Containment off the removed strips]\label{lem:containment}
+Every point $z \in \bigcup_{T \in \mathcal{F}} T\Omega_m$ outside the removed strips passes the relaxed test along the branch of $\mathcal{T}'$ containing $T$.
+\end{lemma}
+
+\begin{proof}
+Let $z = Tw$ with $w \in \Omega_m$, and let $r_0 \in \{1, \dots, m\}$ be the leaf depth attained by $T$ in $\mathcal{T}'$. Suppose $z$ does not lie in the removed strips.
+
+If $w \in R_m$, then by~\eqref{eq:rep-disp} for every ancestor $v$ of $T$ at depth $k \le r_0$ we have $\|w - T_v^{-1}z\|_\infty \le 4\delta \rho_k < 6\delta \rho_k$. Since $z$ is outside the removed strips, $w$ and $T_v^{-1}z$ lie in the exact same depth-$k$ cube (and in particular $T_v^{-1}z \in Q$). Moreover, at depth $1$, $|w_1 - (T_i^{-1}z)_1| < 6\delta \rho_1$, so the band index $a(w)$ satisfies $a(w) \le a_i(z)$. For every $k > a_i(z)$ with $k \le r_0$, we also have $k > a(w)$, so $w \in R_m$ passes the actual depth-$k$ test (note that the uncut last band has $a(w) = m \le a_i(z)$ and hence requires no test). Thus $z$ passes the relaxed test.
+
+Now suppose $d = 2$ and $w \in \Omega_m \setminus R_m$, so $\operatorname{dist}_\infty(w, \Gamma) < \zeta \le \delta \rho_m$. Let $j \in \{0, 1, \dots, m\}$ be the stage at which a segment of $\Gamma$ within $\ell_\infty$-distance $\zeta$ of $w$ was drawn ($j = 0$ for the initial $\rho_0$-grid).
+\begin{itemize}
+\item If $j \le r_0$, set $k := \max(j, 1) \le r_0$. Then $w$ lies within $\zeta \le \delta \rho_k$ of a depth-$k$ grid line, so the ancestor $v$ at depth $k$ satisfies $\operatorname{dist}_\infty(T_v^{-1}z, \text{depth-$k$ grid}) \le 4\delta \rho_k + \delta \rho_k = 5\delta \rho_k < 6\delta \rho_k$, contradicting that $z$ lies outside the removed strips.
+\item If $j > r_0$, the segment lies in the boundary of a child of a depth-$(j-1)$ parent that was retained through depth $j - 1 \ge r_0$. Since the segment lies in the closure of that parent and the grids are finite, we may pick a point $w' \in Q$ inside that retained parent, avoiding all grid lines, with $\|w' - w\|_\infty < 2\zeta \le 2\delta \rho_m$. Then $w'$ passes all actual required tests through depth $r_0$, and for every ancestor $v$ at depth $k \le r_0$,
+\[
+\|w' - T_v^{-1}z\|_\infty \;\le\; 4\delta \rho_k + 2\delta \rho_m \;\le\; 6\delta \rho_k.
+\]
+Hence $a(w') \le a_i(z)$, and because $z$ lies outside the removed strips, $w'$ and $T_v^{-1}z$ occupy the exact same depth-$k$ cube for every $k \le r_0$. Thus every depth $k \in (a_i(z), r_0]$ tested by the relaxed event matches a passed test of $w'$. Note that the relaxed event itself depends only on $z$ and $\mathcal{T}'$, not on the choice of $w'$.
+\end{itemize}
+This proves the lemma.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:U}}{3.1}}
+Fix a shortened tree $\mathcal{T}'$ (with at least one edge) and let $Z'$ be the volume of the set of $z \in [0,3]^d$ passing the relaxed test on $\mathcal{T}'$. At each fixed $z$, the tree $\mathcal{T}'$ makes at most $\Lambda$ deterministic representative queries per depth $k \in \{1, \dots, m\}$. Group the queried positions at depth $k$ by their depth-$(k-1)$ parent, counting each distinct four-cell word once while preserving repeated bit queries. If parent $P$ receives $N_P$ distinct word queries, then $\sum_P N_P \le \Lambda$, so $\sum_P N_P(N_P - 1)/(2H_k) \le \Lambda^2/(2H_k)$. Applying Lemma~\ref{lem:word-coupling} independently across all parents and depths couples the queried words to independent uniform draws from $\mathcal{W}_{\mathrm{odd}}$ with total-variation error at most $m\Lambda^2/(2 \min_k H_k) \le \tau$ (by Section~\ref{sec:mesh-choice}).
+
+For an upper bound on survival probability, replace out-of-range failures by independent fair bits (and ignore the null set of $z$ where any of the finitely many representative preimages hits a grid boundary). In the coupled model, the bit family satisfies every hypothesis of Lemma~\ref{lem:tree-survival} (including identical bits at repeated positions), and each path's skip count is bounded by the enlarged exponent $a_i(z)$ of its depth-$1$ child $i$. Integrating over $[0,3]^d$ (of volume $3^d$), adding the coupling error $3^d \tau$, and applying~\eqref{eq:enlarged-skip} and Lemma~\ref{lem:lifting} gives
+\[
+\mathbb{E} Z' \;\le\; 128 \kappa'(10 + 6p) + 3^d \tau \;\le\; C_p \kappa.
+\]
+
+We now apply Lemma~\ref{lem:perm-conc} to $Z'$ with respect to the actual underlying permutations. At depth $k$, transposing two four-cell words alters the bits on at most $8$ cubes of side $\rho_k$, of total volume $8 \rho_k^d$ in $Q$. Since each representative $T_v$ has scale $L_v < 2$, the image of those $8$ cubes under $T_v$ (the set of $z \in [0,3]^d$ with $T_v^{-1}z$ in those cubes) has volume at most $8 \cdot 2^d \rho_k^d \le 32 \rho_k^d$. Across at most $\Lambda$ representatives at depth $k$, a single transposition changes $Z'$ by at most $b_k := 32 \Lambda \rho_k^d$. There are $1/(4\rho_k^d)$ word slots in total across all depth-$(k-1)$ parents at depth $k$, so the variance budget in Lemma~\ref{lem:perm-conc} satisfies
+\[
+\Sigma \;=\; \sum_{k=1}^m \frac{1}{4\rho_k^d} (32 \Lambda \rho_k^d)^2 \;=\; 256 \Lambda^2 \sum_{k=1}^m \rho_k^d \;\le\; 256 m \Lambda^2 \rho_1^d.
+\]
+Hence at deviation $u = \tau$,
+\[
+\Pr\bigl(Z' - \mathbb{E} Z' \ge \tau\bigr) \;\le\; 2 \exp\!\left(-\frac{\tau^2}{128 m \Lambda^2 \rho_1^d}\right).
+\]
+
+Every normalized block at stage $m$ shares the same parameter box $[0,1)^d \times [1,2)$, which has $(\delta \rho_k)^{-d-1}$ parameter cells at depth $k$. A shortened tree $\mathcal{T}'$ is uniquely determined by the subset of its retained vertex labels (via cell containment), which can be encoded as a padded list of length $\Lambda$ from the alphabet of all cell labels plus two symbols (root and padding). The total number of possible shortened trees is therefore at most
+\begin{equation}\label{eq:NU}
+N_U \;:=\; \left(2 + \sum_{k=1}^m (\delta \rho_k)^{-d-1}\right)^\Lambda.
+\end{equation}
+By Section~\ref{sec:mesh-choice}, $2 N_U \exp(-\tau^2/(128 m \Lambda^2 \rho_1^d)) < 1/4$. On this simultaneous event, every realized family $\mathcal{F}$ (even one chosen adaptively after seeing all random choices) has its normalized union covered either by the stopped-root box $[0,3]^d$ or by the relaxed survival set together with the removed strips of volume at most $\tau$, giving normalized volume at most $C_p \kappa + \tau + \tau \le C'_p \kappa$ (since $\tau \le \kappa$). Rescaling by $D^d$ establishes Theorem~\ref{thm:U}.
+
+\section{Discretization and proof of the product estimate}\label{sec:product}
+
+Fix a level $r = (m, k)$ with $k \ge 1$, assuming all preceding templates $1, \dots, m-1$ are already fixed. Abbreviate $\rho := \rho_k$, $\sigma := \rho_{k-1}$, $\xi := \delta \sigma$, and $\beta := \beta_r = \sigma/64$. Write $\mathbb{E}_0$ for conditional expectation given all levels strictly preceding $r$ in template $m$.
+
+Let a tuple of at most $n$ factors, transformed tiles, and box $J$ of side lengths $\le l$ be given as in Theorem~\ref{thm:P}. The case $|J| = 0$ is trivial, so assume $|J| > 0$. Normalize coordinates by an active map of largest scale $L_*$ so that this map becomes the identity, $J \subseteq Q$, and $u := l/L_* \in [\beta, 1]$. In these normalized coordinates, every active map has scale in $[u, 1]$ (while non-active maps may have arbitrarily large scale), and every factor is bounded by $2^m$. Write $X$ for the normalized integral $\int_J \prod_i F_{s_i}^{T_i}$ before replacing the active factors, and $X^-$ for the integral after replacing each active $F_k^{T_i}$ by $F_{k-1}^{T_i}$. Note that $X^-$ is deterministic under $\mathbb{E}_0$.
+
+\subsection{Conditional expectation at a separated tuple}
+\begin{lemma}[Separated conditional mean]\label{lem:sep-mean}
+For every actual separated tuple as in Theorem~\ref{thm:P},
+\begin{equation}\label{eq:sep-mean}
+|\mathbb{E}_0 X - X^-| \;\le\; n^2 2^{mn} \left(\frac{16\rho}{\xi} + \frac{1}{2H_k}\right) \;\le\; \frac{\varepsilon_r \beta^d}{4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider any two active maps $T_1, T_2$ with scales $L_1 \ge L_2$. Passing to the coordinates $x \in (0,1)^d$ of the smaller cube $U_{T_2}$, the two preimages being compared at a point $T_2(x)$ are $x$ and $b + \lambda x$, where $\lambda := L_2 / L_1 \in (0,1]$ and $b := (b_2 - b_1)/L_1$. For $x$ and $b + \lambda x$ to fall inside the same four-cell word at depth $k$, every coordinate $j \in \{1, \dots, d\}$ must satisfy
+\[
+|b_j + (\lambda - 1)x_j| \;\le\; 4\rho.
+\]
+If $\lambda < 1$, the set of $x_j \in \mathbb{R}$ satisfying this inequality is an interval of radius $4\rho/(1-\lambda)$, hence of length $8\rho/(1-\lambda)$. Bounding the fraction of $(0,1)^d$ using a single coordinate shows that the exceptional set where $x$ and $b + \lambda x$ share a depth-$k$ word occupies at most a fraction $8\rho/(1-\lambda)$ of the smaller cube $U_{T_2}$.
+\begin{itemize}
+\item If $\lambda \le 1/2$, this fraction is at most $16\rho \le 16\rho/\xi$. When $k = 1$, separation requires $T_1$ and $T_2$ to lie in distinct blocks of the same color; because their enclosing cubes intersect (both contain $J$), the color rule guarantees $\lambda \le 1/2$.
+\item If $1/2 < \lambda \le 1$, then $k \ge 2$ and $T_1, T_2$ belong to the same block. Write $s_1, s_2 \in [1, 2)$ for their normalized block scales (so $\lambda = s_2/s_1$). If $s_1 - s_2 \ge \xi$, then $1 - \lambda = (s_1 - s_2)/s_1 \ge \xi/2$, so the exceptional fraction is at most $8\rho/(1-\lambda) \le 16\rho/\xi$. If instead $s_1 - s_2 < \xi$, then because $T_1$ and $T_2$ are not close at $k$, some translation coordinate differs in block units by more than $4\xi$. Subtracting the scale displacement $|(s_2 - s_1)x_j| < \xi$ and dividing by $s_1 < 2$ shows that $|b_j + (\lambda - 1)x_j| > 3\xi/2$ throughout $x \in (0,1)^d$. By the mesh condition $4\rho < 3\xi/2$ (Section~\ref{sec:mesh-choice}), the exceptional set is empty (this also covers $\lambda = 1$).
+\end{itemize}
+
+In the coordinates normalized by $L_*$, every smaller active cube $U_{T_2}$ has volume at most $1$. Summing over at most $\binom{n}{2} < n^2$ active pairs, the total exceptional volume where any two active maps query the same depth-$k$ word is at most $16 n^2 \rho / \xi$. At every point outside this exceptional set, all active factors query distinct four-cell words at depth $k$; applying Lemma~\ref{lem:word-coupling} within each parent couples these at most $n$ words to independent uniform draws from $\mathcal{W}_{\mathrm{odd}}$ with total-variation error at most $n^2/(2H_k)$ (excluding the null set of grid boundaries). Under independent uniform words, the bits are independent and fair, so the conditional expectation of the product equals the product after replacing each active $F_k^{T_i}$ by $F_{k-1}^{T_i}$ (while skipped factors and earlier levels remain fixed). Because both products lie in $[0, 2^{mn}]$ and $|J| \le 1$, integrating over $J$ gives the first inequality in~\eqref{eq:sep-mean}. The second inequality is enforced in Section~\ref{sec:mesh-choice}.
+\end{proof}
+
+We excluded coincidences of whole four-cell words rather than just identical cells because all four bit positions within one odd-parity word are not mutually independent (and $n \ge 4$ whenever $p \le 3/2$).
+
+\subsection{Geometric discretization via line arrangements}
+Write $M_m$ for the sum over all templates $1 \le i \le m$ of $(i+1)$ times the number of tiles of template $i$.
+
+\begin{lemma}[Discretization lemma]\label{lem:discretize}
+Before sampling any permutation of template $m$, there exists a deterministic finite list of normalized configurations, of size at most
+\begin{equation}\label{eq:NP}
+N_P(k) \;:=\; n^2 \Bigl[M_m \cdot \bigl(4(1 + 4\rho^{-4})^2\bigr)^d\Bigr]^n \bigl(3\rho^{-3}\bigr)^{2d},
+\end{equation}
+such that for every realization of the earlier masks of template $m$ and every tuple as in Theorem~\ref{thm:P}, some representative configuration on the list satisfies
+\begin{equation}\label{eq:disc-err}
+|X - X_{\mathrm{rep}}| \;\le\; E_k, \qquad |\mathbb{E}_0 X - \mathbb{E}_0 X_{\mathrm{rep}}| \;\le\; E_k, \qquad E_k \;:=\; 2^{mn} \cdot 2d(n+1)\rho^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any normalized configuration, record first the number of factors ($\le n$), the normalizing slot ($\le n$), and for each ordered slot its template index $i \le m$, current depth $s \in \{0, \dots, i\}$, and tile choice. There are at most $n^2 M_m^n$ such discrete headers, and each header identifies which slots are active.
+
+All grids and tile partitions through template $m$ are deterministic and fixed in advance. The depth-$k$ mesh $\rho = \rho_k$ refines all earlier depths and tile boundaries of template $m$, and by Section~\ref{sec:mesh-choice} also refines the final mesh of every older template $i < m$. Consequently, in each coordinate $j \in \{1, \dots, d\}$, every factor (regardless of which cells survive) is piecewise constant across at most $1 + \rho^{-1} \le 2/\rho$ cut points $\gamma \in [0,1]$ (including the endpoints $0$ and $1$ of the support cube $U_T$).
+
+For a map $x \mapsto b + Lx$ in normalized coordinates and a coordinate $j \in \{1, \dots, d\}$, record for every cut point $\gamma$ the position of $b_j + L\gamma$ relative to the fine mesh $\{i\rho^3 : i = 0, 1, \dots, \rho^{-3}\}$ in $[0,1]$, assigning distinct symbols to each open mesh interval, each exact mesh point, $(-\infty, 0)$, and $(1, \infty)$. The resulting combinatorial record is determined by which cell of the line arrangement
+\[
+b_j + L\gamma \;=\; i\rho^3 \qquad (i = 0, 1, \dots, \rho^{-3})
+\]
+contains the pair $(b_j, L) \in \mathbb{R} \times (0, \infty)$. There are at most $N := (2/\rho)(1 + \rho^{-3}) \le 4\rho^{-4}$ distinct lines. After removing duplicate lines, by standard incremental counting (adding one line at a time), an arrangement of $N$ lines in the plane has at most $N(N-1)/2$ vertices, at most $N^2$ one-dimensional faces (segments, rays, and unsplit lines), and at most $1 + N(N+1)/2$ two-dimensional regions, giving a total of at most $1 + 2N^2 \le 4(1+N)^2$ combinatorial cells. Notice that unbounded faces require no truncation: a cut point staying in $(-\infty, 0)$ or $(1, \infty)$ has the exact same comparison with every $x_j \in [0,1]$ regardless of how large $L$ becomes.
+
+Multiplying across $d$ coordinates and at most $n$ slots (ignoring the shared-scale constraint only overcounts) and recording the $2d$ endpoints of the box $J \subseteq Q$ relative to the same $\rho^3$-mesh (at most $3\rho^{-3}$ symbols per endpoint, including equality at $0$ and $1$) gives at most $N_P(k)$ nonempty record classes.
+
+Choose one attainable representative configuration in each nonempty record class, requiring shared positive scales across coordinates, the recorded normalizing slot, active scales in $[\beta, 1]$, and $J \subseteq Q$ contained in all indicated tiles (dropping the separation condition and block indices, which are not needed for concentration). This finite list depends solely on deterministic geometry and is completely independent of the test set and of every permutation of template $m$.
+
+Now compare an actual configuration with its representative sharing the same combinatorial record. Because $L > 0$, each cut point $b_j + L\gamma$ changes its comparison with $x_j \in [0,1]$ only when $x_j$ lies in the single recorded $\rho^3$-mesh interval containing both positions (cuts outside $[0,1]$ never disagree on $Q$). The same holds for each of the $2d$ faces of $J$. Since $J, J_{\mathrm{rep}} \subseteq Q$, every strip inside $Q$ has transverse measure at most $1$. Outside a union of at most $d(2n/\rho + 2)$ strips of width $\rho^3$, the two integrands (including the indicators of $J$ and $J_{\mathrm{rep}}$) query the exact same cells of the exact same templates and therefore coincide identically for every realization of the random masks. Their difference is bounded by $2^{mn}$, so
+\[
+|X - X_{\mathrm{rep}}| \;\le\; 2^{mn} \cdot d\left(\frac{2n}{\rho} + 2\right)\rho^3 \;\le\; 2^{mn} \cdot 2d(n+1)\rho^2 \;=\; E_k.
+\]
+Taking conditional expectations yields $|\mathbb{E}_0 X - \mathbb{E}_0 X_{\mathrm{rep}}| \le E_k$ as well.
+\end{proof}
+
+\subsection{Uniform concentration and proof of Theorem~\texorpdfstring{\ref{thm:P}}{3.2}}
+Fix a representative on the deterministic list of Lemma~\ref{lem:discretize}, and condition on all levels strictly preceding $r = (m, k)$ in template $m$. Exposing the depth-$k$ permutations affects only active factors. Since each active scale is at most $1$, transposing two four-cell words alters the value of an active factor on a set of volume at most $8\rho^d$, hence changes the integrand on a set of volume at most $8n\rho^d$ and changes $X_{\mathrm{rep}}$ by at most $b := 8n \cdot 2^{mn} \rho^d$. Summing over all $1/(4\rho^d)$ word positions across depth-$(k-1)$ parents yields variance budget
+\[
+\Sigma \;=\; \frac{1}{4\rho^d} \bigl(8n \cdot 2^{mn}\rho^d\bigr)^2 \;=\; 16 n^2 2^{2mn} \rho^d.
+\]
+By Lemma~\ref{lem:perm-conc} and a union bound over all $N_P(k)$ representatives, the conditional probability that $|X_{\mathrm{rep}} - \mathbb{E}_0 X_{\mathrm{rep}}| \ge \varepsilon_r \beta^d / 4$ for some representative is at most
+\begin{equation}\label{eq:P-tail}
+2 N_P(k) \exp\!\left(-\frac{\varepsilon_r^2 \beta^{2d}}{128 n^2 2^{2mn} \rho^d}\right).
+\end{equation}
+On the complementary event, for every actual separated tuple as in Theorem~\ref{thm:P}---even one chosen after seeing the entire realization---Lemma~\ref{lem:discretize} and the mesh condition $E_k \le \varepsilon_r \beta^d / 8$ give
+\[
+|X - \mathbb{E}_0 X| \;\le\; |X_{\mathrm{rep}} - \mathbb{E}_0 X_{\mathrm{rep}}| + 2E_k \;\le\; \frac{\varepsilon_r \beta^d}{2}.
+\]
+Combining this with Lemma~\ref{lem:sep-mean} (which applies to the \emph{actual} separated tuple, regardless of whether its representative is separated) gives
+\[
+|X - X^-| \;\le\; \frac{3}{4}\varepsilon_r \beta^d \;\le\; \varepsilon_r u^d,
+\]
+since $u \ge \beta$. Multiplying by $L_*^d$ and recalling $u L_* = l$ establishes~\eqref{eq:P}.
+
+\subsection{Simultaneous parameter admissibility}\label{sec:mesh-choice}
+\begin{proposition}[Admissibility of $P_0$]\label{prop:mesh-admissible}
+At stage $m \ge 1$, with $p, d, n, \rho_0, \Lambda, \delta$ and all templates $1, \dots, m-1$ fixed, define $\rho_k = \rho_0 2^{-P_0 \cdot 8^k}$ as in~\eqref{eq:rho-def}. For every sufficiently large positive integer $P_0$, the following four conditions hold simultaneously for all $k = 1, \dots, m$ (writing $\rho = \rho_k$, $\sigma = \rho_{k-1}$, $\xi = \delta\sigma$, $\beta = \sigma/64$, $r = (m, k)$):
+\begin{enumerate}
+\item $\rho_1$ is at most the final mesh of every preceding template (vacuous when $m=1$), $\sigma/\rho \ge 1024$, and $4\rho < 3\xi/2$;
+\item $72 \delta \rho_1 \sum_{a=0}^m 2^a \le 1$ and $m\Lambda^2/(2H_k) \le \tau$;
+\item $n^2 2^{mn}[16\rho/\xi + 1/(2H_k)] \le \varepsilon_r \beta^d / 4$ and $E_k \le \varepsilon_r \beta^d / 8$;
+\item $2 N_U \exp\bigl(-\tau^2/(128 m \Lambda^2 \rho_1^d)\bigr) < 1/4$ and $\sum_{k=1}^m 2 N_P(k) \exp\bigl(-\varepsilon_r^2 \beta^{2d}/(128 n^2 2^{2mn} \rho^d)\bigr) < 1/4$.
+\end{enumerate}
+Consequently, averaging~\eqref{eq:P-tail} over the past, summing over $k = 1, \dots, m$, and adding the union-estimate failure probability yields total failure probability strictly less than $1/2$, so a simultaneous deterministic realization satisfying Theorems~\ref{thm:U} and~\ref{thm:P} exists at stage $m$.
+\end{proposition}
+
+\begin{proof}
+Because $\rho_k/\rho_{k-1}^3 = \rho_0^{-2} 2^{-P_0(8^k - 3 \cdot 8^{k-1})} = \rho_0^{-2} 2^{-5 P_0 \cdot 8^{k-1}}$ for $k \ge 2$ and $\rho_1/\rho_0^3 = \rho_0^{-2} 2^{-8 P_0}$, the ratio $\rho/\sigma^3$ decays exponentially as $P_0 \to \infty$ for every $k = 1, \dots, m$. Conditions~(1) and~(2) follow immediately. In~(3), dividing the three error terms by $\beta^d = 64^{-d} \sigma^d$ yields, up to factors depending only on $m, p, d, n, \delta$ (independent of $P_0$),
+\[
+\frac{\rho}{\sigma^{d+1}}, \qquad \left(\frac{\rho}{\sigma^2}\right)^d, \qquad \frac{\rho^2}{\sigma^d},
+\]
+each of which tends to zero exponentially as $P_0 \to \infty$ for $d \in \{1, 2\}$ (as $\rho/\sigma^3 \to 0$). In~(4), the logarithms $\log N_U$ and $\log N_P(k)$ grow at most linearly in $P_0$ (with constants depending only on $m, n, d$ and previously fixed templates), whereas the negative exponents in both exponentials are proportional to $\rho_1^{-d}$ and $\beta^{2d}/\rho^d = 64^{-2d}(\sigma^2/\rho)^d$, both of which grow exponentially in $P_0$. Thus both failure probabilities tend to zero as $P_0 \to \infty$.
+\end{proof}
+
+\section{Coarse-grid localization}\label{sec:local}
+
+When reducing an $n$-fold product of densities in Section~\ref{sec:moments}, a factor whose scale $L$ is much larger than the side length $l$ of the smallest participating tile cannot be averaged via Theorem~\ref{thm:P} once $l < \beta_{(m,k)} L$. The following deterministic lemma replaces such a coarse factor by a local average of its final density $F_m^T$.
+
+\begin{lemma}[Local average bound~\textup{(L)}]\label{lem:local}
+Fix a transformed tile $P$ of band index $a$ under a copy $T$ of template $m$ and scale $L$. Suppose $P$ meets an axis-parallel cube $I$ of side length $l$ in positive volume, and that the side length of $P$ is at least $l$. Let $k \in \{a+1, \dots, m\}$ be the largest depth greater than $a$ for which $l < \beta_{(m,k)} L$ (assuming such a depth exists). Then, writing $7I$ for the concentric cube of side length $7l$, we have
+\begin{equation*}\label{eq:L}\tag{L}
+\operatorname*{ess\,sup}_{P \cap I} F_k^T \;\le\; C_d \operatorname{avg}_{7I}\bigl(F_m^T \mathbf{1}_P\bigr),
+\end{equation*}
+where $C_d := 112^d$.
+\end{lemma}
+
+\begin{proof}
+Set $w := l/L$. By the maximality of $k$, we have
+\[
+w \;<\; \frac{\rho_{k-1}}{64}, \qquad \text{and} \qquad w \;\ge\; \frac{\rho_k}{64} \quad \text{if } k < m.
+\]
+Suppose a retained depth-$k$ cell $Q_k$ meets $T^{-1}(P \cap I)$ in positive volume; on $Q_k$, we have $F_k = 2^k$. (If no retained depth-$k$ cell meets $T^{-1}(P \cap I)$ in positive volume, the left-hand side of~\eqref{eq:L} is zero.) Choose a point $x_0 \in Q_k \cap T^{-1}(P \cap I)$. Any cube $K \subseteq T^{-1}(P)$ containing $x_0$ in its closure and having side length at most $w$ maps under $T$ into $P \cap 3I \subseteq P \cap 7I$ (in fact side length at most $3w$ still maps into $7I$); we will construct such a cube $K$ in each of three exhaustive cases for $w$ and compare $\int_K F_m$ against $|7I| = (7w)^d L^d$:
+\begin{enumerate}
+\item \emph{Case $w \le \rho_k$.} Since $Q_k \subseteq T^{-1}(P)$ has side $\rho_k \ge w$, pick a cube $K \subseteq Q_k$ of side $w$ containing $x_0$ in its closure. If $k = m$, then $F_m = 2^m = 2^k$ throughout $K$, so $\operatorname{avg}_K F_m = 2^k$. If $k < m$, then $\rho_{k+1} \le \rho_k/1024 \le 64w/1024 = w/16$. In each coordinate, the two incomplete boundary ends of depth-$(k+1)$ four-cell words inside $K$ remove at most $2 \cdot 4\rho_{k+1} = 8\rho_{k+1} \le w/2$, so complete depth-$(k+1)$ words inside $K$ occupy a fraction at least $2^{-d}$ of $K$. Every complete word contains at least one $1$ (giving $F_{k+1} = 2^{k+1}$ on at least $1/4$ of its cells), and exact balance preserves this mean through depth $m$; hence $\operatorname{avg}_K F_m \ge 2^{-d} \cdot 2^{k+1}/4 = 2^{k-d-1}$. In either subcase, since $T(K) \subseteq P \cap 7I$ and $|K| = w^d = 7^{-d}|T^{-1}(7I)|$, we get $\operatorname{avg}_{7I}(F_m^T \mathbf{1}_P) \ge 7^{-d} 2^{-d-1} 2^k$.
+\item \emph{Case $\rho_k < w < 16\rho_k$.} Take $K := Q_k$ itself. Its side is $\rho_k \in (w/16, w)$, so $T(K) \subseteq P \cap 7I$, $|K| > (w/16)^d$, and exact balance gives $\operatorname{avg}_K F_m = 2^k$. Thus $\operatorname{avg}_{7I}(F_m^T \mathbf{1}_P) \ge (16 \cdot 7)^{-d} 2^k = 112^{-d} 2^k$.
+\item \emph{Case $w \ge 16\rho_k$.} Because $w < \rho_{k-1}/64 < \rho_{k-1}$, the depth-$(k-1)$ parent $Q_{k-1} \subseteq T^{-1}(P)$ containing $Q_k$ has side $\rho_{k-1} > w$. Pick a cube $K \subseteq Q_{k-1}$ of side $w$ containing $x_0$ in its closure. Since $8\rho_k \le w/2$, complete depth-$k$ four-cell words occupy at least a fraction $2^{-d}$ of $K$. The surviving parent $Q_{k-1}$ carries value $2^{k-1}$ before depth $k$, so every complete word has average of $F_k$ (and hence of $F_m$ by exact balance) at least $2^k/4$. Thus $\operatorname{avg}_K F_m \ge 2^{-d} 2^k/4$, giving $\operatorname{avg}_{7I}(F_m^T \mathbf{1}_P) \ge 7^{-d} 2^{-d-2} 2^k$.
+\end{enumerate}
+Since $112^d \ge 4 \cdot 14^d$ for $d \in \{1, 2\}$, the constant $C_d = 112^d$ dominates all three cases.
+\end{proof}
+
+\section{Block weights and the positive moment estimate}\label{sec:moments}
+
+We now combine Theorems~\ref{thm:U} and~\ref{thm:P} with Lemma~\ref{lem:local} to prove an $L^n$ moment bound for weighted sums of truncated densities over a monochromatic family of copies.
+
+\subsection{Block weights and close-pair control}
+Fix a finite family $\mathcal{F}$ of copies all belonging to blocks of a single color, and let $\mathcal{V} := |\bigcup_{T \in \mathcal{F}} T\Omega_{m(T)}|$ denote the volume of the union of their larger output sets. Order the blocks occupied by $\mathcal{F}$ arbitrarily and partition $\bigcup_{T \in \mathcal{F}} T\Omega_{m(T)}$ into measurable disjoint pieces $\{E_B\}$ by assigning each point to the first block $B$ covering it. Set $w_B := |E_B|$. By Theorem~\ref{thm:U}, every occupied block satisfies $w_B \le C_p D_B^d \kappa_B$. Discard blocks with $w_B = 0$.
+
+\begin{lemma}[Weight selection and close-pair bound~\textup{(W)}]\label{lem:weights}
+There exist nonnegative weights $\{d_T\}_{T \in \mathcal{F}}$ such that, setting $\lambda_T := d_T / L_T^d$, we have
+\begin{equation*}\label{eq:W}\tag{W}
+\sum_{T \in \mathcal{F}} d_T \;=\; \mathcal{V}, \qquad \sum_{k=1}^{m(T)} 2^k \sum_{S \text{ close to } T \text{ at } k} \lambda_S \;\le\; C_p
+\end{equation*}
+for every $T \in \mathcal{F}$ with $d_T > 0$ (and $\sum_{T \in B} d_T = w_B$ for every block $B$).
+\end{lemma}
+
+\begin{proof}
+In each remaining block $B = (m, D, j)$, pick a probability measure $\mu$ on $\mathcal{F} \cap B$ minimizing the energy $I(\mu) = 1/\kappa_B$. For $T \in \mathcal{F} \cap B$, define
+\[
+V(T) \;:=\; \sum_{k=1}^m 2^k \sum_{S \in \mathcal{F} \cap B \text{ close to } T \text{ at } k} \mu(S).
+\]
+We claim $\sum_T \mu(T) V(T) \le C / \kappa_B$. At $k = 1$, the double sum equals $2(\sum_T \mu(T))^2 = 2$. For $k \ge 2$, two copies in $B$ that are close at $k$ have depth-$(k-1)$ parameter cell indices differing by at most $4$ in each of the $d+1$ coordinates (for half-open cells of side $\delta\rho_{k-1}$, index difference $\ge 5$ forces coordinate distance strictly exceeding $4\delta\rho_{k-1}$); thus each depth-$(k-1)$ cell $v$ has at most $9^{d+1}$ neighboring cells $w$ (including itself). By $2\mu(v)\mu(w) \le \mu(v)^2 + \mu(w)^2$,
+\[
+\sum_{T, S \text{ close at } k} \mu(T)\mu(S) \;\le\; 9^{d+1} \sum_{\operatorname{depth}(v) = k-1} \mu(v)^2.
+\]
+Multiplying by $2^k = 4 \cdot 2^{(k-1)-1}$ and summing over $k = 2, \dots, m$ yields
+\[
+\sum_{T \in \mathcal{F} \cap B} \mu(T) V(T) \;\le\; 2 + 4 \cdot 9^{d+1} \sum_{j=1}^{m-1} 2^{j-1} \sum_{\operatorname{depth}(v) = j} \mu(v)^2 \;\le\; C \, I(\mu) \;=\; \frac{C}{\kappa_B}.
+\]
+By Markov's inequality, discarding all $T$ with $V(T) > 2C/\kappa_B$ retains at least mass $1/2$. Renormalize the restriction of $\mu$ to the surviving copies (increasing every remaining mass by at most a factor of $2$) to obtain a probability $\tilde{\mu}$, and set $d_T := w_B \tilde{\mu}(T)$ for surviving $T$ and $d_T := 0$ for discarded $T$. Then $\sum_{T \in B} d_T = w_B$, so $\sum_T d_T = \sum_B w_B = \mathcal{V}$. For every positively weighted $T \in B$, since every $S \in B$ has scale $L_S \ge D$ and $w_B / D^d \le C_p \kappa_B$, we obtain
+\[
+\sum_{k=1}^m 2^k \sum_{S \text{ close to } T \text{ at } k} \lambda_S \;\le\; \frac{2 w_B}{D^d} V(T) \;\le\; 2 C_p \kappa_B \cdot \frac{2C}{\kappa_B} \;=\; C'_p. \qedhere
+\]
+\end{proof}
+
+From now on, all sums over $T$ run solely over positively weighted copies ($d_T > 0$). Note that the full assigned volume $w_B = |E_B|$ is preserved in each block even though $E_B$ need not lie inside the positively weighted copies.
+
+\subsection{A deterministic profile bound}
+Fix a truncation height $H \ge 1$. For each copy $T$, retain only bands of index $a$ with $2^a \le H$. In the sums below, $P$ ranges over the transformed tiles of those retained bands for $T$, and $a = a(P)$ denotes the corresponding band index. Define
+\[
+Z \;:=\; \sum_{T, P} \lambda_T F_{m(T)}^T \mathbf{1}_P, \qquad \mathcal{A} \;:=\; \sum_{T, P} \lambda_T 2^a \mathbf{1}_{3P},
+\]
+where $3P$ denotes the concentric cube of triple side length.
+
+\begin{lemma}[Deterministic profile bound~\textup{(D)}]\label{lem:D}
+With $Z$ and $\mathcal{A}$ defined as above, we have
+\begin{equation*}\label{eq:D}\tag{D}
+\int_{\mathbb{R}^d} \mathcal{A} \;\le\; 3^d p \mathcal{V}, \qquad \|\mathcal{A}\|_n \;\le\; C_{p,n} \mathcal{V}^{1/n} H^{1 - q/n}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For the $L^1$ bound, integrating over $P$ and using $\sum_P 2^a |P| \le L_T^d \int_Q W \le p L_T^d$ gives
+\[
+\int_{\mathbb{R}^d} \mathcal{A} \;=\; \sum_T \frac{d_T}{L_T^d} \sum_P 2^a \cdot 3^d |P| \;\le\; 3^d p \sum_T d_T \;=\; 3^d p \mathcal{V}.
+\]
+For the $L^n$ bound, fix a band index $a$ with $2^a \le H$ and write $\mathcal{A}_a := \sum_T \lambda_T 2^a \sum_{P \text{ in band } a} \mathbf{1}_{3P}$. For any fixed copy $T$, the tiles of band $a$ form part of a uniform grid of squares (or a single interval for $d = 1$), so their concentric triples $3P$ have pointwise overlap at most $3^d$ almost everywhere, lie inside $3U_T$, and have total volume
+\[
+\sum_{P \text{ in band } a} |3P| \;=\; 3^d L_T^d |I_a| \;\le\; 3^d L_T^d t_a \;\le\; 3^d L_T^d 2^{-aq}.
+\]
+Let $\mathcal{M}$ be the uncentered Hardy--Littlewood maximal operator over axis-parallel cubes, and let $f \ge 0$ satisfy $\|f\|_{n'} = 1$, where $n' := n/(n-1)$. For any block $B$, any $T \in B$, and any point $z \in E_B \subseteq D_B(j + [0,3]^d)$, there is a cube of side at most $C L_T$ containing both $z$ and $3U_T$ (since $L_T \ge D_B$ and $U_T \subseteq D_B(j + [0,3]^d)$). Applying H\"older's inequality to the measure $\sum_{P \text{ in band } a} \mathbf{1}_{3P}\,dx$ yields
+\begin{align*}
+L_T^{-d} \sum_{P \text{ in band } a} \int_{3P} f
+&\;\le\; L_T^{-d} \left(\sum_{P \text{ in band } a} |3P|\right)^{1/n} \left(3^d \int_{3U_T} f^{n'}\right)^{1/n'} \\
+&\;\le\; C \, 2^{-aq/n} \bigl(\mathcal{M}(f^{n'})(z)\bigr)^{1/n'}.
+\end{align*}
+Multiply by $d_T 2^a$, take the infimum of the right-hand side over $z \in E_B$, and sum over $T \in B$. Since $\sum_{T \in B} d_T = |E_B|$, this gives
+\[
+\int_{\mathbb{R}^d} \mathcal{A}_a f \;\le\; C \, 2^{a(1 - q/n)} \sum_B \int_{E_B} \bigl(\mathcal{M}(f^{n'})(z)\bigr)^{1/n'}\,dz.
+\]
+The sets $E_B$ are pairwise disjoint with total measure $\mathcal{V}$. By the weak-type $(1,1)$ inequality for $\mathcal{M}$~\cite{SteinWeiss1971} and the layer-cake formula, for any measurable set $E$ of volume $\mathcal{V}$,
+\[
+\int_E \bigl(\mathcal{M}(f^{n'})\bigr)^{1/n'}\,dz \;\le\; C_n \mathcal{V}^{1/n} \|f^{n'}\|_{1}^{1/n'} \;=\; C_n \mathcal{V}^{1/n}.
+\]
+By duality, $\|\mathcal{A}_a\|_n \le C_n 2^{a(1 - q/n)} \mathcal{V}^{1/n}$. Because $n > q$, the exponent $1 - q/n$ is strictly positive; summing the geometric series over $2^a \le H$ establishes~\eqref{eq:D}.
+\end{proof}
+
+\subsection{Product reduction and the forest lemma}
+We now prove the central $L^n$ moment estimate.
+
+\begin{theorem}[Positive moment estimate~\textup{(M)}]\label{thm:M}
+For any finite monochromatic family $\mathcal{F}$ with weights $\{d_T\}$ from Lemma~\ref{lem:weights} and any truncation height $H \ge 1$,
+\begin{equation*}\label{eq:M}\tag{M}
+\int_{\mathbb{R}^d} Z^n \;\le\; C_{p,n} \mathcal{V} H^{n-q}.
+\end{equation*}
+\end{theorem}
+
+To prove~\eqref{eq:M}, expand $\int Z^n$ into ordered $n$-tuples $((T_1, P_1), \dots, (T_n, P_n))$ of positively weighted tiles (allowing repeats). Discard tuples whose intersection $J := \bigcap_{i=1}^n P_i$ has measure zero. For each remaining tuple, fix the original intersection box $J$, and designate a \emph{distinguished slot} $i_* \in \{1, \dots, n\}$ whose transformed tile $I := P_{i_*}$ has minimal side length $l$ among $P_1, \dots, P_n$ (breaking ties by choosing the smallest slot index). Crucially, \emph{keep $I$, $l$, and $J$ fixed throughout the entire reduction}, even after the distinguished factor exits the integral.
+
+Initialize every factor $i$ at depth $k_i = m(T_i)$, carrying its original weight $\lambda_{T_i}$, and process the remaining factors in descending lexicographical order of their current level $r = (m, k)$:
+\begin{enumerate}
+\item \emph{Extract constants and local averages.} Whenever a factor reaches its own band index ($k_i = a_i$, including immediately when $a_i = m(T_i)$), pull out the constant $2^{a_i}$ (since $F_{a_i}^{T_i} = 2^{a_i}$ on $P_i \supseteq J$) and remove the factor from the integral. Whenever a remaining factor has $k_i > a_i$ but $l < \beta_{(m(T_i), k_i)} L_{T_i}$, apply Lemma~\ref{lem:local} on $I$ (this is the largest such depth reached during descent), pull out the deterministic upper bound $C_d \operatorname{avg}_{7I}(F_{m(T_i)}^{T_i} \mathbf{1}_{P_i})$, and remove the factor. Note that the distinguished factor can never exit in this second way: its original tile in $Q$ has side at least $\rho_0$, so $l / L_{T_{i_*}} \ge \rho_0 > \rho_{k-1}/64 = \beta_{(m,k)}$ for every $k \ge 1$.
+\item \emph{Delete close factors.} At the current highest remaining level $r = (m, k)$ ($k \ge 1$), while any two surviving factors at level $r$ are close at depth $k$, delete one of them and retain its partner, giving strict preference to retaining the distinguished slot if it is in the pair (otherwise breaking ties by a fixed deterministic order). Pull out the upper bound $2^k \ge F_k^{T_i}$ for the deleted factor, and draw a directed arrow labeled $k$ from the deleted slot to its retained partner.
+\item \emph{Average separated factors.} Once all surviving factors at level $r$ are pairwise not close at depth $k$ (if any remain), apply Theorem~\ref{thm:P} once on $J$. Indeed, all templates strictly greater than $m$ have already exited or been deleted; every active factor satisfies $\beta_r L_{T_i} \le l \le L_{T_i}$ (having survived Step~1); every remaining factor has tile side $\ge l$, hence $L_{T_i} \ge l$; and $J$ still lies in every surviving tile. Multiplying~\eqref{eq:P} by the nonnegative product of all $\lambda$ weights and all already-extracted coefficients produces one \emph{error branch} carrying the factor $\varepsilon_r l^d$ (which terminates immediately) and one \emph{main branch} in which every active $F_k^{T_i}$ is replaced by $F_{k-1}^{T_i}$. Note that although a previously extracted local average $\operatorname{avg}_{7I}(F_m^T \mathbf{1}_P)$ may depend on the same random masks, Theorem~\ref{thm:P} already holds deterministically for our fixed realization, so multiplying both sides by a nonnegative scalar is valid without probabilistic independence.
+\end{enumerate}
+
+The algorithm terminates with one final main term (whose remaining integral is $|J| \le l^d$) and at most one error branch for each level $r$. Every arrow points from a deleted slot to a slot that survives longer, so the arrows form a directed forest on $\{1, \dots, n\}$ whose roots include the distinguished slot $i_*$. Each non-distinguished root has one of three types: it exited as a constant $2^a$, exited via Lemma~\ref{lem:local}, or remained alive at the error level $r$.
+
+\begin{lemma}[Forest lemma]\label{lem:forest}
+Fix a distinguished slot $i_*$, a directed forest on $\{1, \dots, n\}$ (with $i_*$ as a root), and a root type for each other root. Consider either the final main term ($e := 1$) or the error branch at a fixed level $r$ ($e := \varepsilon_r$). Let $b$ be the number of non-distinguished roots that exited as constants or were still alive at the error, and let $j$ be the number that exited via Lemma~\ref{lem:local} (so $b + j \le n - 1$). Summing the resulting upper bounds over all tuples, tiles, and edge labels realizing these combinatorial data gives a total contribution bounded by
+\begin{equation}\label{eq:forest}
+C_{p,n}\, e \int_{\mathbb{R}^d} \mathcal{A}(x)^{1 + b} \bigl(\mathcal{M}Z(x)\bigr)^j \, dx.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a single tuple realizing the given forest, root types, and edge labels, bound $|J| \le l^d = \int_I 1\,dx$ (for an error term, the factor $l^d = \int_I 1\,dx$ already appears). The tuple's upper bound is
+\[
+e \int_I 1\,dx \cdot \Bigl(\prod_{i=1}^n \lambda_{T_i}\Bigr) \Bigl(\prod_{\text{deleted } i} 2^{k_i}\Bigr) \Bigl(\prod_{\text{const.\ roots } i} 2^{a_i}\Bigr) \Bigl(\prod_{\text{local roots } i} C_d \operatorname{avg}_{7I}(F_{m(T_i)}^{T_i} \mathbf{1}_{P_i})\Bigr),
+\]
+where any root still alive at an error level contributes only its weight $\lambda_{T_i}$ (since~\eqref{eq:P} bounds the difference of the two remaining product integrals directly). Because the deterministic reduction produces at most one main term and at most one error branch per level $r$ for each tuple, and the displayed bound does not depend on the chronology of deletions, we may drop the chronological constraints when summing nonnegative terms.
+
+Fix $x \in I$ and temporarily hold the distinguished pair $(T_{i_*}, P_{i_*})$ (and hence $I$ and $l$) fixed. Every other participating tile $P_i$ has side length $\ge l$ and meets $I$ in positive volume.
+\begin{itemize}
+\item \emph{Deleted slots.} For any fixed copy $S$, how many tiles of $S$ of side $\ge l$ can meet $I$ in positive volume? In dimension $d = 1$, disjoint intervals of length $\ge l$ meeting an interval $I$ of length $l$ can contain at most one interior interval and at most two boundary-crossing intervals, so at most $3 \le 4$ tiles. In dimension $d = 2$, applying this observation first to the disjoint horizontal projections of vertical stacks and then to the tiles within each vertical stack shows that $S$ has at most $4^2 = 4^d$ eligible tiles. Consequently, for a leaf of the deletion forest (a deleted slot with no incoming arrows) whose arrow points to parent map $T$, summing $\lambda_S 2^k$ over all eligible maps $S$, tiles of $S$, and labels $k$ costs at most $4^d$ times the close-pair bound~\eqref{eq:W}, namely $4^d C_p$. Working inward from the leaves to the roots peels off every deleted slot uniformly in its positively weighted parent (even if that parent is itself later deleted; repeated maps pose no obstacle to an upper bound).
+\item \emph{Non-distinguished roots.} Every eligible tile $P$ of side $\ge l$ meeting $I$ has concentric triple $3P \supseteq I$, hence $x \in 3P$. Summing $\lambda_T 2^a$ (or $\lambda_T \cdot 1 \le \lambda_T 2^a$ for a root alive at an error) over all such $(T, P)$ therefore yields at most $\mathcal{A}(x)$. For a local-exit root, its exit depth is uniquely determined by $(T, P)$ and $l$, so there is no extra sum over exit depths; summing $\lambda_T C_d \operatorname{avg}_{7I}(F_{m(T)}^T \mathbf{1}_P)$ over all eligible $(T, P)$ yields at most $C_d \operatorname{avg}_{7I} Z \le C_d \mathcal{M}Z(x)$, using the exact same cube $7I$ for every local-exit root.
+\item \emph{Distinguished root.} Its extracted coefficient is $2^{a_{i_*}}$ (or $1 \le 2^{a_{i_*}}$ if still alive at an error). Now integrate over $x \in I$ and sum over all distinguished pairs $(T_{i_*}, P_{i_*})$: since the bounds for all other slots depend only on $x$ (and no longer on $I$), summing $\lambda_{T_{i_*}} 2^{a_{i_*}} \mathbf{1}_{P_{i_*}}(x)$ gives at most $\mathcal{A}(x)$.
+\end{itemize}
+Multiplying these bounds and integrating over $x \in \mathbb{R}^d$ proves~\eqref{eq:forest}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M}]
+Each of the $n$ slots has at most $n$ choices of parent or root status, and each root has at most $3$ types, so there are at most $n(3n)^n$ combinatorial configurations in Lemma~\ref{lem:forest} (including the choice of $i_*$). Moreover, $\sum_r \varepsilon_r = \sum_{m=1}^\infty \sum_{k=1}^m 2^{-m^2 - k} < \infty$. Summing~\eqref{eq:forest} over all configurations, the main term, and all error levels $r$ yields
+\[
+\int_{\mathbb{R}^d} Z^n \;\le\; C_{p,n} \int_{\mathbb{R}^d} \mathcal{A}(x)\bigl(1 + \mathcal{A}(x) + \mathcal{M}Z(x)\bigr)^{n-1}\,dx.
+\]
+Set $M_0 := \mathcal{V}^{1/n} H^{1 - q/n}$, and note that $M_0^n = \mathcal{V} H^{n-q} \ge \mathcal{V}$ (since $H \ge 1$ and $n > q$). Expand the $(n-1)$-th power into monomials $\int_{\mathbb{R}^d} \mathcal{A}^{1+r_1}(\mathcal{M}Z)^{r_2}\,dx$ with integers $r_1, r_2 \ge 0$ and $r_1 + r_2 \le n - 1$. Set
+\[
+w_1 \;:=\; \frac{n - 1 - r_1 - r_2}{n - 1} \;\ge\; 0, \qquad w_2 \;:=\; \frac{n r_1 + r_2}{n(n - 1)} \;\ge\; 0, \qquad w_3 \;:=\; \frac{r_2}{n} \;\ge\; 0,
+\]
+so that $w_1 + w_2 + w_3 = 1$, $w_1 + n w_2 = 1 + r_1$, and $n w_3 = r_2$. By three-factor H\"older's inequality,~\eqref{eq:D}, the strong $L^n$ boundedness of $\mathcal{M}$~\cite{SteinWeiss1971}, and $\mathcal{V} \le M_0^n$, every monomial satisfies
+\begin{align*}
+\int_{\mathbb{R}^d} \mathcal{A}^{1+r_1} (\mathcal{M}Z)^{r_2}\,dx
+&\;\le\; \left(\int_{\mathbb{R}^d} \mathcal{A}\right)^{w_1} \left(\int_{\mathbb{R}^d} \mathcal{A}^n\right)^{w_2} \left(\int_{\mathbb{R}^d} (\mathcal{M}Z)^n\right)^{w_3} \\
+&\;\le\; C_{p,n}\, \mathcal{V}^{w_1} M_0^{n w_2} \|Z\|_n^{r_2} \;\le\; C_{p,n}\, M_0^{n - r_2} \|Z\|_n^{r_2} \;\le\; C_{p,n}\bigl(M_0^n + M_0 \|Z\|_n^{n-1}\bigr),
+\end{align*}
+where the last step is trivial for $r_2 = 0$ and follows from Young's inequality with exponent $\theta := r_2/(n-1) \in (0, 1]$ (giving $(M_0^n)^{1-\theta} (M_0\|Z\|_n^{n-1})^\theta \le M_0^n + M_0\|Z\|_n^{n-1}$) for $1 \le r_2 \le n - 1$. Summing over all monomials yields
+\[
+\|Z\|_n^n \;\le\; C_{p,n} \bigl(M_0^n + M_0 \|Z\|_n^{n-1}\bigr).
+\]
+Since $\mathcal{F}$ is finite, $\|Z\|_n < \infty$. Applying Young's inequality $C_{p,n} M_0 \|Z\|_n^{n-1} \le \frac{1}{2}\|Z\|_n^n + C'_{p,n} M_0^n$ and absorbing $\frac{1}{2}\|Z\|_n^n$ into the left-hand side proves $\|Z\|_n^n \le C''_{p,n} M_0^n = C''_{p,n} \mathcal{V} H^{n-q}$.
+\end{proof}
+
+\section{Restricted weak type, real-analytic Jordan domains, and the upper halo bound}\label{sec:indicator}
+
+\subsection{Restricted weak type for the envelopes \texorpdfstring{$\Omega_m$}{Omega\_m}}
+Let $E \subseteq \mathbb{R}^d$ be measurable with $0 < |E| < \infty$, and fix $0 < \alpha < 1$. Consider first any finite monochromatic family $\mathcal{F}$ of copies satisfying
+\begin{equation}\label{eq:ind-test}
+\frac{|E \cap T R_m|}{\tau L_T^d} \;>\; \alpha \qquad \text{for every } T \in \mathcal{F},
+\end{equation}
+where $m = m(T)$ and $\tau = 2^{-m}$. Let $\mathcal{V} := |\bigcup_{T \in \mathcal{F}} T\Omega_m|$, assign block weights $\{d_T\}$ via Lemma~\ref{lem:weights}, and set the truncation height $H := (2p/\alpha)^{1/(q-1)} > 1$. On each normalized cube $Q$, the bands discarded by the truncation $2^a > H$ have $W(x) > H$, hence $x_1 < H^{-q}$; by~\eqref{eq:W-mass} and exact band masses, their discarded mass satisfies
+\[
+\int_{\{x \in Q : W(x) > H\}} W(x)\,dx \;\le\; \int_0^{H^{-q}} t^{-1/q}\,dt \;=\; p H^{1-q} \;=\; \frac{\alpha}{2}.
+\]
+Because the average of $F_m$ on every band matches $W$, the integral of the discarded portion of $F_m^T$ over $U_T$ is at most $\frac{\alpha}{2} L_T^d$. Subtracting this from~\eqref{eq:ind-test} shows that each positively weighted copy $T$ contributes strictly more than $\lambda_T \cdot \frac{\alpha}{2} L_T^d = \frac{\alpha}{2} d_T$ to $\int_E Z$. Summing over $T$, applying Lemma~\ref{lem:weights}, H\"older's inequality, and Theorem~\ref{thm:M} gives
+\[
+\frac{\alpha}{2} \mathcal{V} \;<\; \int_E Z \;\le\; |E|^{1 - 1/n} \|Z\|_n \;\le\; |E|^{1 - 1/n} \bigl(C_{p,n} \mathcal{V} H^{n-q}\bigr)^{1/n}.
+\]
+Raising to the $n$-th power, cancelling $\mathcal{V}$ (the case $\mathcal{V} = 0$ is trivial), and taking $(n-1)$-th roots yields $\mathcal{V} \le C_p |E| \alpha^{-p}$, since substituting $H = (2p/\alpha)^{1/(q-1)}$ gives the exponent
+\[
+\frac{n + (n-q)/(q-1)}{n-1} \;=\; \frac{q}{q-1} \;=\; p.
+\]
+Summing over all $2 \cdot 4^d$ block colors and exhausting the full open union of copies satisfying~\eqref{eq:ind-test} by increasing finite subunions (via second countability of $\mathbb{R}^d$) shows that
+\begin{equation}\label{eq:env-rwt}
+\Bigl|\bigcup_{\substack{T \colon |E \cap T R_m| > \alpha \tau L_T^d}} T\Omega_m\Bigr| \;\le\; C_p \alpha^{-p} |E|.
+\end{equation}
+
+\subsection{Real-analytic Jordan approximation inside a planar domain}
+To upgrade each connected planar envelope $\Omega_m$ to a real-analytic Jordan domain $G_m$ without losing volume or containment control, we prove the following self-contained approximation lemma.
+
+\begin{proposition}[Real-analytic Jordan approximation]\label{prop:jordan}
+Let $\Omega \subset \mathbb{R}^2$ be a bounded connected open set, let $x_0 \in \Omega$, and let $\varepsilon > 0$. Then there exists a Jordan domain $G$ with $x_0 \in G$, $\overline{G} \subset \Omega$, $|\Omega \setminus G| < \varepsilon$, and boundary $\partial G$ parametrized by a regular $2\pi$-periodic trigonometric polynomial $\tilde{\gamma} \colon \mathbb{R}/2\pi\mathbb{Z} \to \mathbb{R}^2$ with rational coefficients.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: Connected square-and-bridge polygon.} Translate a dyadic square grid so that $x_0$ lies off all grid lines. Since every point of $\Omega$ eventually lies in a closed grid square contained in $\Omega$, at a sufficiently fine mesh the finite collection $\mathcal{S}_0$ of closed grid squares contained in $\Omega$ covers all of $\Omega$ up to area less than $\varepsilon/6$ and includes a square containing $x_0$ in its interior. Because $\Omega$ is connected and open, join the centers of all squares in $\mathcal{S}_0$ to one fixed center by finitely many polygonal paths inside $\Omega$. The union of these finitely many compact paths has strictly positive distance to $\mathbb{R}^2 \setminus \Omega$. Refine the grid until every closed grid square meeting any of these paths lies inside $\Omega$, and let $\mathcal{S}$ be the finite collection of all refined subtiles of $\mathcal{S}_0$ together with all refined grid squares meeting the paths. The edge-adjacency graph of $\mathcal{S}$ is connected (at any corner crossing of a path, all four incident grid squares meet the path and therefore belong to $\mathcal{S}$).
+
+Choose a spanning tree of the edge-adjacency graph of $\mathcal{S}$. Shrink each square in $\mathcal{S}$ concentrically about its center by a tiny uniform factor so that $x_0$ remains strictly interior to its square and strictly less than $\varepsilon/6$ further area is lost. For each edge of the spanning tree, connect the two facing sides of its shrunk endpoint squares by a thin closed rectangular bridge centered at their midpoints. Each bridge lies strictly inside the two original unshrunk tiles, is disjoint from every other bridge, and meets its two endpoint squares along short closed intervals strictly away from their corners. Let $K$ be the union of the shrunk squares and the bridges. Inductively adding leaves of the spanning tree (attaching a closed rectangle and closed square along a single boundary interval) shows that $K$ is a compact polygonal disk inside $\Omega$, whose interior $U := \operatorname{int}(K)$ is a polygonal Jordan domain containing $x_0$ with $|\Omega \setminus U| < \varepsilon/3$ (and non-tree adjacencies leave positive gaps).
+
+\emph{Step 2: Smooth corner rounding.} Round each of the finitely many corners of $\partial U$ inside pairwise disjoint tiny disks disjoint from $x_0$ and $\mathbb{R}^2 \setminus \Omega$, losing strictly less than $\varepsilon/6$ area. Specifically, in local orthogonal coordinates where the two incident boundary rays form the graph $y = c|x|$ ($c > 0$), replace $c|x|$ on $[-2\eta, 2\eta]$ by its convolution with a compactly supported smooth even mollifier supported on $[-\eta, \eta]$. Because $x \mapsto |x|$ is affine on $(0, \infty)$ and $(-\infty, 0)$, the convolved curve agrees identically with the two straight rays outside $[-\eta, \eta]$, remains smooth and simple, and preserves the choice of interior containing $x_0$. This yields a $C^\infty$ Jordan domain $V$ with $x_0 \in V$, $\overline{V} \subset \Omega$, and $|\Omega \setminus V| < \varepsilon/2$.
+
+\emph{Step 3: Rational trigonometric polynomial approximation.} Let $\gamma \colon \mathbb{R}/2\pi\mathbb{Z} \to \partial V$ be a smooth regular $2\pi$-periodic parametrization of $\partial V$, injective modulo $2\pi$, with speed $|\gamma'(t)| \ge v_{\min} > 0$. Convolving $\gamma$ with the normalized trigonometric kernels $K_N(t) := c_N (1 + \cos t)^N$ (where $\int_{-\pi}^\pi K_N(t)\,dt = 1$) produces trigonometric polynomials $\gamma_N = \gamma * K_N$. For any $\theta_0 \in (0, \pi)$, we have $\int_{-\pi}^\pi (1+\cos t)^N\,dt \ge \theta_0 (1+\cos(\theta_0/2))^N$, whereas $(1+\cos t)/(1+\cos(\theta_0/2)) \le (1+\cos\theta_0)/(1+\cos(\theta_0/2)) < 1$ on $[\theta_0, \pi]$; hence $\int_{|t| \ge \theta_0} K_N(t)\,dt \to 0$ as $N \to \infty$. By uniform continuity of $\gamma$ and $\gamma'$, we have $\gamma_N \to \gamma$ in $C^1(\mathbb{R}/2\pi\mathbb{Z})$. Rounding the finitely many real Fourier coefficients of $\gamma_N$ to rationals yields trigonometric polynomials $\tilde{\gamma}$ with rational coefficients arbitrarily close to $\gamma$ in $C^1$.
+
+We check that every sufficiently $C^1$-close approximant $\tilde{\gamma}$ is a regular Jordan curve bounding a domain $G$ with the desired properties. By compactness and uniform continuity of $\gamma'$, pick $\theta_1 > 0$ so small that for $|s - t| \le \theta_1$ (modulo $2\pi$), $\gamma'(s) \cdot (\gamma'(t)/|\gamma'(t)|) \ge \frac{3}{4} v_{\min}$. When $\|\tilde{\gamma}' - \gamma'\|_\infty < \frac{1}{4} v_{\min}$, we have $|\tilde{\gamma}'(s)| > \frac{1}{2} v_{\min} > 0$ everywhere, and for $0 < |s - t| \le \theta_1$, the projection of $\tilde{\gamma}(s) - \tilde{\gamma}(t)$ onto $\gamma'(t)/|\gamma'(t)|$ has absolute value at least $\frac{1}{2} v_{\min}|s - t| > 0$, ruling out close self-intersections. For $|s - t| \ge \theta_1$ (modulo $2\pi$), compactness and injectivity of $\gamma$ provide a positive minimum $d_1 := \inf_{|s-t|\ge\theta_1} |\gamma(s) - \gamma(t)| > 0$, so $\|\tilde{\gamma} - \gamma\|_\infty < d_1/2$ rules out distant self-intersections. Thus $\tilde{\gamma}$ is a regular smooth embedding.
+
+Finally, because the smooth compact curve $\partial V$ has two-dimensional Lebesgue measure zero, choose a closed $\eta_0$-neighborhood $N(\partial V) \subset \Omega$ disjoint from $x_0$ with $|N(\partial V)| < \varepsilon/2$. Whenever $\|\tilde{\gamma} - \gamma\|_\infty < \eta_0$, the straight-line homotopy $(1-s)\gamma + s\tilde{\gamma}$ ($s \in [0,1]$) remains inside $N(\partial V)$. Consequently, the winding numbers of $\tilde{\gamma}$ and $\gamma$ coincide at every point $z \notin N(\partial V)$. By the Jordan curve theorem, the bounded component $G$ of $\mathbb{R}^2 \setminus \tilde{\gamma}(\mathbb{R}/2\pi\mathbb{Z})$ agrees with $V$ outside $N(\partial V)$; hence $x_0 \in G$, $\overline{G} \subset \Omega$, and $|V \setminus G| \le |N(\partial V)| < \varepsilon/2$, giving $|\Omega \setminus G| < \varepsilon$.
+\end{proof}
+
+\subsection{Passing to the final basis and verifying density}
+On the line ($d = 1$) set $G_m := R_m$, which is a finite union of bounded open intervals. In the plane ($d = 2$), apply Proposition~\ref{prop:jordan} to $\Omega_m$ with $\varepsilon := \tau^q/16$ (and any interior point $x_0 \in \Omega_m$) to obtain a real-analytic Jordan domain $G_m \Subset \Omega_m$ with $|\Omega_m \setminus G_m| < \tau^q/16$. In both dimensions, recalling~\eqref{eq:Rm-vol} and $|\Omega_m \setminus R_m| \le \tau^q \le \tau$ (since $q > 1$ and $\tau \le 1/2$), we have
+\begin{equation}\label{eq:Gm-vol}
+|\Omega_m \setminus G_m| \;<\; \frac{\tau^q}{16}, \qquad \frac{15}{16}\tau \;\le\; |G_m| \;\le\; (p+1)\tau.
+\end{equation}
+
+Let $\mathcal{B}$ be the Busemann--Feller family of all homothecy copies $\{T G_m : m \ge 1,\; b \in \mathbb{R}^d,\; L > 0\}$.
+
+\begin{proposition}[Upper halo bound and density]\label{prop:upper-halo}
+The family $\mathcal{B}$ is a homothecy-invariant Busemann--Feller density basis in $\mathbb{R}^d$ satisfying the restricted weak-type $(p,p)$ inequality
+\begin{equation}\label{eq:rwt}
+\bigl|\{M_{\mathcal{B}} \mathbf{1}_E > \alpha\}\bigr| \;\le\; C_p \alpha^{-p} |E| \qquad (0 < \alpha < 1,\; 0 < |E| < \infty).
+\end{equation}
+In particular, its indicator halo satisfies $\varphi(u) \le C_p u^p$ for all $u \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose a copy $T G_m$ satisfies $|E \cap T G_m| / |T G_m| > \alpha$. By~\eqref{eq:Gm-vol}, $|T G_m| \ge \frac{15}{16}\tau L_T^d$, so $|E \cap T \Omega_m| / (\tau L_T^d) > \frac{15}{16}\alpha$. Splitting $T\Omega_m = T R_m \cup T(\Omega_m \setminus R_m)$, either $|E \cap T R_m| / (\tau L_T^d) > \alpha/2$---in which case $T G_m \subseteq T\Omega_m$ is covered by the union in~\eqref{eq:env-rwt} at threshold $\alpha/2$---or else the added portion contributes $|E \cap T(\Omega_m \setminus R_m)| / (\tau L_T^d) > \frac{7}{16}\alpha > \alpha/4$. Setting $t := |E \cap U_T| / L_T^d$ and using $|\Omega_m \setminus R_m| \le \tau^q$, this second case implies
+\[
+\frac{\alpha}{4} \;<\; \frac{\min(t, \tau^q)}{\tau} \;\le\; \frac{t^{1/p} (\tau^q)^{1/q}}{\tau} \;=\; t^{1/p},
+\]
+whence $\operatorname{avg}_{U_T} \mathbf{1}_E = t > (\alpha/4)^p$ and $T G_m \subseteq U_T \subseteq \{\mathcal{M}\mathbf{1}_E > (\alpha/4)^p\}$. By the weak-type $(1,1)$ inequality for the uncentered cube maximal operator $\mathcal{M}$~\cite{SteinWeiss1971}, the measure of this second set is at most $K_d (\alpha/4)^{-p} |E|$ for a dimensional constant $K_d$. Combining both regimes proves~\eqref{eq:rwt}, and substituting $\alpha = 1/u$ gives $\varphi(u) \le C_p u^p$ for $u > 1$ (and trivially at $u = 1$).
+
+Every point $z \in \mathbb{R}^d$ lies in arbitrarily small copies in $\mathcal{B}$ by translation and positive dilation. To verify that $\mathcal{B}$ differentiates every indicator $\mathbf{1}_E$, assume first that $E$ is bounded and measurable. For any $\eta > 0$, choose a finite union $F$ of open axis-parallel boxes with $|E \triangle F| < \eta$. For every $z \notin \partial F \cup (E \triangle F)$, sufficiently small copies containing $z$ lie wholly inside $F$ (if $z \in F$) or wholly outside $\overline{F}$ (if $z \notin \overline{F}$), so
+\[
+\limsup_{\substack{z \in R \in \mathcal{B} \\ \operatorname{diam}(R) \to 0}} \bigl|\operatorname{avg}_R \mathbf{1}_E - \mathbf{1}_E(z)\bigr| \;\le\; M_{\mathcal{B}} \mathbf{1}_{E \triangle F}(z).
+\]
+For any fixed tolerance $\epsilon \in (0, 1)$, inequality~\eqref{eq:rwt} bounds the outer measure of the set where this $\limsup$ exceeds $\epsilon$ by $|E \triangle F| + C_p \epsilon^{-p} |E \triangle F| \le (1 + C_p \epsilon^{-p})\eta$. Letting $\eta \to 0$ and taking a countable union over $\epsilon = 1/k$ shows that $\mathcal{B}$ differentiates $\mathbf{1}_E$ almost everywhere. For unbounded measurable $E$, intersect with $(-N, N)^d$ and work in the open cube $(-N, N)^d$ for each $N \in \mathbb{N}$. Thus $\mathcal{B}$ is a density basis.
+\end{proof}
+
+\section{Observation points and the lower halo bound}\label{sec:lower}
+
+We now construct explicit prefix-preserving homotheties anchored at observation points in a fixed region $O \subset Q$, establishing both the matching lower bound $\varphi(u) \ge c_p u^p$ and the geometric mechanism driving divergence in Section~\ref{sec:threshold}.
+
+Recall that $t_1 = 2^{-\lceil q \rceil} \le 1/4$ (since $q > 1$) and that the initial mesh $\rho_0 = t_m$ divides $1/4$. Because $W = 1$ on band $0 = (t_1, 1) \times (0,1)^{d-1}$, exact balance ensures that the portion of $R_m$ lying over $(1/2, 3/4)$ has volume $\tau/4$, as does the portion over $(3/4, 1)$. By~\eqref{eq:Gm-vol}, the planar approximation loses strictly less than $\tau^q/16 < \tau/8$ in total, so $G_m$ retains positive volume in both regions. (On the line, the interval $(1/4, 1/2)$ likewise retains measure $\tau/4 < 1/4$, leaving a gap of positive measure separating the fully retained interval $(0, t_m)$ from retained points above $1/2$; hence each $G_m$ on $\mathbb{R}$ is genuinely disconnected.)
+
+Define the observation region $O \subset Q$ and anchor copies $T = T_{m, z}$ as follows:
+\begin{itemize}
+\item \emph{Dimension $d = 1$.} Pick a point $a_m \in G_m \cap (1/2, 3/4)$ and set $O := (1/4, 3/8)$. For each $x \in O$, define $T_{m, x}(X) := s X$ with $s := x / a_m \in (1/3, 3/4)$.
+\item \emph{Dimension $d = 2$.} Pick a point $(a_m, b_m) \in G_m$ with $a_m > 3/4$ (and $b_m \in (0,1)$) and set $O := (1/8, 1/4) \times (3/8, 1/2)$. For each $(x, y) \in O$, define $T_{m, (x,y)}(X_1, X_2) := \bigl(sX_1,\; y + s(X_2 - b_m)\bigr)$ with $s := x / a_m \in (1/8, 1/3)$.
+\end{itemize}
+In dimension $d = 2$, for $(X_1, X_2) \in Q$ we have $y + s(X_2 - b_m) \in (3/8 - 1/3,\, 1/2 + 1/3) = (1/24, 5/6) \subset (0, 1)$, and $sX_1 \in (0, 1/3) \subset (0, 1)$. Thus in either dimension $d \in \{1, 2\}$, the homothety $T_{m, z}$ satisfies three properties simultaneously for every $z \in O$:
+\begin{enumerate}
+\item $T_{m, z}(Q) \subseteq Q$;
+\item $z \in T_{m, z}(G_m)$ (as $T_{m,z}$ maps the anchor point of $G_m$ to $z$);
+\item $T_{m, z}$ maps every left-edge prefix $\{X \in Q : X_1 < t\}$ into itself, because $s < 1$ implies $s X_1 \le X_1 < t$.
+\end{enumerate}
+In particular, $T_{m,z}$ maps the last band $\{X \in Q : X_1 < t_m\}$ into itself, and sends every intermediate band $a < m$ into $\{X \in Q : X_1 < t_a\}$ (even though the left endpoint $t_{a+1}$ need not be preserved); see Figure~\ref{fig:homothecy}(b).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+]
+
+\begin{scope}[shift={(0,0)}]
+  \node[font=\small\bfseries, align=center] at (3.70, 5.75)
+    {(a) Why Hagelstein's (2025) two-interval family\\[-1pt]blows up under Busemann--Feller closure (\S1)};
+
+  \draw[black!22, rounded corners=3pt] (0.0, 0.05) rectangle (7.40, 5.18);
+
+  \node[font=\scriptsize\bfseries, text=black!82, anchor=west] at (0.20, 4.82)
+    {Prototype: \ $P_j = (-A_j-2^{-j},-A_j)\cup(-\tfrac12,\tfrac12)$};
+  \draw[->, black!75, line width=0.65pt] (0.25, 3.98) -- (7.05, 3.98) node[right, font=\tiny] {$\mathbb{R}$};
+
+  \fill[red!65!black] (1.00, 3.87) rectangle (1.20, 4.09);
+  \node[font=\tiny, text=red!60!black, above=4pt] at (1.10, 4.09) {len.\ $2^{-j}$};
+  \node[font=\tiny, below=3pt] at (1.10, 3.87) {$-A_j$};
+
+  \node[font=\scriptsize, text=black!60, fill=white, inner sep=2pt] at (2.88, 3.98)
+    {$\cdots\;(A_j\to\infty)\;\cdots$};
+
+  \fill[blue!45!teal!55, draw=blue!45!black, line width=0.6pt] (4.65, 3.85) rectangle (6.25, 4.11);
+  \fill[black] (5.45, 3.98) circle (2.2pt);
+  \node[font=\tiny, below=3pt] at (5.45, 3.85) {$0$ (tagged obs.\ pt.)};
+  \node[font=\tiny, above=3pt] at (5.45, 4.11) {$(-\tfrac12,\tfrac12)$};
+
+  \draw[->, red!65!black, line width=1.0pt] (2.25, 3.44) -- (2.25, 2.92)
+    node[midway, right=5pt, font=\scriptsize, text=red!60!black, align=left]
+    {Dilate by $s = |y|/(A_j+2^{-j-1}) < 2$};
+
+  \draw[->, black!75, line width=0.65pt] (0.25, 2.12) -- (7.05, 2.12) node[right, font=\tiny] {$\mathbb{R}$};
+
+  \fill[green!22!white, draw=green!45!black, line width=0.7pt] (4.15, 1.82) rectangle (6.75, 2.42);
+  \node[font=\scriptsize\bfseries, text=green!35!black, above=2pt] at (5.45, 2.42)
+    {Test set $E=(-1,1)$};
+
+  \fill[blue!45!teal!65, draw=blue!45!black, line width=0.6pt] (4.52, 1.98) rectangle (6.38, 2.26);
+  \node[font=\tiny, text=blue!30!black, below=1.5pt] at (5.45, 1.81)
+    {$(-s/2, s/2)\subset E$};
+
+  \fill[red!70!black] (0.95, 1.99) rectangle (1.15, 2.25);
+  \fill[red!70!black] (1.05, 2.12) circle (2.0pt);
+  \node[font=\scriptsize\bfseries, text=red!65!black, above=4pt] at (1.05, 2.26) {any $y<0$};
+
+  \draw[<->, red!65!black, dashed, line width=0.8pt] (0.35, 1.54) -- (4.05, 1.54);
+
+  \node[fill=red!9!white, draw=red!55!black, rounded corners=2pt, inner sep=3pt,
+        font=\scriptsize, align=center, text=red!60!black] at (3.70, 0.62)
+    {Avg.\ of $\mathbf{1}_E$ on $sP_j$ is $\ge \frac{1}{1+2^{-j}} > \frac12$\\[1pt]
+     $\Longrightarrow\; (-\infty,0)\subset\{M_{\mathcal{B}_{\mathrm{H}}}\mathbf{1}_E>\frac12\}\;\Longrightarrow\;$\textbf{$\varphi_{\mathcal{B}_{\mathrm{H}}}(2)=\infty$}};
+\end{scope}
+
+\begin{scope}[shift={(8.85, 0.0)}]
+  \node[font=\small\bfseries, align=center] at (3.60, 5.75)
+    {(b) Our contracting homothecy\\[-1pt]$T(X_1,X_2)=(sX_1,\,y+s(X_2-b_m))$ (\S\S9--10)};
+
+  \begin{scope}[shift={(0.65, 0.35)}]
+    \def\W{5.90}
+    \def\H{4.80}
+
+    \fill[black!3] (0,0) rectangle (\W, \H);
+
+    \fill[teal!48!blue!45] (0,0) rectangle ({0.08*\W}, \H);
+    \fill[teal!22!blue!22] ({0.08*\W}, 0) rectangle ({0.20*\W}, \H);
+    \fill[teal!10!blue!12] ({0.20*\W}, 0) rectangle ({0.36*\W}, \H);
+
+    \draw[teal!45!black, densely dashed, line width=0.5pt] ({0.08*\W}, 0) -- ({0.08*\W}, \H);
+    \draw[teal!45!black, densely dashed, line width=0.5pt] ({0.20*\W}, 0) -- ({0.20*\W}, \H);
+    \draw[teal!45!black, densely dashed, line width=0.5pt] ({0.36*\W}, 0) -- ({0.36*\W}, \H);
+
+    \fill[blue!8!white] ({0.75*\W}, 0) rectangle (\W, \H);
+    \draw[blue!45!black, densely dotted, line width=0.6pt] ({0.75*\W}, 0) -- ({0.75*\W}, \H);
+    \node[font=\tiny, text=blue!45!black, align=center, inner sep=1pt] at ({0.875*\W}, {0.90*\H})
+      {$X_1 > \frac34$\\[-1pt](anchor)};
+
+    \fill[orange!32!yellow!45, draw=orange!75!black, line width=0.9pt]
+      ({0.125*\W}, {0.375*\H}) rectangle ({0.25*\W}, {0.50*\H});
+
+    \fill[red!18!white, fill opacity=0.72, draw=red!65!black, line width=1.15pt]
+      (0, {0.285*\H}) rectangle ({0.25*\W}, {0.535*\H});
+    \fill[red!55!black, fill opacity=0.78]
+      (0, {0.285*\H}) rectangle ({0.02*\W}, {0.535*\H});
+
+    \draw[orange!75!black, line width=0.9pt]
+      ({0.125*\W}, {0.375*\H}) rectangle ({0.25*\W}, {0.50*\H});
+    \node[font=\scriptsize\bfseries, text=orange!60!black, above=1.5pt]
+      at ({0.145*\W}, {0.535*\H}) {$O$};
+
+    \node[font=\scriptsize\bfseries, text=red!60!black, fill=white, fill opacity=0.88,
+          text opacity=1, inner sep=1pt, rounded corners=1pt, below=2pt]
+      at ({0.135*\W}, {0.275*\H}) {$T(Q)$};
+
+    \fill[blue!60!black] ({0.83*\W}, {0.63*\H}) circle (2.8pt);
+    \node[font=\scriptsize\bfseries, text=blue!55!black, fill=white, fill opacity=0.90,
+          text opacity=1, rounded corners=1.2pt, anchor=north east, inner sep=1.5pt]
+      at ({0.985*\W}, {0.585*\H}) {$(a_m,b_m)\in G_m$};
+
+    \fill[red!65!black] ({0.21*\W}, {0.44*\H}) circle (2.6pt);
+
+    \draw[->, red!65!black, line width=1.1pt, bend right=24]
+      ({0.81*\W}, {0.645*\H}) to node[above=3pt, font=\scriptsize\bfseries, fill=white,
+      fill opacity=0.92, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt]
+      {$T$ ($s = x/a_m \in (\frac18,\frac13)$)} ({0.225*\W}, {0.455*\H});
+
+    \node[fill=white, draw=red!55!black, rounded corners=2pt, inner sep=2.2pt,
+          font=\tiny, align=left, text=black!88, anchor=south east] (nestbox)
+      at ({0.975*\W}, {0.035*\H})
+      {\textbf{Key nesting (\S\S9--10):}\\[-0.5pt]
+       $\bullet\; T(Q)\subset Q$,\ $T(a_m,b_m)\in O$\\[-0.5pt]
+       $\bullet\; sX_1\le X_1<t_a$ (prefixes nest)\\[-0.5pt]
+       $\bullet\; T(E_m)\subset E_m \Rightarrow \varphi(u_m)\ge c_p u_m^p$};
+    \draw[->, red!60!black, line width=0.7pt] (nestbox.north west) -- ({0.255*\W}, {0.30*\H});
+
+    \draw[black!85, line width=0.8pt] (0,0) rectangle (\W, \H);
+    \node[font=\tiny, below=1.5pt] at (0, 0) {$0$};
+    \node[font=\tiny, below=1.5pt] at ({0.08*\W}, 0) {$t_m$};
+    \node[font=\tiny, below=1.5pt] at ({0.20*\W}, 0) {$t_2$};
+    \node[font=\tiny, below=1.5pt] at ({0.36*\W}, 0) {$t_1$};
+    \node[font=\tiny, below=1.5pt] at ({0.75*\W}, 0) {$3/4$};
+    \node[font=\tiny, below=1.5pt] at (\W, 0) {$1$};
+    \node[font=\tiny, left=1.5pt] at (0, 0) {$0$};
+    \node[font=\tiny, left=1.5pt] at (0, \H) {$1$};
+    \node[font=\scriptsize] at ({0.5*\W}, -0.36) {$X_1$};
+    \node[font=\scriptsize, rotate=90] at (-0.38, {0.5*\H}) {$X_2$};
+  \end{scope}
+\end{scope}
+
+\end{tikzpicture}
+}
+\caption{Geometric contrast between prescribed-point and unrestricted Busemann--Feller observation. (a)~Allowing arbitrary observation points in the two-interval prototypes $P_j$ of~\cite{Hagelstein2025} produces $\varphi(2) = \infty$ (Proposition~\ref{prop:bf-blowup}). (b)~Our contracting homothecy $T_{m,(x,y)}$ anchors $(a_m, b_m) \in G_m$ at $(x, y) \in O$ while nesting every left-edge prefix $\{X_1 < t_a\}$ into itself (\S\S\ref{sec:lower}--\ref{sec:threshold}).}
+\label{fig:homothecy}
+\end{figure}
+
+\begin{proposition}[Lower halo bound]\label{prop:lower-halo}
+The indicator halo of $\mathcal{B}$ satisfies $\varphi(u) \ge c_p u^p$ for all $u \ge 1$.
+\end{proposition}
+
+\begin{proof}
+In $R_m$, each band of index $a < m$ carries volume
+\begin{equation}\label{eq:band-vol}
+\tau 2^a (t_a - t_{a+1}) \;\ge\; \frac{1}{2} \tau 2^a t_a \;\ge\; \frac{1}{4}\tau^q,
+\end{equation}
+using~\eqref{eq:band-ratios}, $t_a \ge 2^{-aq-1}$, and $2^a t_a \ge \frac{1}{2} 2^{-a(q-1)} \ge \frac{1}{2} \tau^{q-1}$ for $a \le m$. The uncut last band carries volume $t_m \ge \tau^q/2$. Since $|\Omega_m \setminus G_m| < \tau^q/16$, it follows that $G_m$ retains at least half of the original $R_m$-volume of every band $a \in \{0, 1, \dots, m\}$.
+
+Let $E_m := \{x \in Q : x_1 < t_m\}$ be the last band, of measure $t_m$. For every $z \in O$, the copy $T_{m,z} G_m$ contains $z$ and its intersection with $E_m$ contains $T_{m,z}(G_m \cap E_m)$ (by Property~(3)), which has measure at least $\frac{1}{2} t_m s^d$. By~\eqref{eq:Gm-vol}, $|T_{m,z} G_m| \le (p+1)\tau s^d$, so
+\[
+\operatorname{avg}_{T_{m,z} G_m} \mathbf{1}_{E_m} \;\ge\; \frac{t_m}{2(p+1)\tau} \;>\; \frac{1}{u_m}, \qquad u_m \;:=\; \frac{4(p+1)\tau}{t_m}.
+\]
+Consequently $O \subseteq \{M_{\mathcal{B}} \mathbf{1}_{E_m} > 1/u_m\}$, giving
+\[
+\varphi(u_m) \;\ge\; \frac{|O|}{t_m} \;\ge\; c_p u_m^p,
+\]
+where the last step uses $\tau^q/2 \le t_m \le \tau^q$ and $p(q-1) = q$ (so $u_m^p \asymp (\tau^{1-q})^p = \tau^{-q} \asymp t_m^{-1}$). Because $\tau/t_m = 2^{\lceil mq \rceil - m}$ is nondecreasing, tends to $\infty$, and has successive ratios $u_{m+1}/u_m \le 2^{\lceil q \rceil - 1}$, monotonicity of $\varphi$ yields $\varphi(u) \ge c'_p u^p$ for all $u \ge u_1$. For $1 \le u < u_1$, testing an open cube (every point of which admits arbitrarily small copies inside it) gives $\varphi(u) \ge 1 \ge u_1^{-p} u^p$.
+\end{proof}
+
+\section{The exact rearrangement threshold and disproof of the Halo Conjecture}\label{sec:threshold}
+
+In this section we establish the sharp $L^{p,1}$ differentiation dichotomy on $Q = (0,1)^d$ and deduce the full disproof of the Halo Conjecture. All functions below are supported on $Q$ and extended by zero to $\mathbb{R}^d$. For a nonnegative nonincreasing integrable function $h$ on $(0,1)$, recall the Lorentz $L^{p,1}$ functional
+\[
+\mathcal{L}(h) \;:=\; \int_0^1 h(t)\, t^{-1/q}\,dt \;=\; p \int_0^\infty \bigl|\{h > \lambda\}\bigr|^{1/p}\,d\lambda,
+\]
+where the equality follows from Fubini's theorem (layer cake) since $1 - 1/q = 1/p$.
+
+\subsection{Positive part: differentiation whenever \texorpdfstring{$\mathcal{L}(h) < \infty$}{L(h) < infinity}}
+\begin{proposition}[Differentiation of $L^{p,1}$]\label{prop:pos-diff}
+If $|f|$ has the same distribution on $Q$ as a nonnegative nonincreasing integrable function $h$ on $(0,1)$ with $\mathcal{L}(h) < \infty$, then $\mathcal{B}$ differentiates $f$ almost everywhere.
+\end{proposition}
+
+\begin{proof}
+For any measurable sets $E, G \subset \mathbb{R}^d$ of finite measure, integrating the bound $|\{z \in G : M_{\mathcal{B}}\mathbf{1}_E(z) > \alpha\}| \le \min(|G|, C_p \alpha^{-p} |E|)$ from~\eqref{eq:rwt} over $\alpha \in (0, 1)$ (superlevel sets above $1$ are empty) yields
+\[
+\int_G M_{\mathcal{B}} \mathbf{1}_E \;\le\; C'_p |G|^{1/q} |E|^{1/p}.
+\]
+For each $N \in \mathbb{N}$, set $f_N := (|f| - N)_+$ and $\mu_f(t) := |\{|f| > t\}|$. For every open set $R \in \mathcal{B}$, $\operatorname{avg}_R f_N = \int_N^\infty \operatorname{avg}_R \mathbf{1}_{\{|f| > t\}}\,dt$; taking the supremum over $R \ni z$ gives $M_{\mathcal{B}} f_N(z) \le \int_N^\infty M_{\mathcal{B}} \mathbf{1}_{\{|f| > t\}}(z)\,dt$. Note that $(z, t) \mapsto M_{\mathcal{B}} \mathbf{1}_{\{|f| > t\}}(z)$ is jointly measurable: for each fixed open $R \in \mathcal{B}$, the function $t \mapsto \operatorname{avg}_R \mathbf{1}_{\{|f| > t\}}$ is right-continuous and nonincreasing, so for every $\alpha \ge 0$ the set $\{t \ge 0 : \operatorname{avg}_R \mathbf{1}_{\{|f| > t\}} > \alpha\}$ is relatively open in $[0, \infty)$; thus $\{(z, t) : M_{\mathcal{B}} \mathbf{1}_{\{|f| > t\}}(z) > \alpha\}$ is a union of open products $R \times U_R$, hence open in $\mathbb{R}^d \times [0, \infty)$. Applying Tonelli's theorem gives
+\[
+\int_G M_{\mathcal{B}} f_N \;\le\; \int_N^\infty \int_G M_{\mathcal{B}} \mathbf{1}_{\{|f| > t\}}\,dz\,dt \;\le\; C'_p |G|^{1/q} \int_N^\infty \mu_f(t)^{1/p}\,dt.
+\]
+Since $\int_0^\infty \mu_f(t)^{1/p}\,dt = \mathcal{L}(h)/p < \infty$, the tail integral tends to zero as $N \to \infty$. For any $\epsilon > 0$ and any bounded measurable subset $G \subseteq \{M_{\mathcal{B}} f_N > \epsilon\}$, we have $\epsilon |G| \le \int_G M_{\mathcal{B}} f_N \le C'_p |G|^{1/q} \int_N^\infty \mu_f(t)^{1/p}\,dt$, so $|G|^{1/p} \le C'_p \epsilon^{-1} \int_N^\infty \mu_f(t)^{1/p}\,dt \to 0$; taking exhaustion by bounded sets shows that $M_{\mathcal{B}} f_N \to 0$ in measure.
+
+Write $f = g_N + r_N$ where $g_N$ truncates $|f|$ at $N$ while keeping the phase (sign) of $f$, so $|g_N| \le N$ and $|r_N| = f_N$. Because $\mathcal{B}$ differentiates indicators (Proposition~\ref{prop:upper-halo}), uniform simple approximation implies that $\mathcal{B}$ differentiates every bounded measurable function $g_N$ almost everywhere. Outside a countable union of null sets (over $N \in \mathbb{N}$), we therefore have
+\[
+\limsup_{\substack{z \in R \in \mathcal{B} \\ \operatorname{diam}(R) \to 0}} \bigl|\operatorname{avg}_R f - f(z)\bigr| \;\le\; M_{\mathcal{B}} f_N(z) + f_N(z)
+\]
+for every $N \in \mathbb{N}$. For any fixed tolerance $\epsilon > 0$, letting $N \to \infty$ forces the outer measure of the set where this $\limsup$ exceeds $\epsilon$ to vanish (since both $M_{\mathcal{B}} f_N$ and $f_N$ converge to $0$ in measure). Taking $\epsilon = 1/k$ proves almost-everywhere differentiation of $f$.
+\end{proof}
+
+\subsection{Negative part: adverse arrangement and exact rank matching}
+\begin{proposition}[Adverse rearrangement when $\mathcal{L}(h) = \infty$]\label{prop:neg-diff}
+If $h$ is a nonnegative nonincreasing integrable function on $(0,1)$ with $\mathcal{L}(h) = \infty$, then there exists a nonnegative function $f$ on $Q$ (extended by zero outside $Q$) having the exact distribution of $h$ such that
+\[
+\limsup_{\substack{z \in R \in \mathcal{B} \\ \operatorname{diam}(R) \to 0}} \operatorname{avg}_R f \;=\; \infty \qquad \text{for almost every } z \in Q.
+\]
+\end{proposition}
+
+\begin{proof}
+We first construct a dominating function $v$ with the desired divergence and smaller distribution tail, then lift $v$ to an equimeasurable rearrangement $f \ge v$.
+
+\emph{Step 1: Adverse superposition.} Replace $h$ by a nonincreasing representative finite on $(0, 1)$, extended by $0$ on $[1, \infty)$. For each integer $i \ge 1$, partition $Q$ into dyadic subcubes of side length $2^{-3i}$. Inside each such dyadic cube $K$, writing $x \in (0,1)^d$ for the relative unit coordinates of a point in $K$, set $v_i(z) := h(2^i x_1)$ (and $0$ on grid boundaries). Define $v := \sup_{i \ge 1} v_i$. For every $t \ge 0$, the horizontal scaling by $2^i$ inside each dyadic cube gives $|\{v_i > t\}| = 2^{-i} |\{h > t\}|$, so
+\begin{equation}\label{eq:v-dist}
+|\{v > t\}| \;\le\; \sum_{i=1}^\infty 2^{-i} |\{h > t\}| \;=\; |\{h > t\}|.
+\end{equation}
+In particular $v$ is integrable on $Q$; set $v$ to $0$ on the null set where $v = \infty$.
+
+Fix $i \ge 1$ and any point $z \in Q$ whose relative coordinates $x \in (0,1)^d$ inside its dyadic cube $K$ of side $2^{-3i}$ belong to the observation region $O$ of Section~\ref{sec:lower}. For any $m \ge 1$, let $S_{i,m}$ be the composition of the affine dilation onto $K$ with the anchor copy $T_{m, x}$ from Section~\ref{sec:lower}; this is an admissible translation and positive dilation with $z \in S_{i,m}(G_m) \subseteq K$ and $\operatorname{diam}(S_{i,m}(G_m)) \le \sqrt{d}\,2^{-3i}$. On band $a < m$, Property~(3) of $T_{m,x}$ guarantees that every point of $T_{m,x}(G_m \cap \{X_1 \in I_a\})$ has relative first coordinate at most $t_a$, hence $v \ge v_i \ge h(2^i t_a)$ there (by monotonicity of $h$). Since $G_m$ retains at least half of the original $R_m$-volume $\tau 2^a (t_a - t_{a+1})$ of each band $a < m$ and $|G_m| \le (p+1)\tau$, we obtain
+\begin{equation}\label{eq:avg-lower}
+\operatorname{avg}_{S_{i,m}(G_m)} v \;\ge\; \frac{1}{2(p+1)} \sum_{a=0}^{m-1} \omega_a, \qquad \omega_a \;:=\; h(2^i t_a)\, 2^a (t_a - t_{a+1}).
+\end{equation}
+For each $a \ge 0$, because $2^{a+1} t_{a+1}^{1/q} \ge 1/2$ and $t_a/t_{a+1} \le 2^{\lceil q \rceil}$ by~\eqref{eq:band-ratios}, we have
+\[
+\int_{t_{a+1}}^{t_a} h(2^i X)\, X^{-1/q}\,dX \;\le\; p\, h(2^i t_{a+1})\, t_a^{1/p} \;\le\; 4p \cdot 2^{\lceil q \rceil / p} \, \omega_{a+1}.
+\]
+Summing from $a = 0$ to $m - 2$ yields $\sum_{a=0}^{m-1} \omega_a \ge c_p \int_{t_{m-1}}^1 h(2^i X)\, X^{-1/q}\,dX$ (recalling $t_0 = 1$); letting $m \to \infty$ with $i$ fixed (so $t_{m-1} \to 0$) gives
+\[
+\liminf_{m \to \infty} \sum_{a=0}^{m-1} \omega_a \;\ge\; c_p \int_0^{1} h(2^i X)\, X^{-1/q}\,dX \;=\; c_p \, 2^{-i/p} \mathcal{L}(h) \;=\; \infty.
+\]
+Thus for each $i$ such that $z$ lands in $O$ in relative coordinates of its $2^{-3i}$-dyadic cube, we can choose $m$ large enough that $\operatorname{avg}_{S_{i,m}(G_m)} v > i$. Now observe that landing in $O = (1/4, 3/8)$ ($d=1$) or $O = (1/8, 1/4) \times (3/8, 1/2)$ ($d=2$) in relative coordinates of the $2^{-3i}$-dyadic cube prescribes three consecutive binary digits (positions $3i+1, 3i+2, 3i+3$) of each coordinate of $z$. Because these $3$-bit blocks are pairwise disjoint across $i = 1, 2, \dots$, the events are independent under Lebesgue measure on $Q$, each of probability $2^{-3d}$. By the second Borel--Cantelli lemma, almost every $z \in Q$ belongs to infinitely many such events, hence satisfies $\limsup_{z \in R \in \mathcal{B},\,\operatorname{diam}(R) \to 0} \operatorname{avg}_R v = \infty$.
+
+\emph{Step 2: Exact measure-preserving rank matching.} For $z \in Q$, define the rank function
+\[
+U(z) \;:=\; \bigl|\{w \in Q : v(w) > v(z)\}\bigr| + \bigl|\{w \in Q : v(w) = v(z),\; w_1 < z_1\}\bigr|.
+\]
+Then $U$ is measurable (as the integral of a measurable indicator on $Q \times Q$). We verify that $U$ is uniformly distributed on $(0, 1)$ and satisfies $v = v^*(U)$ almost everywhere, where $v^*(t) := \inf\{b \ge 0 : |\{v > b\}| \le t\}$ is the decreasing rearrangement of $v$.
+
+Fix $t \in (0, 1)$ and set $y := v^*(t)$, $r_- := |\{v > y\}|$, and $r_+ := |\{v \ge y\}|$, so $r_- \le t \le r_+$. Every point with $v(z) > y$ has $U(z) \le r_-$, and every point with $v(z) < y$ has $U(z) \ge r_+$. On the level set $E_y := \{w \in Q : v(w) = y\}$, every vertical section $\{w \in E_y : w_1 = c\}$ has $d$-dimensional measure zero, so the cumulative function $c \mapsto |\{w \in E_y : w_1 < c\}|$ is continuous and maps $[0, 1]$ onto $[0, r_+ - r_-]$. Cutting at the first coordinate $c_*$ attaining $t - r_-$ shows that $\{z \in E_y : U(z) < t\}$ and $\{z \in E_y : U(z) \le t\}$ both have measure $t - r_-$ (trivially $0$ if $r_- = r_+ = t$). Combining the three regions gives $|\{U < t\}| \le t \le |\{U \le t\}|$ for all $t \in (0,1)$; applying the first inequality along a sequence decreasing to $t$ yields $|\{U \le t\}| = t$, so $U$ is uniform on $(0,1)$.
+
+For every rational $b \ge 0$, we have $\{v > b\} \subseteq \{U \le |\{v > b\}|\}$ and both sets have measure $|\{v > b\}|$. By uniformity of $U$, each single level $\{U = |\{v > b\}|\}$ is null; discarding their countable union and the symmetric differences gives $\{v > b\} = \{U < |\{v > b\}|\}$ simultaneously for all rational $b \ge 0$ outside a single null set. By the definition of $v^*$, it follows that $v(z) = v^*(U(z))$ for almost every $z \in Q$ (even when $v$ omits intervals of values).
+
+By~\eqref{eq:v-dist} and the quantile definition of $v^*$, we have $v^*(t) \le h(t)$ for all $t \in (0,1)$. Define $f(z) := h(U(z))$ on $Q$ (assigning finite values on the null set where $U(z) \in \{0, 1\}$). Because $U$ is uniform on $(0, 1)$, $f$ has the exact distribution of $h$, and $f \ge v^*(U) = v$ almost everywhere on $Q$. Almost-everywhere domination simultaneously preserves $\operatorname{avg}_R f \ge \operatorname{avg}_R v$ for every open set $R \in \mathcal{B}$, completing the proof.
+\end{proof}
+
+\subsection{Disproof of the Halo Conjecture and separation from weak type \texorpdfstring{$(p,p)$}{(p,p)}}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Propositions~\ref{prop:upper-halo}, \ref{prop:lower-halo}, \ref{prop:pos-diff}, and~\ref{prop:neg-diff}. The integrability condition $\mathcal{L}(h) < \infty$ is the defining norm condition for the Lorentz space $L^{p,1}(Q)$, so Propositions~\ref{prop:pos-diff} and~\ref{prop:neg-diff} establish that $L^{p,1}(Q)$ is the exact largest rearrangement-invariant class of integrable functions on $Q$ (extended by zero) differentiated by $\mathcal{B}$.
+
+To exhibit a single compactly supported counterexample belonging to $L^p$ and every Lorentz space $L^{p,r}$ with $1 < r \le \infty$, define
+\[
+h(t) \;:=\; \begin{cases}
+\dfrac{t^{-1/p}}{\log(1/t)} & \text{if } 0 < t < e^{-2p}, \\[8pt]
+0 & \text{if } e^{-2p} \le t < 1.
+\end{cases}
+\]
+On $(0, e^{-2p})$, the logarithmic derivative of $h$ is $(-1/p + 1/\log(1/t))/t < 0$ (as $t < e^{-2p} < e^{-p}$), so $h$ is strictly decreasing and nonnegative. Yet
+\[
+\mathcal{L}(h) \;=\; \int_0^{e^{-2p}} \frac{dt}{t \log(1/t)} \;=\; \infty,
+\]
+whereas for every $1 < r < \infty$,
+\[
+\int_0^1 \bigl(t^{1/p} h(t)\bigr)^r \frac{dt}{t} \;=\; \int_0^{e^{-2p}} \frac{dt}{t (\log(1/t))^r} \;<\; \infty,
+\]
+and $\sup_{0 < t < 1} t^{1/p} h(t) \le 1/(2p) < \infty$. Applying Proposition~\ref{prop:neg-diff} yields a nonnegative function $f$ supported in $Q$ belonging to $L^{p,r}(Q)$ for every $1 < r \le \infty$---and in particular to $L^p(Q)$---whose shrinking averages over $\mathcal{B}$ have infinite upper limit almost everywhere on $Q$. Since $f$ is supported in $Q$ and $\varphi(0) = 0$, Proposition~\ref{prop:upper-halo} gives $\varphi(u) \le 1 + C_p u^p$ for all $u \ge 0$ and hence
+\[
+\int_{\mathbb{R}^d} \varphi(|f|) \;=\; \int_Q \varphi(|f|) \;\le\; |Q| + C_p \int_Q |f|^p \;<\; \infty.
+\]
+This directly contradicts both the global Halo conjecture~\eqref{eq:HC} and its local formulation.
+
+Finally, while~\eqref{eq:rwt} shows that $M_{\mathcal{B}}$ has restricted weak type $(p,p)$, $M_{\mathcal{B}}$ fails to have full weak type $(p,p)$: for the $L^p$ witness $f$ above, $M_{\mathcal{B}} f = \infty$ almost everywhere on $Q$, which is impossible under a weak-type $(p,p)$ bound.
+\end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:main} resolves de Guzm\'an's Halo Conjecture in the negative for every finite exponent $1 < p < \infty$, showing that neither full homothecy invariance, nor the Busemann--Feller condition, nor planar simple connectedness with real-analytic boundaries forces restricted weak type $(p,p)$ to upgrade to weak type $(p,p)$ or $L^p$ differentiation. Instead, the maximal differentiated rearrangement-invariant space drops all the way to the smallest class forced by restricted weak type $(p,p)$, namely the Lorentz space $L^{p,1}$.
+
+Where does the present method stop? Three structural limitations are built directly into our construction. First, our planar Jordan domains $G_m$ are highly non-convex, winding along a fine multiscale grid skeleton $\Gamma$ so that sparse random cells can be bridged into a single simply connected domain without sacrificing the union estimate~\eqref{eq:U}; convexity destroys this freedom completely, since convex hulls absorb the gaps between distant retained cells. Second, while the probabilistic union and product estimates (Sections~\ref{sec:estimates}--\ref{sec:product}) extend cleanly in spirit to higher dimensions, our real-analytic Jordan approximation in Proposition~\ref{prop:jordan} is specifically two-dimensional, relying on the planar Jordan curve theorem and trigonometric parametrizations of $S^1$. Third, our construction fixes a single power exponent $p > 1$ at the outset and produces a power-law halo $\varphi(u) \asymp u^p$ (so $M_{\mathcal{B}}$ remains bounded on $L^r$ for every $r > p$ by Marcinkiewicz interpolation between restricted weak type $(p,p)$ and $L^\infty$); it does not directly address slowly growing Orlicz halos near $L^1$ or simultaneous failure across all finite $L^p$ spaces.
+
+These boundaries point to three natural open problems. Because our planar counterexamples rely essentially on non-convex winding bridges, the unconditional convex version of the Halo Conjecture---for which Hagelstein~\cite[\S4]{Hagelstein2025} inclined toward a positive answer---remains open:
+
+\begin{question}[Convex homothecy-invariant bases]\label{oq:convex}
+Does every homothecy-invariant Busemann--Feller density basis $\mathcal{B}$ of bounded convex open sets in $\mathbb{R}^d$ ($d \ge 2$) satisfy the Halo Conjecture~\eqref{eq:HC}, or unconditionally differentiate $L^p(\mathbb{R}^d)$ whenever $\varphi(u) \lesssim u^p$?
+\end{question}
+
+In all dimensions $d \ge 2$, convex homothecy-invariant density bases unconditionally differentiate $L^p$ for sufficiently large $p$~\cite{HagelsteinStokolos2009}, enjoy locally H\"older continuous halo functions~\cite{HagelsteinParissis2015}, and allow centered and Busemann--Feller bases to differentiate the same nonnegative functions~\cite{Oniani2019}; in dimension $d = 2$, $L^p$ bounds for every $1 < p \le \infty$ were also derived in~\cite{HagelsteinStokolos2024} (Theorem~12 of~\cite{Hagelstein2025}) conditional on Bateman's Claim~7(B) (whose gap is noted in~\cite[footnote~2]{Hagelstein2025} and~\cite{HagelsteinRadilloStokolos2026}). Determining unconditionally whether convexity closes the gap between $L^{p,1}$ and $L^p$ (for $d \ge 3$, for general Orlicz halos, and unconditionally in $d = 2$) will require convex-geometric covering arguments beyond our random-skeleton framework.
+
+Our examples also fix a power law $\varphi(u) \asymp u^p$ ($1 < p < \infty$), leaving open both the critical logarithmic regime near $L^1$ (cf.~\cite{Soria1985}) and the Busemann--Feller version of whether a homothecy-invariant density basis can fail $L^p$ boundedness for every finite $p$ (a phenomenon already realized under prescribed observation points by Hagelstein~\cite[Proposition~1 and Theorem~15]{Hagelstein2025}):
+
+\begin{question}[Slowly growing Orlicz halos and simultaneous $L^p$ failure]\label{oq:orlicz}
+Does there exist a homothecy-invariant Busemann--Feller density basis in $\mathbb{R}^d$ whose indicator halo satisfies $\varphi(u) \asymp u(\log(1+u))^\alpha$ for $u \ge 1$ and some $\alpha > 0$ yet fails to differentiate $L_\varphi$, or one whose maximal operator is unbounded on $L^p(\mathbb{R}^d)$ for every finite $1 < p < \infty$?
+\end{question}
+
+Near $L^1$, the $L^n$ moment reduction of Section~\ref{sec:moments} degenerates as $q = p/(p-1) \to \infty$, because the integer moment order $n > q$ grows without bound; extending the separation to logarithmic halos will require either an Orlicz moment substitute or a different multiscale mechanism.
+
+\needspace{9\baselineskip}
+Finally, while the probabilistic union and product estimates are expected to extend to $d \ge 3$ upon replacing $2 \times 2$ blocks with odd-parity $2^d$-cell words and increasing the mesh decay base in~\eqref{eq:rho-def} to dominate $\rho/\sigma^{d+1}$, constructing real-analytic embedded $(d-1)$-spheres bounding topological balls inside $\Omega_m$ requires higher-dimensional smooth handle bridging and real-analytic hypersurface approximation beyond the planar Jordan curve theorem of Proposition~\ref{prop:jordan}; we nevertheless expect the full analytic disproof to hold in every dimension:
+
+\begin{conjecture}[Higher-dimensional real-analytic topological balls]\label{conj:high-dim}
+For every dimension $d \ge 3$ and every finite exponent $1 < p < \infty$, there exists a homothecy-invariant Busemann--Feller density basis in $\mathbb{R}^d$ generated by a countable sequence of bounded open topological balls with real-analytic boundaries whose indicator halo satisfies $\varphi(u) \asymp u^p$ for $u \ge 1$, whose maximal differentiated rearrangement-invariant class on $(0,1)^d$ is $L^{p,1}$, and which disproves~\eqref{eq:HC}.
+\end{conjecture}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{BerezhnoiNovikov2002}
+E.~I. Berezhnoi and A.~V. Novikov,
+\emph{The halo problem in the theory of differentiation of integrals},
+Izv.\ Math.\ \textbf{66} (2002), no.~4, 659--681.
+\url{https://doi.org/10.1070/IM2002v066n04ABEH000393}
+
+\bibitem{BeznosovaHagelstein2014}
+O.~Beznosova and P.~Hagelstein,
+\emph{Continuity of halo functions associated to homothecy invariant density bases},
+Colloq.\ Math.\ \textbf{134} (2014), no.~2, 235--243.
+\url{https://doi.org/10.4064/cm134-2-7}
+
+\bibitem{BusemannFeller1934}
+H.~Busemann and W.~Feller,
+\emph{Zur Differentiation der Lebesgueschen Integrale},
+Fund.\ Math.\ \textbf{22} (1934), no.~1, 226--256.
+\url{https://doi.org/10.4064/fm-22-1-226-256}
+
+\bibitem{deGuzman1975}
+M.~de Guzm\'an,
+\emph{Differentiation of Integrals in $\mathbb{R}^n$},
+Lecture Notes in Mathematics, vol.~481, Springer-Verlag, Berlin--New York, 1975.
+\url{https://doi.org/10.1007/BFb0081986}
+
+\bibitem{deGuzman1981}
+M.~de Guzm\'an,
+\emph{Real Variable Methods in Fourier Analysis},
+North-Holland Mathematics Studies, vol.~46, North-Holland, Amsterdam, 1981.
+
+\bibitem{FraccaroliKoszRoncal2026}
+M.~Fraccaroli, D.~Kosz, and L.~Roncal,
+\emph{On differentiation of integrals in Lebesgue spaces},
+Rev.\ Mat.\ Iberoam.\ (2026), arXiv:2505.05425.
+\url{https://doi.org/10.4171/rmi/1657}
+
+\bibitem{Hagelstein2025}
+P.~Hagelstein,
+\emph{Current perspectives on the Halo Conjecture},
+Adv.\ Nonlinear Stud.\ \textbf{25} (2025), no.~2, 489--501.
+\url{https://doi.org/10.1515/ans-2023-0157}
+
+\bibitem{HagelsteinNazarovRM2026}
+P.~Hagelstein, F.~Nazarov, and B.~Radillo-Murguia,
+\emph{Covering lemmas associated to maximal operators of weak type},
+preprint (2026).
+\url{https://arxiv.org/abs/2610.30327}
+
+\bibitem{HagelsteinParissis2015}
+P.~Hagelstein and I.~Parissis,
+\emph{Solyanik estimates and local H\"older continuity of halo functions of geometric maximal operators},
+Adv.\ Math.\ \textbf{285} (2015), 434--453.
+\url{https://doi.org/10.1016/j.aim.2015.07.032}
+
+\bibitem{HagelsteinRadilloStokolos2026}
+P.~Hagelstein, B.~Radillo-Murguia, and A.~Stokolos,
+\emph{Probabilistic construction of Kakeya-type sets in $\mathbb{R}^2$ associated to separated sets of directions},
+Duke Math.\ J.\ \textbf{175} (2026), no.~2, 185--198.
+\url{https://doi.org/10.1215/00127094-2025-0025}
+
+\bibitem{HagelsteinStokolos2009}
+P.~Hagelstein and A.~Stokolos,
+\emph{Tauberian conditions for geometric maximal operators},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{361} (2009), no.~6, 3031--3040.
+\url{https://doi.org/10.1090/S0002-9947-08-04563-7}
+
+\bibitem{HagelsteinStokolos2024}
+P.~Hagelstein and A.~Stokolos,
+\emph{$L^p(\mathbb{R}^2)$ bounds for geometric maximal operators associated with homothecy invariant convex bases},
+Indiana Univ.\ Math.\ J.\ \textbf{73} (2024), no.~4, 1443--1451.\newline
+\url{https://doi.org/10.1512/iumj.2024.73.60010}
+
+\bibitem{JMZ35}
+B.~Jessen, J.~Marcinkiewicz, and A.~Zygmund,
+\emph{Note on the differentiability of multiple integrals},
+Fund.\ Math.\ \textbf{25} (1935), 217--234.
+\url{https://doi.org/10.4064/fm-25-1-217-234}
+
+\bibitem{Oniani2019}
+G.~G. Oniani,
+\emph{On the differentiation of integrals with respect to translation invariant convex density bases},
+Fund.\ Math.\ \textbf{246} (2019), no.~2, 205--216.
+\url{https://doi.org/10.4064/fm613-8-2018}
+
+\bibitem{Oniani2021}
+G.~G. Oniani,
+\emph{On the halo conjecture and maximal convolution operators for locally compact groups},
+Acta Math.\ Hungar.\ \textbf{165} (2021), no.~2, 450--462.
+\url{https://doi.org/10.1007/s10474-021-01190-2}
+
+\bibitem{Rubio76}
+B.~Rubio,
+\emph{The property of weak type $(p,p)$ for the Hardy--Littlewood maximal operator and derivation of integrals},
+Studia Math.\ \textbf{57} (1976), no.~3, 251--255.
+\url{https://doi.org/10.4064/sm-57-3-251-255}
+
+\bibitem{Soria1985}
+F.~Soria,
+\emph{Note on differentiation of integrals and the halo conjecture},
+Studia Math.\ \textbf{81} (1985), no.~1, 29--36.
+\url{https://doi.org/10.4064/sm-81-1-29-36}
+
+\bibitem{SteinWeiss1971}
+E.~M. Stein and G.~Weiss,
+\emph{Introduction to Fourier Analysis on Euclidean Spaces},
+Princeton Mathematical Series, no.~32, Princeton Univ.\ Press, Princeton, NJ, 1971.
+
+\end{thebibliography}
+
+\end{document}
