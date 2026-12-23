@@ -37,25 +37,28 @@
 \subjclass[2020]{Primary 42B25; Secondary 42B35, 28A15}
 \keywords{Halo conjecture, differentiation of integrals, geometric maximal operators, homothecy-invariant density basis, Busemann--Feller basis, Lorentz spaces}
 
+\usepackage{xurl}
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25142368}{December 12, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JJOUY.AMDOA}{mathpreprints.org/JJOUY.AMDOA}
 \end{center}
 \vspace{0.25\baselineskip}
 
 \begin{abstract}
-We disprove Miguel de Guzm\'an's (1975) Halo Conjecture, which asks whether testing a homothecy-invariant (translation- and dilation-invariant) Busemann--Feller density basis on indicator functions determines which integrable functions it differentiates. For every finite exponent $p > 1$, we construct such a basis of bounded open sets---real-analytic Jordan domains in the plane, and finite unions of open intervals on the line---whose indicator halo grows like $u^p$ for $u \ge 1$. Yet this basis fails to differentiate a nonnegative compactly supported $L^p$ function whose shrinking averages have infinite upper limit almost everywhere on the unit cube $(0,1)^d$ ($d \in \{1, 2\}$). Among rearrangement-invariant classes on $(0,1)^d$, the largest class differentiated is exactly the Lorentz space $L^{p,1}$, while the shrinking averages of a single witness in every $L^{p,r}$ ($1 < r \le \infty$) diverge almost everywhere. In particular, restricted weak type $(p,p)$ does not imply weak type $(p,p)$ for homothecy-invariant Busemann--Feller bases. These results are verified in Lean from explicitly stated inputs.\footnotemark[2]
+We disprove Miguel de Guzm\'an's (1975) Halo Conjecture, which asks whether testing a homothecy-invariant (translation- and dilation-invariant) Busemann--Feller density basis on indicator functions determines which integrable functions it differentiates. For every finite exponent $p > 1$, we construct such a basis of bounded open sets---real-analytic Jordan domains in the plane, and finite unions of open intervals on the line---whose indicator halo grows like $u^p$ for $u \ge 1$. Yet this basis fails to differentiate a nonnegative compactly supported $L^p$ function whose shrinking averages have infinite upper limit almost everywhere on the unit cube $(0,1)^d$ ($d \in \{1, 2\}$). Among rearrangement-invariant classes on $(0,1)^d$, the largest class differentiated is exactly the Lorentz space $L^{p,1}$, while the shrinking averages of a single witness in every $L^{p,r}$ ($1 < r \le \infty$) diverge almost everywhere. In particular, restricted weak type $(p,p)$ does not imply weak type $(p,p)$ for homothecy-invariant Busemann--Feller bases.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\chronitem 2026-12-13, 03:53:58 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false}).
-\chronitem 2026-12-13, 03:59:32 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25142368}{doi:10.5281/zenodo.25142368} (latest version at \href{https://doi.org/10.5281/zenodo.25142367}{doi:10.5281/zenodo.25142367}).
-\chronitem 2026-12-13, 04:06:40 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01576v1}{hexagon:2612.01576v1} (published live at 05:15:38 UTC the same day).
-\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added a verified Lean~4 formalization (\url{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/v2/lean}).}
-\footnotetext[2]{All results of this paper are formalized in Lean~4, with a few standard facts and one planar approximation step taken as explicit inputs (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/v2/lean}). Details: the five compared statements are Theorem~\ref{thm:main} for $d = 1$, given the weak-type $(1,1)$ and $L^n$ ($n \ge 2$) bounds for the uncentered cube maximal operator~\cite{SteinWeiss1971}; Theorem~\ref{thm:main} for $d = 2$, given in addition planar Jordan-curve separation with winding-number homotopy invariance and the smooth Jordan approximation of Steps~1--2 of the proof of Proposition~\ref{prop:jordan}; and Proposition~\ref{prop:bf-blowup}, Theorem~\ref{thm:P}, and Lemma~\ref{lem:perm-conc}, which use no inputs. In all, 24 Lean declarations cover the 22 numbered results of Sections~\ref{sec:intro}--\ref{sec:threshold} (Theorem~\ref{thm:main} has one for each dimension, and Step~3 of the proof of Proposition~\ref{prop:jordan} has its own): 17 use no inputs, and the other 7 (for Lemma~\ref{lem:D}, Theorem~\ref{thm:M}, Propositions~\ref{prop:jordan} and~\ref{prop:upper-halo}, and Theorem~\ref{thm:main}) use the inputs above. The open problems of Section~\ref{sec:discussion} are not formalized.}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-13, 03:59 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.25142368}{doi:10.5281/zenodo.25142368} (latest \href{https://doi.org/10.5281/zenodo.25142367}{25142367}) $\cdot$ \href{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/v1.01}{GitHub v1.01} (03:53 UTC) $\cdot$ \href{https://hexagonmath.org/2612.01576}{Hexagon 2612.01576}
+\item \textbf{2026-12-17, 23:03 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25361493}{doi:10.5281/zenodo.25361493} $\cdot$ \href{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 14:10 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25567862}{doi:10.5281/zenodo.25567862} $\cdot$ \href{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_de-guzman-halo-conjecture-false/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 3 of 5 checked statements are proved unconditionally (Proposition~1.2, Theorem~3.2, and Lemma~3.3 for $\Sigma>0$), and 2 (Theorem~1.1 for $d=1$ and for $d=2$) are proved from bounds for the maximal operator over cubes~\cite{SteinWeiss1971} and, for $d=2$, facts on planar Jordan curves and the smooth approximation, collar, and winding-number steps in the proof of Proposition~8.1, which this paper proves by hand, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The open problems in~Section~11 are not formalized as stated.}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1502,7 +1505,7 @@ For every dimension $d \ge 3$ and every finite exponent $1 < p < \infty$, there 
 \end{conjecture}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 
