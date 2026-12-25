@@ -14,7 +14,7 @@ REPORT = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depe
 
 ROLES = {"row", "support", "compared"}
 INPUT_ROLES = ("compared, given inputs", "row, given inputs")
-EXPECTED_COMPARED = 5
+EXPECTED_COMPARED = 2
 
 
 def known_role(role):

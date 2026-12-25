@@ -198,47 +198,36 @@ structure HardyLittlewoodCubeBounds (d : ℕ) where
     ∀ n : ℕ, 2 ≤ n → ∃ C : ℝ, 0 < C ∧ ∀ (f : Euc d → ℝ≥0∞), Measurable f →
       ∫⁻ z, (cubeMaxOp d f z) ^ n ≤ ENNReal.ofReal C * ∫⁻ x, (f x) ^ n
 
-/-- Classical planar Jordan curve separation, simple connectivity of the bounded complementary
-component, and straight-line winding-number homotopy invariance including the off-collar
-interior-preservation deduction (J. B. Conway, *Functions of One Complex Variable II*, §13.1,
-Theorem 1.3 and Corollary 1.4, p. 3; Heesung Yang, *Analytic Function Theory*, Dalhousie
-MATH 5020, Theorem 19.2 and Proposition 19.5, pp. 43--44). -/
+/-- Classical planar Jordan Curve Theorem and straight-line winding-number homotopy invariance
+(J. B. Conway, *Functions of One Complex Variable II*, §13.1, Theorem 1.3 and Corollary 1.4, p. 3;
+Heesung Yang, *Analytic Function Theory*, Dalhousie MATH 5020, Theorem 19.2 and Proposition 19.5,
+pp. 43--44): every regular `C^1` simple closed curve `γ : ℝ/2πℤ → ℝ^2` bounds a unique bounded
+open connected simply connected interior `interior γ` with `frontier (interior γ) = Set.range γ`,
+and two such curves whose straight-line homotopy avoids `z` enclose `z` simultaneously. -/
 structure JordanCurveHomotopyInput where
-  jordan_c1_homotopy :
-    ∀ (Ω V : Set (Euc 2)) (x₀ : Euc 2) (γ γt : ℝ → Euc 2) (η₀ : ℝ),
-      IsOpen Ω → IsOpen V → Bornology.IsBounded V → x₀ ∈ V → closure V ⊆ Ω →
+  interior : (ℝ → Euc 2) → Set (Euc 2)
+  jordan_domain :
+    ∀ (γ : ℝ → Euc 2),
       ContDiff ℝ 1 γ →
       (∀ t, γ (t + 2 * Real.pi) = γ t) →
       (∀ t, deriv γ t ≠ 0) →
       Function.Injective (fun t : Set.Ico (0 : ℝ) (2 * Real.pi) => γ t) →
-      frontier V = Set.range γ → 0 < η₀ →
-      (∀ z, (∃ t, dist z (γ t) ≤ η₀) → z ∈ Ω ∧ z ≠ x₀) →
+      IsOpen (interior γ) ∧ Bornology.IsBounded (interior γ) ∧
+      IsConnected (interior γ) ∧ SimplyConnectedSpace (interior γ) ∧
+      frontier (interior γ) = Set.range γ ∧
+      (∀ U : Set (Euc 2), IsOpen U → Bornology.IsBounded U → frontier U = Set.range γ →
+        U = interior γ)
+  straight_line_homotopy :
+    ∀ (γ γt : ℝ → Euc 2) (z : Euc 2),
+      ContDiff ℝ 1 γ →
+      (∀ t, γ (t + 2 * Real.pi) = γ t) →
+      (∀ t, deriv γ t ≠ 0) →
+      Function.Injective (fun t : Set.Ico (0 : ℝ) (2 * Real.pi) => γ t) →
       ContDiff ℝ 1 γt →
       (∀ t, γt (t + 2 * Real.pi) = γt t) →
       (∀ t, deriv γt t ≠ 0) →
       Function.Injective (fun t : Set.Ico (0 : ℝ) (2 * Real.pi) => γt t) →
-      (∀ t, dist (γt t) (γ t) < η₀) →
-      ∃ G : Set (Euc 2),
-        IsOpen G ∧ Bornology.IsBounded G ∧ IsConnected G ∧ SimplyConnectedSpace G ∧
-        frontier G = Set.range γt ∧
-        x₀ ∈ G ∧ closure G ⊆ Ω ∧
-        (V \ {z | ∃ t, dist z (γ t) ≤ η₀}) ⊆ G
-
-/-- Smooth `C^1` Jordan domain approximation of a bounded connected open planar set (Steps 1--2
-of Proposition 8.1: spanning-tree square-and-bridge polygon + smooth corner rounding). -/
-def SmoothJordanApproxProp : Prop :=
-  ∀ (Ω : Set (Euc 2)) (x₀ : Euc 2) (ε : ℝ),
-    IsOpen Ω → Bornology.IsBounded Ω → IsConnected Ω → x₀ ∈ Ω → 0 < ε →
-    ∃ (V : Set (Euc 2)) (γ : ℝ → Euc 2) (η₀ : ℝ),
-      IsOpen V ∧ Bornology.IsBounded V ∧ x₀ ∈ V ∧ closure V ⊆ Ω ∧
-      volume (Ω \ V) < ENNReal.ofReal (ε / 2) ∧
-      ContDiff ℝ 1 γ ∧
-      (∀ t, γ (t + 2 * Real.pi) = γ t) ∧
-      (∀ t, deriv γ t ≠ 0) ∧
-      Function.Injective (fun t : Set.Ico (0 : ℝ) (2 * Real.pi) => γ t) ∧
-      frontier V = Set.range γ ∧
-      0 < η₀ ∧
-      (∀ z, (∃ t, dist z (γ t) ≤ η₀) → z ∈ Ω ∧ z ≠ x₀) ∧
-      volume {z | ∃ t, dist z (γ t) ≤ η₀} < ENNReal.ofReal (ε / 2)
+      (∀ t, dist (γt t) (γ t) < dist z (γ t)) →
+      (z ∈ interior γ ↔ z ∈ interior γt)
 
 end HaloDisproof

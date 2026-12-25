@@ -82,11 +82,12 @@ theorem thm_1_1_main_d1
 /-- **Theorem 1.1 (`d = 2`, Main Theorem in the plane).**
 Same conclusion in `ℝ^2`, where every prototype `G_m ⊆ (0,1)^2` (`m ≥ 1`) is a simply connected
 Jordan domain whose boundary admits a regular `2π`-periodic trigonometric polynomial
-parametrization with rational coefficients. -/
+parametrization with rational coefficients.
+Depends only on `HardyLittlewoodCubeBounds 2` (Grafakos Ex. 2.1.3 / Stein--Weiss 1971) and
+`JordanCurveHomotopyInput` (Conway II §13.1 / Yang §19). -/
 theorem thm_1_1_main_d2
     (HL : HardyLittlewoodCubeBounds 2)
     (JC : JordanCurveHomotopyInput)
-    (hSmooth : SmoothJordanApproxProp)
     (p : ℝ) (hp : 1 < p) :
     ∃ G : ℕ → Set (Euc 2),
       (∀ m, 1 ≤ m → G m ⊆ unitCube 2 ∧ IsAnalyticJordanDomain (G m) ∧ (G m).Nonempty) ∧
@@ -115,7 +116,7 @@ theorem thm_1_1_main_d2
         LimsupAvgInfOn 2 B f (unitCube 2) ∧
         HasRestrictedWeakType 2 B p ∧
         ¬ HasWeakType 2 B p) := by
-  exact thm_1_1_main_d2_of thm_3_2_product_estimate_proved prop_8_2_upper_halo_proved HL JC hSmooth p hp
+  exact thm_1_1_main_d2_of thm_3_2_product_estimate_proved prop_8_2_upper_halo_proved HL JC p hp
 
 /-- **Proposition 1.2 (Blowup of the Busemann--Feller closure of Hagelstein's two-interval family).**
 For any sequence `A_j > 0` with `A_j → ∞`, the Busemann--Feller homothecy closure `B_H` of
@@ -544,17 +545,18 @@ theorem prop_8_1_jordan_trig_step3
 
 /-- **Proposition 8.1 (Real-analytic Jordan approximation inside a planar domain).**
 For any bounded connected open `Ω ⊂ ℝ^2`, `x_0 ∈ Ω`, and `ε > 0`, there exists a real-analytic
-rational-trigonometric Jordan domain `G` with `x_0 ∈ G`, `closure G ⊆ Ω`, and `|Ω \ G| < ε`. -/
+rational-trigonometric Jordan domain `G` with `x_0 ∈ G`, `closure G ⊆ Ω`, and `|Ω \ G| < ε`.
+Depends only on `JordanCurveHomotopyInput` (Conway II §13.1 / Yang §19); Steps 1--2
+(`SmoothJordanApproxProp`) and Step 3 are proved directly in Lean. -/
 theorem prop_8_1_jordan
     (JC : JordanCurveHomotopyInput)
-    (hSmooth : SmoothJordanApproxProp)
     (Ω : Set (Euc 2)) (x₀ : Euc 2) (ε : ℝ)
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hΩ_conn : IsConnected Ω)
     (hx₀ : x₀ ∈ Ω) (hε : 0 < ε) :
     ∃ G : Set (Euc 2),
       IsAnalyticJordanDomain G ∧ x₀ ∈ G ∧ closure G ⊆ Ω ∧
       volume (Ω \ G) < ENNReal.ofReal ε := by
-  exact prop_8_1_jordan_proved JC hSmooth Ω x₀ ε hΩ_open hΩ_bdd hΩ_conn hx₀ hε
+  exact prop_8_1_jordan_proved JC Ω x₀ ε hΩ_open hΩ_bdd hΩ_conn hx₀ hε
 
 /-- **Proposition 8.2 (Upper halo bound and density).**
 If prototypes `G_m ⊆ Ω_m` (`m ≥ 1`) satisfy `|Ω_m \ G_m| < τ^q / 16` for a simultaneous

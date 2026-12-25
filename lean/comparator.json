@@ -2,9 +2,6 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "HaloDisproof.prop_1_2_bf_blowup",
-    "HaloDisproof.lem_3_3_perm_conc",
-    "HaloDisproof.thm_3_2_product_estimate",
     "HaloDisproof.thm_1_1_main_d1",
     "HaloDisproof.thm_1_1_main_d2"
   ],
@@ -13,5 +10,6 @@
     "propext",
     "Classical.choice",
     "Quot.sound"
-  ]
+  ],
+  "enable_nanoda": true
 }

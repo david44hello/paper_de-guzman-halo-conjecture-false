@@ -16,22 +16,22 @@ transparently as explicit theorem parameters:
    - Used in: `lem_7_2_profile_bound`, `thm_7_3_moment_estimate`, `prop_8_2_upper_halo`,
      `thm_1_1_main_d1`, `thm_1_1_main_d2`.
 
-2. **`JordanCurveHomotopyInput` (`HaloDisproof/Defs/Core.lean`)** — Planar Jordan curve
-   separation, simple connectivity of the bounded complementary component, and straight-line
-   winding-number homotopy invariance including the off-collar interior-preservation deduction.
+2. **`JordanCurveHomotopyInput` (`HaloDisproof/Defs/Core.lean`)** — Classical planar Jordan
+   Curve Theorem (`interior γ`: existence, uniqueness, and simple connectivity of the bounded
+   complementary component of a regular `C^1` simple closed curve `γ`) and straight-line
+   winding-number homotopy invariance (`∀ t, dist (γt t) (γ t) < dist z (γ t) → (z ∈ interior γ ↔ z ∈ interior γt)`).
    - Published sources: J. B. Conway, *Functions of One Complex Variable II*, §13.1, Theorem 1.3
      and Corollary 1.4, p. 3; Heesung Yang, *Analytic Function Theory* (Dalhousie MATH 5020),
      Theorem 19.2 and Proposition 19.5, pp. 43--44.
    - Used in: `prop_8_1_jordan_trig_step3`, `prop_8_1_jordan`, `thm_1_1_main_d2` (not used in `d = 1`).
 
-3. **`SmoothJordanApproxProp` (`HaloDisproof/Defs/Core.lean`)** — Smooth `C^1` Jordan domain
-   approximation of a bounded connected open planar set with collar `η_0` (Steps 1--2 of
-   Proposition 8.1; kept explicitly separate from `JordanCurveHomotopyInput` as an internal
-   geometric premise, while Step 3 trigonometric-kernel `C^1` approximation, rational
-   coefficient rounding, and `C^1` embedding stability are proved directly in
-   `HaloDisproof/Proofs/JordanStep3.lean`).
-   - Used in: `prop_8_1_jordan`, `thm_1_1_main_d2` (not used in `d = 1`; `thm_1_1_main_d1`
-     depends only on `HardyLittlewoodCubeBounds 1`).
+No steps of this paper's own proof are assumed. In particular, all of Proposition 8.1 — Steps 1--2
+(`SmoothJordanApproxProp`: spanning-tree square-and-bridge polygonal exhaustion, `C^1` circular-arc
+corner rounding, and collar area bound, proved in `SmoothJordanGridTree.lean`,
+`SmoothJordanCurve.lean`, `SmoothJordanTour.lean`, and `SmoothJordanApprox.lean`) and Step 3
+(trigonometric-kernel `C^1` approximation, rational rounding, `C^1` embedding stability, and the
+off-collar interior-preservation deduction `x_0 ∈ G`, `closure G ⊆ Ω`, `V \ N ⊆ G`, proved in
+`JordanStep3.lean`) — is proved directly in Lean.
 
 ## Precise Statement Scoping Notes
 

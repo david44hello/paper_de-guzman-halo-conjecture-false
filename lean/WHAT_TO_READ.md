@@ -12,8 +12,8 @@ following trust-surface files:
    `IsDensityBasis`, `LimsupAvgInfOn`, indicator halo `halo`, restricted/full weak type `(p,p)`,
    Lorentz functional `lorentzL`, prototype regularity (`IsDisconnectedFiniteUnionOpenIntervals`
    for `d = 1`, `IsAnalyticJordanDomain` for `d = 2`), Hagelstein's two-interval basis
-   `hagelsteinBasis`, and the explicit external/named inputs `HardyLittlewoodCubeBounds`,
-   `JordanCurveHomotopyInput`, and `SmoothJordanApproxProp`.
+   `hagelsteinBasis`, and the two explicit classical literature inputs `HardyLittlewoodCubeBounds`
+   and `JordanCurveHomotopyInput`.
 2. **`HaloDisproof/Defs/Construction.lean`** — Dyadic bands `bandSet`, profile `profileW`,
    tiles `Tile`, odd-parity four-bit words `OddWord`, nested mesh scales `meshRho`, finite
    permutation probability space `StageSampleSpace`, martingale densities `densityF`, retained
@@ -30,8 +30,7 @@ following trust-surface files:
    covering Theorems 1.1 (`d = 1` and `d = 2`), 3.1, 3.2, 7.3; Propositions 1.2, 5.3, 8.1
    (Step 3 and full), 8.2, 9.1, 10.1, 10.2; and Lemmas 2.1, 3.3, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1,
    7.1, 7.2, 7.4.
-5. **`RegistryChallenge.lean` and `comparator.json`** — Minimal-import statement-only Comparator
-   challenge for the five headline targets (`prop_1_2_bf_blowup`, `lem_3_3_perm_conc`,
-   `thm_3_2_product_estimate`, `thm_1_1_main_d1`, `thm_1_1_main_d2`) with permitted axioms
-   strictly `[propext, Classical.choice, Quot.sound]`.
+5. **`RegistryChallenge.lean` and `comparator.json`** — Self-contained Mathlib-only statement-only Comparator
+   challenge for both parts of Theorem 1.1 (`thm_1_1_main_d1` and `thm_1_1_main_d2`) with permitted
+   axioms strictly `[propext, Classical.choice, Quot.sound]`.
 6. **`CLAIM_MAP.tsv` and `AUDIT_NOTES.md`** — Full paper-to-Lean map and scoping notes.

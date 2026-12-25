@@ -1,0 +1,137 @@
+version: v0.4
+project:
+  name: >-
+    De Guzman's (1975) Halo Conjecture Is False, given Hardy-Littlewood cube bounds and planar Jordan curve homotopy
+  description: >-
+    Two compared headline theorems proving both dimensions (d = 1 and d = 2) of Main Theorem 1.1 of the source paper.
+    (thm_1_1_main_d1) For every finite exponent p > 1, there exists a countable sequence of bounded nonempty open sets
+    G_m subset (0,1), each a disconnected finite union of bounded open intervals, whose homothecy copies form a
+    homothecy-invariant Busemann-Feller density basis B in R with exact power-law indicator halo c_p u^p <= phi(u) <= C_p u^p
+    for all u >= 1, sharp Lorentz differentiation threshold L^{p,1} on (0,1) (differentiating every real-valued Borel
+    measurable f supported on (0,1) with finite L^{p,1} norm, and failing a.e. on (0,1) for an adverse rearrangement of
+    every nonnegative nonincreasing integrable profile h on (0,1) with infinite L^{p,1} norm), and a single nonnegative
+    compactly supported witness in L^p((0,1)) and in every L^{p,r} (1 < r <= infinity) with finite halo integral whose
+    shrinking averages have infinite upper limit a.e. on (0,1); the maximal operator of B has restricted weak type
+    (p,p) while failing weak type (p,p). (thm_1_1_main_d2) The same result in R^2 with simply connected Jordan domains
+    G_m subset (0,1)^2 whose boundaries admit regular 2*pi-periodic trigonometric polynomial parametrizations with
+    rational coefficients. No step of this paper's own proof is assumed. Two classical textbook theorems are passed as
+    explicit theorem inputs: HardyLittlewoodCubeBounds (weak-type (1,1) and strong L^n bounds for the uncentered
+    axis-parallel cube Hardy-Littlewood maximal operator, in d = 1 and d = 2) and JordanCurveHomotopyInput (d = 2 only:
+    every regular C^1 simple closed 2*pi-periodic curve bounds a unique bounded open set, which is connected and simply
+    connected, and if dist (gamma_t t) (gamma t) < dist z (gamma t) for every t between two such curves, then z lies in
+    the interior of both or neither).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.FA]
+  msc2020: [42B25, 42B35, 28A15]
+sources:
+- title: "De Guzman's (1975) Halo Conjecture Is False"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25142367
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25142367
+  relationship: formalizes
+  note: >-
+    Preprint (Hexagon 2612.01576). 10.5281/zenodo.25142367 is the concept DOI for all versions.
+    The theorem numbers are those of version 3 (10.5281/zenodo.25567862).
+- title: "Introduction to Fourier Analysis on Euclidean Spaces"
+  authors: [E. M. Stein, G. Weiss]
+  id: "ISBN:9780691080789"
+  type: book
+  location: https://press.princeton.edu/books/hardcover/9780691080789/introduction-to-fourier-analysis-on-euclidean-spaces
+  relationship: background
+  note: >-
+    Princeton Univ. Press, 1971. Used for the explicit theorem input HardyLittlewoodCubeBounds
+    (weak-type (1,1) and strong L^n bounds for the uncentered cube maximal operator).
+- title: "Classical Fourier Analysis (3rd ed.)"
+  authors: [L. Grafakos]
+  id: 10.1007/978-1-4939-1194-3
+  type: book
+  location: https://doi.org/10.1007/978-1-4939-1194-3
+  relationship: background
+  note: >-
+    Springer, 2014, Section 2.1, Exercise 2.1.3, p. 99. Reference for HardyLittlewoodCubeBounds.
+- title: "Functions of One Complex Variable II"
+  authors: [J. B. Conway]
+  id: 10.1007/978-1-4612-0817-4
+  type: book
+  location: https://doi.org/10.1007/978-1-4612-0817-4
+  relationship: background
+  note: >-
+    Springer, 1995, Section 13.1, Theorem 1.3 and Corollary 1.4, p. 3. Reference for the explicit
+    theorem input JordanCurveHomotopyInput (d = 2 only).
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    De Guzman's (1975) Halo Conjecture Is False, given Hardy-Littlewood cube bounds and planar Jordan curve homotopy
+  abstract: >-
+    Machine-checked proofs of both dimensions (d = 1 and d = 2) of Main Theorem 1.1 disproving Miguel de Guzman's
+    (1975) Halo Conjecture. For every finite exponent p > 1, we construct a homothecy-invariant Busemann-Feller
+    density basis of bounded open sets---disconnected finite unions of open intervals in R, and simply connected
+    rational-trigonometric real-analytic Jordan domains in R^2---with exact power-law indicator halo phi(u) comparable
+    to u^p for u >= 1, sharp Lorentz rearrangement differentiation threshold L^{p,1} on (0,1)^d, and a single
+    compactly supported witness in every L^{p,r} (1 < r <= infinity) with finite halo integral whose shrinking averages
+    have infinite upper limit a.e. on (0,1)^d, separating restricted weak type (p,p) from weak type (p,p). No step of
+    this paper's own proof is assumed; two classical textbook results are passed as explicit theorem inputs.
+status:
+  scope: >-
+    The two compared theorems state Main Theorem 1.1 for d = 1 and d = 2. The library also proves 22 additional mapped
+    declarations in HaloDisproof/Paper/Statements.lean covering Propositions 1.2, 5.3, 8.1 (Step 3 and full), 8.2, 9.1,
+    10.1, 10.2, Theorems 3.1, 3.2, 7.3, and Lemmas 2.1, 3.3 (for Sigma > 0), 4.1 (finite uniform depth-space
+    formulation), 4.2, 4.3, 5.1 (first inequality; second in Proposition 5.3), 5.2, 6.1, 7.1 (existential disjoint
+    block pieces), 7.2, and 7.4. Among these, 7.2, 7.3, and 8.2 assume HardyLittlewoodCubeBounds, 8.1 assumes
+    JordanCurveHomotopyInput, and 7.1, 7.3, 7.4, 8.2, 9.1, 10.1, and 10.2 take earlier results or conditions on G_m as
+    hypotheses, as listed in README.md. Open Questions 11.1 and 11.2 and Conjecture 11.3 in Section 11 are open
+    problems and are not formalized. CLAIM_MAP.tsv lists all 24 mapped declarations and the 3 open problems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Functions f and test sets E in the density basis, halo, weak-type bounds, and Theorem 1.1 are real-valued Borel
+    measurable (extending to Lebesgue measurable sets and functions changes only null sets). Euclidean space Euc d uses
+    the sup-norm metric, which induces the same topology, boundedness, and shrinking-diameter limits as the Euclidean
+    metric. Proposition 8.1 is proved using a triadic-grid C^1 circular-arc variant of Steps 1-2 followed by rational
+    trigonometric approximation and collar interior preservation in Step 3. README.md has the details for Proposition
+    8.1.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HaloDisproof
+  statements:
+  - source: "Theorem 1.1 (d = 1): for every real p > 1, existence of a sequence of nonempty bounded open disconnected finite unions of open intervals G_m subset (0,1) whose homothecy basis B is a density basis with indicator halo c_p u^p <= phi(u) <= C_p u^p for all u >= 1, sharp L^{p,1} rearrangement differentiation threshold on (0,1) for real-valued Borel measurable functions and nonnegative nonincreasing integrable profiles, and a single nonnegative compactly supported witness in L^p and every L^{p,r} (1 < r <= infinity) with finite halo integral whose shrinking averages have infinite upper limit a.e. on (0,1); the maximal operator of B has restricted weak type (p,p) while failing weak type (p,p). Hypothesis: HardyLittlewoodCubeBounds 1 (weak-type (1,1) and strong L^n cube maximal bounds)."
+    lean: HaloDisproof.thm_1_1_main_d1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (d = 2): the same theorem in R^2 where every prototype G_m subset (0,1)^2 (m >= 1) is a nonempty simply connected Jordan domain whose boundary admits a regular 2*pi-periodic trigonometric polynomial parametrization with rational coefficients. Hypotheses: HardyLittlewoodCubeBounds 2 and JordanCurveHomotopyInput (every regular C^1 simple closed 2*pi-periodic curve bounds a unique bounded open set, which is connected and simply connected; and if dist (gamma_t t) (gamma t) < dist z (gamma t) for every t between two such curves, then z lies in the interior of both or neither)."
+    lean: HaloDisproof.thm_1_1_main_d2
+    module: RegistryChallenge
+    status: proved

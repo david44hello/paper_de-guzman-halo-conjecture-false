@@ -1,11 +1,11 @@
 paper_ref	declaration	module	role	notes
 Theorem 1.1 (d=1)	HaloDisproof.thm_1_1_main_d1	HaloDisproof.Paper.Statements	compared, given inputs	Main theorem on R (disconnected interval unions); given HardyLittlewoodCubeBounds 1 (Grafakos Ex. 2.1.3 / Stein-Weiss 1971)
-Theorem 1.1 (d=2)	HaloDisproof.thm_1_1_main_d2	HaloDisproof.Paper.Statements	compared, given inputs	Main theorem in R^2 (analytic rational-trig Jordan domains); given HardyLittlewoodCubeBounds 2, JordanCurveHomotopyInput, SmoothJordanApproxProp
-Proposition 1.2	HaloDisproof.prop_1_2_bf_blowup	HaloDisproof.Paper.Statements	compared	Unconditional blowup of Busemann-Feller closure of Hagelstein two-interval family
+Theorem 1.1 (d=2)	HaloDisproof.thm_1_1_main_d2	HaloDisproof.Paper.Statements	compared, given inputs	Main theorem in R^2 (analytic rational-trig Jordan domains); given HardyLittlewoodCubeBounds 2 and JordanCurveHomotopyInput (zero own steps)
+Proposition 1.2	HaloDisproof.prop_1_2_bf_blowup	HaloDisproof.Paper.Statements	row	Unconditional blowup of Busemann-Feller closure of Hagelstein two-interval family
 Lemma 2.1	HaloDisproof.lem_2_1_word_coupling	HaloDisproof.Paper.Statements	row	Unconditional total-variation coupling of distinct four-cell word queries inside a parent
 Theorem 3.1	HaloDisproof.thm_3_1_union_estimate	HaloDisproof.Paper.Statements	row	Unconditional existence of stage realizations satisfying uniform union estimate (U)
-Theorem 3.2	HaloDisproof.thm_3_2_product_estimate	HaloDisproof.Paper.Statements	compared	Unconditional simultaneous realizations satisfying (U), (P), and mesh refinement
-Lemma 3.3	HaloDisproof.lem_3_3_perm_conc	HaloDisproof.Paper.Statements	compared	Unconditional bounded-differences concentration for independent uniform permutations (Sigma > 0)
+Theorem 3.2	HaloDisproof.thm_3_2_product_estimate	HaloDisproof.Paper.Statements	row	Unconditional simultaneous realizations satisfying (U), (P), and mesh refinement
+Lemma 3.3	HaloDisproof.lem_3_3_perm_conc	HaloDisproof.Paper.Statements	row	Unconditional bounded-differences concentration for independent uniform permutations (Sigma > 0)
 Lemma 4.1	HaloDisproof.lem_4_1_tree_survival	HaloDisproof.Paper.Statements	row	Unconditional supermartingale tree survival lemma (S) on finite uniform depth spaces
 Lemma 4.2	HaloDisproof.lem_4_2_lifting	HaloDisproof.Paper.Statements	row	Unconditional lifting bound kappa(T') <= 2 kappa(T) for shortened parameter trees
 Lemma 4.3	HaloDisproof.lem_4_3_containment	HaloDisproof.Paper.Statements	row	Unconditional containment of Omega_m off removed 6*delta*rho_k strips
@@ -13,16 +13,16 @@ Lemma 5.1	HaloDisproof.lem_5_1_sep_mean	HaloDisproof.Paper.Statements	row	Uncond
 Lemma 5.2	HaloDisproof.lem_5_2_discretize	HaloDisproof.Paper.Statements	row	Unconditional line-arrangement discretization list of size <= N_P(k) with error E_k
 Proposition 5.3	HaloDisproof.prop_5_3_mesh_admissible	HaloDisproof.Paper.Statements	row	Unconditional simultaneous parameter admissibility of P_0 >= 2
 Lemma 6.1	HaloDisproof.lem_6_1_local	HaloDisproof.Paper.Statements	row	Unconditional coarse-grid localization bound (L) with C_d = 112^d
-Lemma 7.1	HaloDisproof.lem_7_1_weights	HaloDisproof.Paper.Statements	row	Unconditional block weight selection and close-pair bound (W) under (U)
+Lemma 7.1	HaloDisproof.lem_7_1_weights	HaloDisproof.Paper.Statements	row	Block weight selection and close-pair bound (W), given (U) (no external textbook inputs)
 Lemma 7.2	HaloDisproof.lem_7_2_profile_bound	HaloDisproof.Paper.Statements	row, given inputs	Deterministic profile L^1 and L^n bounds (D); given HardyLittlewoodCubeBounds d
-Lemma 7.4	HaloDisproof.lem_7_4_forest	HaloDisproof.Paper.Statements	row	Unconditional directed-forest product reduction bound
+Lemma 7.4	HaloDisproof.lem_7_4_forest	HaloDisproof.Paper.Statements	row	Directed-forest product reduction bound, given close-pair weight bound (W) (no external textbook inputs)
 Theorem 7.3	HaloDisproof.thm_7_3_moment_estimate	HaloDisproof.Paper.Statements	row, given inputs	Positive L^n moment estimate (M) under (P) and (W); given HardyLittlewoodCubeBounds d
 Proposition 8.1 (Step 3)	HaloDisproof.prop_8_1_jordan_trig_step3	HaloDisproof.Paper.Statements	row, given inputs	C^1 rational trigonometric polynomial Jordan approximation from smooth V; given JordanCurveHomotopyInput (Conway II / Yang)
-Proposition 8.1	HaloDisproof.prop_8_1_jordan	HaloDisproof.Paper.Statements	row, given inputs	Real-analytic Jordan approximation inside planar domain; given JordanCurveHomotopyInput and SmoothJordanApproxProp
+Proposition 8.1	HaloDisproof.prop_8_1_jordan	HaloDisproof.Paper.Statements	row, given inputs	Real-analytic Jordan approximation inside planar domain; given JordanCurveHomotopyInput (Steps 1-2 SmoothJordanApproxProp and Step 3 proved directly in Lean)
 Proposition 8.2	HaloDisproof.prop_8_2_upper_halo	HaloDisproof.Paper.Statements	row, given inputs	Restricted weak type (p,p), upper halo bound, and density basis; given HardyLittlewoodCubeBounds d
-Proposition 9.1	HaloDisproof.prop_9_1_lower_halo	HaloDisproof.Paper.Statements	row	Unconditional lower halo bound phi(u) >= c_p u^p for all u >= 1
-Proposition 10.1	HaloDisproof.prop_10_1_pos_diff	HaloDisproof.Paper.Statements	row	Unconditional differentiation of L^{p,1} functions (L(h) < infinity)
-Proposition 10.2	HaloDisproof.prop_10_2_neg_diff	HaloDisproof.Paper.Statements	row	Unconditional adverse rearrangement and a.e. divergence when L(h) = infinity
+Proposition 9.1	HaloDisproof.prop_9_1_lower_halo	HaloDisproof.Paper.Statements	row	Lower halo bound phi(u) >= c_p u^p for all u >= 1, given open G_m subset Omega_m with |Omega_m \ G_m| < tau^q / 16 (no external textbook inputs)
+Proposition 10.1	HaloDisproof.prop_10_1_pos_diff	HaloDisproof.Paper.Statements	row	Differentiation of L^{p,1} functions (L(h) < infinity), given a restricted-weak-type (p,p) density basis (no external textbook inputs)
+Proposition 10.2	HaloDisproof.prop_10_2_neg_diff	HaloDisproof.Paper.Statements	row	Adverse rearrangement and a.e. divergence when L(h) = infinity, given open G_m subset Omega_m with |Omega_m \ G_m| < tau^q / 16 (no external textbook inputs)
 Open Question 11.1	-	-	open	Open problem in Section 11 (convex homothecy-invariant bases)
 Open Question 11.2	-	-	open	Open problem in Section 11 (slowly growing Orlicz halos)
 Conjecture 11.3	-	-	open	Open conjecture in Section 11 (higher dimensions d >= 3)

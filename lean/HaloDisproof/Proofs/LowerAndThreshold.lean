@@ -6315,7 +6315,6 @@ theorem thm_1_1_main_d2_of
           ∃ C_p : ℝ, 0 < C_p ∧ ∀ u : ℝ, 1 ≤ u → halo d B u ≤ ENNReal.ofReal (C_p * u ^ p))
     (HL : HardyLittlewoodCubeBounds 2)
     (JC : JordanCurveHomotopyInput)
-    (hSmooth : SmoothJordanApproxProp)
     (p : ℝ) (hp : 1 < p) :
     ∃ G : ℕ → Set (Euc 2),
       (∀ m, 1 ≤ m → G m ⊆ unitCube 2 ∧ IsAnalyticJordanDomain (G m) ∧ (G m).Nonempty) ∧
@@ -6353,7 +6352,7 @@ theorem thm_1_1_main_d2_of
       envelopeOmega_d2_regular p hp m hm (seq m hm)
     have hε_pos : 0 < tau m ^ conjExp p / 16 := div_pos (Real.rpow_pos_of_pos (tau_pos m) _) (by norm_num)
     obtain ⟨Gm, hGm_jd, hx₀_Gm, hcl_sub, hloss⟩ :=
-      prop_8_1_jordan_proved JC hSmooth (seq m hm).Omega x₀ (tau m ^ conjExp p / 16)
+      prop_8_1_jordan_proved JC (seq m hm).Omega x₀ (tau m ^ conjExp p / 16)
         hOm_open hOm_bdd hOm_conn hx₀ hε_pos
     exact ⟨Gm, hGm_jd, ⟨x₀, hx₀_Gm⟩, Set.Subset.trans subset_closure hcl_sub, hloss⟩
   let G : ℕ → Set (Euc 2) := fun m => if hm : 1 ≤ m then Classical.choose (hEx m hm) else ∅

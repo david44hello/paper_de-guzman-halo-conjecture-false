@@ -3,6 +3,7 @@ module
 public import HaloDisproof.Defs.Core
 public import HaloDisproof.Defs.Construction
 public import HaloDisproof.Defs.Analysis
+import HaloDisproof.Proofs.SmoothJordanApprox
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -18,7 +19,8 @@ Proves:
 - `prop_8_1_jordan_trig_step3_proved`: Rational trigonometric polynomial `C^1` Jordan
   approximation via convolution with `K_N(t) = c_N (1 + cos t)^N` and rational coefficient
   rounding (Proposition 8.1, Step 3).
-- `prop_8_1_jordan_proved`: Full Proposition 8.1 combining `SmoothJordanApproxProp` with Step 3.
+- `prop_8_1_jordan_proved`: Full Proposition 8.1 combining `smooth_jordan_approx_proved`
+  (Steps 1--2, in `SmoothJordanApprox.lean`) with Step 3.
 - Basic regularity lemmas for concrete prototypes `retainedR` and `envelopeOmega`:
   `retainedR_subset_unitCube`, `retainedR_isOpen`, `retainedR_d1_disconnected_intervals`,
   and `envelopeOmega_d2_regular`. -/
@@ -2260,7 +2262,7 @@ private lemma exists_ratTrigPoly_c1_approx_2d {γ : ℝ → Euc 2}
 theorem prop_8_1_jordan_trig_step3_proved
     (JC : JordanCurveHomotopyInput)
     (Ω V : Set (Euc 2)) (x₀ : Euc 2) (γ : ℝ → Euc 2) (η₀ ε : ℝ)
-    (hΩ_open : IsOpen Ω) (hV_open : IsOpen V) (hV_bdd : Bornology.IsBounded V)
+    (_hΩ_open : IsOpen Ω) (hV_open : IsOpen V) (hV_bdd : Bornology.IsBounded V)
     (hx₀ : x₀ ∈ V) (hV_sub : closure V ⊆ Ω)
     (hV_vol : volume (Ω \ V) < ENNReal.ofReal (ε / 2))
     (hγ_c1 : ContDiff ℝ 1 γ)
@@ -2430,12 +2432,39 @@ theorem prop_8_1_jordan_trig_step3_proved
               ≤ dist (γ x.1) (γt y.1) + dist (γt y.1) (γ y.1) := dist_triangle _ _ _
             _ = dist (γt x.1) (γ x.1) + dist (γt y.1) (γ y.1) := by rw [← hEq, dist_comm]
         linarith
-  -- Step E: Apply `JC.jordan_c1_homotopy` and conclude the volume bound.
-  rcases JC.jordan_c1_homotopy Ω V x₀ γ γt η₀
-      hΩ_open hV_open hV_bdd hx₀ hV_sub
-      hγ_c1 hγ_per hγ_reg hγ_inj hγ_fr hη₀ hN_sub
-      hγt_c1 hγt_per hγt_reg hγt_inj hγt_dist with
-    ⟨G, hG_open, hG_bdd, hG_conn, hG_sc, hG_fr, hx₀_G, hG_sub, hVG_sub⟩
+  -- Step E: Apply the classical Jordan curve & straight-line homotopy input `JC`,
+  -- and prove the collar interior-preservation deduction (`x₀ ∈ G`, `closure G ⊆ Ω`, `V \ N ⊆ G`).
+  obtain ⟨_, _, _, _, _, hV_eq⟩ := JC.jordan_domain γ hγ_c1 hγ_per hγ_reg hγ_inj
+  have hV_int : V = JC.interior γ := hV_eq V hV_open hV_bdd hγ_fr
+  obtain ⟨hG_open, hG_bdd, hG_conn, hG_sc, hG_fr, _⟩ :=
+    JC.jordan_domain γt hγt_c1 hγt_per hγt_reg hγt_inj
+  set G : Set (Euc 2) := JC.interior γt
+  have hoff_collar : ∀ z, z ∉ {z | ∃ t, dist z (γ t) ≤ η₀} → (z ∈ V ↔ z ∈ G) := by
+    intro z hzN
+    have hfar : ∀ t, dist (γt t) (γ t) < dist z (γ t) := by
+      intro t
+      have hlt : η₀ < dist z (γ t) := by
+        by_contra hle
+        exact hzN ⟨t, not_lt.mp hle⟩
+      exact lt_trans (hγt_dist t) hlt
+    rw [hV_int]
+    exact JC.straight_line_homotopy γ γt z
+      hγ_c1 hγ_per hγ_reg hγ_inj hγt_c1 hγt_per hγt_reg hγt_inj hfar
+  have hVG_sub : (V \ {z | ∃ t, dist z (γ t) ≤ η₀}) ⊆ G :=
+    fun z ⟨hzV, hzN⟩ => (hoff_collar z hzN).mp hzV
+  have hx₀_notN : x₀ ∉ {z | ∃ t, dist z (γ t) ≤ η₀} :=
+    fun h => (hN_sub x₀ h).2 rfl
+  have hx₀_G : x₀ ∈ G := (hoff_collar x₀ hx₀_notN).mp hx₀
+  have hG_sub : closure G ⊆ Ω := by
+    intro z hz
+    by_cases hzN : z ∈ {z | ∃ t, dist z (γ t) ≤ η₀}
+    · exact (hN_sub z hzN).1
+    · by_cases hzG : z ∈ G
+      · exact hV_sub (subset_closure ((hoff_collar z hzN).mpr hzG))
+      · have hz_fr : z ∈ frontier G := ⟨hz, by rwa [hG_open.interior_eq]⟩
+        rw [hG_fr] at hz_fr
+        rcases hz_fr with ⟨t, rfl⟩
+        exact (hN_sub (γt t) ⟨t, le_of_lt (hγt_dist t)⟩).1
   refine ⟨G, ⟨hG_open, hG_bdd, hG_conn, hG_sc, γt,
     ⟨hγt_poly, hγt_per, hγt_reg, hγt_inj⟩, hG_fr⟩, hx₀_G, hG_sub, ?_⟩
   have hdiff_sub : Ω \ G ⊆ (Ω \ V) ∪ {z | ∃ t, dist z (γ t) ≤ η₀} := by
@@ -2455,14 +2484,13 @@ theorem prop_8_1_jordan_trig_step3_proved
 
 theorem prop_8_1_jordan_proved
     (JC : JordanCurveHomotopyInput)
-    (hSmooth : SmoothJordanApproxProp)
     (Ω : Set (Euc 2)) (x₀ : Euc 2) (ε : ℝ)
     (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω) (hΩ_conn : IsConnected Ω)
     (hx₀ : x₀ ∈ Ω) (hε : 0 < ε) :
     ∃ G : Set (Euc 2),
       IsAnalyticJordanDomain G ∧ x₀ ∈ G ∧ closure G ⊆ Ω ∧
       volume (Ω \ G) < ENNReal.ofReal ε := by
-  rcases hSmooth Ω x₀ ε hΩ_open hΩ_bdd hΩ_conn hx₀ hε with
+  rcases smooth_jordan_approx_proved Ω x₀ ε hΩ_open hΩ_bdd hΩ_conn hx₀ hε with
     ⟨V, γ, η₀, hV_open, hV_bdd, hx₀V, hV_sub, hV_vol,
      hγ_c1, hγ_per, hγ_reg, hγ_inj, hγ_fr, hη₀, hN_sub, hN_vol⟩
   exact prop_8_1_jordan_trig_step3_proved JC Ω V x₀ γ η₀ ε

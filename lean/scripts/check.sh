@@ -12,8 +12,8 @@ else
   status=$?
   if ((status != 1)); then exit "$status"; fi
 fi
-test "$(grep -c '^  sorry$' RegistryChallenge.lean)" = 5
-test "$(grep -ow 'sorry' RegistryChallenge.lean | wc -l)" = 5
+test "$(grep -c '^  sorry$' RegistryChallenge.lean)" = 2
+test "$(grep -ow 'sorry' RegistryChallenge.lean | wc -l)" = 2
 lake env lean --version
 lake build
 lake build RegistryChallenge RegistrySolution
